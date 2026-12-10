@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="page" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL and Data Wrangling · SDAIA Academy</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<meta name="description" content="Answer operations questions from data with tested SQL and clean dataframes, and show that every answer is right">
+<link rel="icon" href="_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="describedby" href="llms.txt">
+<link rel="stylesheet" href="_engine/academy.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo" id="logo"></div><nav><a href="slides/day1.html">Slides</a><a href="practice.html">Practice</a><a href="index.md" type="text/markdown">Markdown</a></nav></div>
+<div class="kicker">Data &amp; AI Foundations Track · SDAIA Academy · FN-104</div>
+<h1>SQL and Data Wrangling<span class="sub ar" lang="ar" dir="rtl">لغة SQL ومعالجة البيانات وتجهيزها</span></h1>
+<p>Answer operations questions from data with tested SQL and clean dataframes, and show that every answer is right</p>
+<div class="meta"><span class="track">Data &amp; AI Foundations Track</span><span>4 teaching days + capstone day</span><span>26 hours</span><span>Level 100</span><span>Foundations badge</span></div>
+</div>
+</header>
+<main class="wrap">
+<h2>About the course</h2>
+<p>Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, legacy Arabic encodings, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.</p>
+<p><b>Who it is for:</b> Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.</p>
+<p><b>Format:</b> Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task</p>
+<h2>The case study</h2>
+<div class="note info"><b>Mirsal Express.</b> Mirsal Express is a fictional courier company with eight hubs in six Saudi cities, delivering parcels to homes with prepaid and cash-on-delivery payment. Participants answer its operations team from six synthetic tables (hubs, routes, couriers, customers, shipments and delivery attempts, August to October 2026) and clean its raw exports: monthly dispatch files, a hand-kept hub sheet, a CRM in UTF-8 and a legacy billing file in a Windows Arabic code page, Hijri invoice dates, UTC scan times and daily batches. All data is synthetic and generated with a fixed seed, with planted problems that each lab finds.</div>
+<h2>The course</h2>
+<div class="day">
+<div class="day-head c-teal"><div><div class="t">Day 1 · 4 sessions · 4 labs</div><h3>Query with care</h3></div><a class="btn" href="slides/day1.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Grain, keys and cardinality</b><br>What one row of each table means, its key, and how counting proves both<ul><li>State the grain of a table as one sentence</li><li>Confirm a key by comparing rows with distinct, non-null key values</li><li>Find orphan rows with an anti join</li></ul></td><td><a href="labs/D1_1_grain_sheet.ipynb">Lab 1.1 · The grain sheet</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_1_grain_sheet.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Filters and NULL</b><br>WHERE keeps only TRUE rows, and NULL makes a comparison neither true nor false<ul><li>Predict the result of a filter on a column with NULLs</li><li>Explain three-valued logic, NOT IN over a NULL and = NULL</li><li>Rewrite a filter with IS NULL, IS DISTINCT FROM, COALESCE or NOT EXISTS</li></ul></td><td><a href="labs/D1_2_null_filters.ipynb">Lab 1.2 · Ten filters where NULL decides</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_2_null_filters.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Joins that do not double count</b><br>Predict the row count of a join from the grain, and stop one-to-many joins from counting twice<ul><li>Predict the row count of a join before running it</li><li>Recognise a fan-out in an inflated total</li><li>Use semi and anti joins for existence questions</li></ul></td><td><a href="labs/D1_3_fan_out.ipynb">Lab 1.3 · The revenue that counted twice</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_3_fan_out.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Grouping and common table expressions</b><br>GROUP BY, HAVING, conditional counts and common table expressions, one named step at a time<ul><li>Group rows and filter groups with HAVING</li><li>Count subsets inside a group with FILTER</li><li>Build a query from named steps whose grain you check</li></ul></td><td><a href="labs/D1_4_hub_ctes.ipynb">Lab 1.4 · Five hub questions, built in steps</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_4_hub_ctes.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-cyan"><div><div class="t">Day 2 · 4 sessions · 4 labs</div><h3>Windows and checks</h3></div><a class="btn" href="slides/day2.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Ranking and top-N</b><br>A window function computes over related rows without collapsing them, and ties decide top-N<ul><li>Write a window with PARTITION BY and ORDER BY</li><li>Choose ROW_NUMBER, RANK or DENSE_RANK for a top-N with ties</li><li>Filter on a window result with a subquery or QUALIFY</li></ul></td><td><a href="labs/D2_1_slowest_routes.ipynb">Lab 2.1 · The three slowest routes per hub</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_1_slowest_routes.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Change over time</b><br>LAG compares a row with an earlier one, and a frame over missing days averages the wrong days<ul><li>Compute change from the previous period with LAG</li><li>Build a calendar spine so every day has a row</li><li>Choose a ROWS or RANGE frame for a moving average</li></ul></td><td><a href="labs/D2_2_week_on_week.ipynb">Lab 2.2 · Week on week, seven days at a time</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_2_week_on_week.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Sequences of events</b><br>Order events by their time, not by a counter, and pick the first or last of each sequence<ul><li>Number events within a group by time</li><li>Take the first and last event of each sequence</li><li>Measure the gap between consecutive events with LEAD</li></ul></td><td><a href="labs/D2_3_attempt_sequences.ipynb">Lab 2.3 · Attempts in order</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_3_attempt_sequences.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Testing queries</b><br>A query that runs is not a query that is right: test it against answers checked by hand<ul><li>Compare a query result with a known answer, ignoring row order</li><li>Classify a faulty query by the kind of fault</li><li>Record each fault and its fix in a log</li></ul></td><td><a href="labs/D2_4_test_queries.ipynb">Lab 2.4 · Ten queries on trial</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_4_test_queries.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-coral"><div><div class="t">Day 3 · 4 sessions · 4 labs</div><h3>Wrangle with dataframes</h3></div><a class="btn" href="slides/day3.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Loading and typing</b><br>Say what each column is before the library guesses: ids as text, nullable numbers, dates read day first<ul><li>Load a file with explicit, nullable types</li><li>Parse day-first dates and formatted numbers</li><li>Record each type decision with its reason</li></ul></td><td><a href="labs/D3_1_typed_loading.ipynb">Lab 3.1 · Typed from the start</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_1_typed_loading.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Missing values and duplicates</b><br>Remove duplicates by a key and a rule, treat each missing field on purpose, and log every row<ul><li>Tell exact duplicates from key duplicates</li><li>Keep the latest row per key with a stated rule</li><li>Write a cleaning log that accounts for every dropped or changed row</li></ul></td><td><a href="labs/D3_2_duplicates_missing.ipynb">Lab 3.2 · Duplicates, gaps and the cleaning log</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_2_duplicates_missing.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Reshape and join</b><br>Tidy data has one row per observation; melt, pivot and validated joins get it there<ul><li>Melt a wide sheet into long form</li><li>Pivot long data into one row per entity and period</li><li>Join with validated cardinality and an indicator</li></ul></td><td><a href="labs/D3_3_reshape_join.ipynb">Lab 3.3 · From a wide sheet to a checked join</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_3_reshape_join.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Same result, two engines</b><br>The same cleaning step in SQL and in a dataframe, compared row by row, shows what each engine assumes<ul><li>Translate one cleaning step between SQL and a dataframe</li><li>Compare two results row by row with an outer join</li><li>Explain eager and lazy evaluation</li></ul></td><td><a href="labs/D3_4_two_engines.ipynb">Lab 3.4 · One step, two engines</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_4_two_engines.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-purple"><div><div class="t">Day 4 · 4 sessions · 4 labs</div><h3>Formats, text and validation</h3></div><a class="btn" href="slides/day4.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Choosing a file format</b><br>Delimited, JSON Lines and columnar files differ in size, speed, the types they keep and who can read them<ul><li>Write one table in three formats</li><li>Measure size, read time and types kept</li><li>Recommend a format for a given use</li></ul></td><td><a href="labs/D4_1_file_formats.ipynb">Lab 4.1 · Three formats, measured</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_1_file_formats.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Encodings and Arabic text</b><br>Text is bytes plus an encoding; Arabic names match only after the encoding and the spelling are repaired<ul><li>Decode a file with its real code page</li><li>Repair text that was decoded twice</li><li>Normalise Arabic letters, marks and digits and measure match rates</li></ul></td><td><a href="labs/D4_2_arabic_text.ipynb">Lab 4.2 · Names that match</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Dates and time zones</b><br>Convert every date and time to one standard: Gregorian dates and times with their offset<ul><li>Convert Umm al-Qura Hijri dates to Gregorian and catch impossible ones</li><li>Convert UTC timestamps to Riyadh time with a time zone database</li><li>Find the records whose day changes with the conversion</li></ul></td><td><a href="labs/D4_3_dates_time_zones.ipynb">Lab 4.3 · One calendar, one clock</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_3_dates_time_zones.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Checks that stop a bad batch</b><br>Declare what a good batch looks like, then reject the batch or quarantine rows, always with a reason<ul><li>Declare a schema with type, range, set, key and reference rules</li><li>Run it lazily and report every failing rule</li><li>Decide between rejecting a load and quarantining rows</li></ul></td><td><a href="labs/D4_4_batch_checks.ipynb">Lab 4.4 · The batch that does not load</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_4_batch_checks.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-amber"><div><div class="t">Capstone</div><h3>Capstone: the operations brief and its live rerun</h3></div><a class="btn" href="slides/capstone.html">Open the slides</a></div>
+<div class="scroll"><table><tr><td>A ten-minute live rerun on the assessor's batch, then five minutes of questions</td></tr></table></div>
+</div>
+<h2>Capstone</h2>
+<div class="two">
+<div><p>An analysis-ready dataset and a ten-question operations brief for a new synthetic extract: tested SQL and a dataframe pipeline that rerun from raw files, a data dictionary, a cleaning log and validation rules, submitted as a public repository whose README reports the answers, then rerun live on a batch the assessor supplies</p><p><b>What you submit:</b> A public GitHub repository whose README reports the ten answers of the operations brief, with the tested SQL, the dataframe pipeline that reruns from the raw files, the data dictionary, the cleaning log and the validation rules committed. Then a ten-minute live rerun on a batch the assessor supplies, with five minutes of questions on the checks that failed.</p><p><b>Format:</b> 10 min talk and demo · 5 min Q&amp;A</p></div>
+<div><h3>Rubric</h3><div class="bar c-teal"><span>Answers against hidden references<i style="--w:100%"></i></span><b>30%</b></div><div class="bar c-cyan"><span>Pipeline reruns from raw files<i style="--w:67%"></i></span><b>20%</b></div><div class="bar c-coral"><span>Validation rules<i style="--w:67%"></i></span><b>20%</b></div><div class="bar c-purple"><span>Arabic text and date handling<i style="--w:50%"></i></span><b>15%</b></div><div class="bar c-amber"><span>Documentation<i style="--w:50%"></i></span><b>15%</b></div></div>
+</div>
+<h2>Outcomes</h2>
+<p>By the end of the course, participants can:</p>
+<div class="day"><div class="scroll"><table>
+<tr><th></th><th>Outcomes</th><th>Level</th><th>Evidence</th></tr>
+<tr><td><b>LO1</b></td><td>Identify the grain and keys of each table and predict the row count of a join before running it, given a six-table courier schema</td><td>Awareness</td><td>a grain sheet and ten join predictions, at least eight correct</td></tr>
+<tr><td><b>LO2</b></td><td>Implement SQL queries with joins, grouping, common table expressions and window functions that answer operational questions, given twenty questions from the courier's operations team</td><td>Applied</td><td>a query file that matches the hidden reference results on at least sixteen</td></tr>
+<tr><td><b>LO3</b></td><td>Prepare an analysis-ready table from raw exports with a dataframe library, handling types, missing values, duplicates, dates and reshaping, given three months of shipment exports with seeded defects</td><td>Applied</td><td>a notebook that reruns from the raw files and a cleaning log that accounts for every dropped or changed row</td></tr>
+<tr><td><b>LO4</b></td><td>Apply Arabic text normalisation and encoding repair so that names and addresses match across sources, given customer records in UTF-8 and a legacy code page, with letter variants, diacritics and Arabic-Indic digits</td><td>Applied</td><td>a match-rate table before and after normalisation, with the rules applied</td></tr>
+<tr><td><b>LO5</b></td><td>Configure schema and quality checks that reject or quarantine a bad batch with a reason, given a daily file with wrong types, out-of-range timestamps and duplicate keys</td><td>Applied</td><td>a validation run that stops the load and reports each failing rule</td></tr>
+<tr><td><b>LO6</b></td><td>Compare delimited, JSON Lines and columnar formats by size, read speed, types preserved and fitness for exchange, given the same shipment table written in three formats</td><td>Awareness</td><td>a measured comparison table with a recommended format per use</td></tr>
+</table></div></div>
+<h2>Tools</h2>
+<div class="grid">
+<div class="card c-teal"><h3>Embedded analytical SQL engine</h3><p>DuckDB · SQLite</p></div>
+<div class="card c-cyan"><h3>Dataframe library</h3><p>pandas · Polars</p></div>
+<div class="card c-coral"><h3>Columnar files</h3><p>Apache Parquet · Apache Arrow files</p></div>
+<div class="card c-purple"><h3>Schema and data checks</h3><p>Pandera · JSON Schema · plain assertions</p></div>
+<div class="card c-green"><h3>Text and calendar processing</h3><p>Python re and unicodedata modules · ICU libraries, including the Umm al-Qura calendar</p></div>
+<div class="card c-teal"><h3>Notebook environment</h3><p>JupyterLab · marimo</p></div>
+</div>
+<h2>Before you start</h2>
+<h3>Prerequisites</h3>
+<ul><li>FN-101 Python for Data and AI Work</li><li>Writes Python functions that read files and loop over records</li><li>Setup: a laptop CPU with uv, or Google Colab. No model, no key, no cloud account. Run 00_setup_check before Day 1 and the pre-work notebook 00_prework; see labs/README.md.</li></ul>
+<div class="note tip">The labs are notebooks. Open each one in Google Colab from the table above, or clone the repository and run them locally.</div>
+<h2>Sources</h2>
+<h3>SQL and the embedded database</h3>
+<ul><li><a href="https://duckdb.org/docs/stable/sql/functions/window_functions">DuckDB documentation: window functions</a></li><li><a href="https://duckdb.org/docs/stable/sql/query_syntax/qualify">DuckDB documentation: the QUALIFY clause</a></li><li><a href="https://duckdb.org/docs/stable/sql/data_types/nulls">DuckDB documentation: NULL values</a></li><li><a href="https://duckdb.org/docs/stable/data/csv/overview">DuckDB documentation: CSV import</a></li></ul>
+<h3>Dataframes and tidy data</h3>
+<ul><li><a href="https://pandas.pydata.org/docs/user_guide/missing_data.html">pandas user guide: working with missing data</a></li><li><a href="https://pandas.pydata.org/docs/user_guide/reshaping.html">pandas user guide: reshaping and pivot tables</a></li><li><a href="https://pandas.pydata.org/docs/reference/api/pandas.merge.html">pandas API reference: merge, with validate and indicator</a></li><li><a href="https://docs.pola.rs/user-guide/concepts/lazy-api/">Polars user guide: the lazy API</a></li><li><a href="https://www.jstatsoft.org/article/view/v059i10">Hadley Wickham: Tidy Data, Journal of Statistical Software 59(10), 2014</a></li></ul>
+<h3>Formats, text, calendars and validation</h3>
+<ul><li><a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180: Common Format and MIME Type for Comma-Separated Values (CSV) Files</a></li><li><a href="https://jsonlines.org/">JSON Lines</a></li><li><a href="https://parquet.apache.org/docs/">Apache Parquet documentation</a></li><li><a href="https://docs.python.org/3/library/codecs.html">Python documentation: codecs and standard encodings</a></li><li><a href="https://docs.python.org/3/library/unicodedata.html">Python documentation: unicodedata</a></li><li><a href="https://docs.python.org/3/library/zoneinfo.html">Python documentation: zoneinfo</a></li><li><a href="https://www.unicode.org/charts/PDF/U0600.pdf">The Unicode Standard: Arabic code chart (U+0600 to U+06FF)</a></li><li><a href="https://hijridate.readthedocs.io/">hijridate: Hijri and Gregorian conversion on the Umm al-Qura calendar</a></li><li><a href="https://pandera.readthedocs.io/en/stable/">Pandera documentation</a></li></ul>
+<h3>National references</h3>
+<ul><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf">Personal Data Protection Law</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf">Implementing Regulation of the Personal Data Protection Law</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf">NDMO Data Classification Policy</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/DataManagementPersonalDataProtectionStandards.pdf">NDMO Data Management and Personal Data Protection Standards</a></li></ul>
+<h2>Files and links</h2>
+<div class="files">
+<a href="practice.html"><b>practice.html</b><span>Practice questions with feedback</span></a>
+<a href="index.md"><b>index.md</b><span>This page as Markdown, for an AI assistant</span></a>
+<a href="llms.txt"><b>llms.txt</b><span>The course for AI assistants (llms.txt)</span></a>
+<a href="https://github.com/SDAIAAcademy/fn-104"><b>SDAIAAcademy/fn-104</b><span>The course repository</span></a>
+</div>
+</main>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · SQL and Data Wrangling<br><span class="muted">Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 36af48f</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T15:28:55Z","version":"2027.1.0","commit":"36af48f"},"course":{"id":"fn-104","code":"FN-104","title":"SQL and Data Wrangling","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-104/","repo":"SDAIAAcademy/fn-104","home":"index.html"},"ai":{"context":{"course":"context/course.md","courseJs":"context/course.js","day":null,"llms":"llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="_engine/academy.js"></script>
+</body>
+</html>

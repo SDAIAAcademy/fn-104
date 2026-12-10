@@ -1,0 +1,14 @@
+{
+ "rows_raw": 17615,
+ "exact_duplicates": 382,
+ "rows_clean": 16987,
+ "hub_filled": 279,
+ "weight_missing": 353,
+ "cod_zero": 203,
+ "status_counts": {
+  "cancelled": 236,
+  "delivered": 16230,
+  "in_transit": 273,
+  "returned": 248
+ }
+}

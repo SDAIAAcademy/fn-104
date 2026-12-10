@@ -1,0 +1,10 @@
+{
+ "status": [
+  "cancelled",
+  "in_transit"
+ ],
+ "shipments": [
+  236,
+  232
+ ]
+}

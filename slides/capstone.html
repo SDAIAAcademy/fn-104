@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone · Capstone: the operations brief and its live rerun · SQL and Data Wrangling</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="capstone.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="SQL and Data Wrangling" data-track="foundations" data-day="Capstone">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · SQL and Data Wrangling</div>
+  <h1>Capstone: the operations brief and its live rerun</h1>
+  <p class="lead mt">Capstone: A ten-minute live rerun on the assessor's batch, then five minutes of questions</p>
+  <div class="meta"><span class="track">Data &amp; AI Foundations Track</span><span>4 teaching days + capstone day</span><span>10 min talk and demo · 5 min Q&amp;A</span><span>FN-104</span></div>
+  <aside class="notes"><p>Today is theirs: keep your own talking to the opening and the closing. Before the room fills, generate the live batch with a seed nobody has seen (uv run python mirsal_data.py --capstone --seed &lt;yours&gt; --out capstone/raw_live), run the reference script from the private exams folder on it, and keep the answers on your own screen. Confirm screen sharing and that each participant has a clean clone ready.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Capstone</div>
+  <h2>How the day runs</h2>
+  <div class="agenda">
+    <div class="item now"><div><b>The brief and the rubric</b><small>what is scored, and how the live rerun works</small></div></div>
+    <div class="item"><div><b>Final prep</b><small>a clean clone, one full run, the README checked against it</small></div></div>
+    <div class="item"><div><b>Live reruns</b><small>ten minutes each on the assessor's batch, then five minutes of questions</small></div></div>
+    <div class="item"><div><b>Review and closing</b><small>what the reruns showed, the follow-up task, what next</small></div></div>
+  </div>
+  <aside class="notes"><p>With eight participants the reruns take two hours with changeovers; plan a break after the fourth. Breaks are not slides: press B when the room needs one.</p></aside>
+</section>
+
+<section class="slide" id="the-brief" data-label="The brief" data-lo="LO1 LO2 LO3 LO4 LO5 LO6" data-n="3">
+  <div class="kicker">The November operations brief</div>
+  <h2>Ten answers operations can trust, and a pipeline integration can rerun</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li><b>Tested SQL</b> for the ten questions: grain, NULLs, fan-out, ranking with ties, weeks, first attempts in time order</li>
+      <li><b>A dataframe pipeline</b> from the raw export to the analysis-ready table, with a cleaning log</li>
+      <li><b>Arabic text and dates:</b> billing matched to the CRM; Hijri and UTC converted</li>
+    </ul>
+    <ul class="bullets small">
+      <li><b>Validation rules</b> run on three daily batches: load, quarantine or reject, with reasons</li>
+      <li><b>A data dictionary</b> with an NDMO classification level for every column</li>
+      <li><b>Pseudonymised</b> customer ids in every published table</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The full brief is labs/capstone/README.md; the extract comes from mirsal_data.py --capstone (seed 2027, November 2026, about 5,000 shipments). Every item maps to a day: questions 1 to 7 to Days 1 and 2, the pipeline to Day 3, questions 8 to 10 and the rules to Day 4. The four classification levels are Top Secret, Secret, Restricted and Public; names and phones are personal data under the PDPL, and the PDPL limits collection to the minimum necessary, which is why ids are pseudonymised.</p></aside>
+</section>
+
+<section class="slide" id="live-rerun" data-label="The live rerun" data-lo="LO3 LO5" data-n="4">
+  <div class="kicker">What the assessor runs</div>
+  <h2>A batch you have not seen, from a clean clone of your repository</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="the live rerun"><code class="language-bash">git <span class="hljs-built_in">clone</span> &lt;your repository&gt; rerun &amp;&amp; <span class="hljs-built_in">cd</span> rerun
+<span class="hljs-comment"># the commands of your README, pointed at</span>
+<span class="hljs-comment"># the assessor&#x27;s folder, for example:</span>
+uv run python pipeline.py --raw &lt;assessor<span class="hljs-string">&#x27;s folder&gt;</span></code></pre>
+    <table class="t small">
+      <tr><th>Must show</th></tr>
+      <tr><td>the ten answers, from this batch</td></tr>
+      <tr><td>the cleaning log: rows in, out and dropped, per rule</td></tr>
+      <tr><td>each daily batch: load, quarantine or reject, and why</td></tr>
+    </table>
+  </div>
+  <div class="callout warn small mt"><b>Clone it yourself first,</b> into a new folder. A path that exists only on your laptop fails the run.</div>
+  <aside class="notes"><p>The batch is written by the same generator with an unseen seed, so the answers differ from the submitted README but the method must not. Compare the ten answers with the reference script's output for that seed: a hard-coded number shows up at once. The two usual failures in a clean clone are a path to the author's laptop and a file that was generated but never committed, or committed when it should have been generated.</p></aside>
+</section>
+
+<section class="slide" id="rubric" data-label="The rubric" data-lo="LO1 LO2 LO3 LO4 LO5 LO6" data-n="5">
+  <div class="kicker">How the repository is scored</div>
+  <h2>The rubric</h2>
+  <div class="bars">
+    <div class="row"><span>Answers against hidden references</span><div class="bar c-teal" style="--w:100%"></div><span class="val">30%</span></div>
+    <div class="row"><span>Pipeline reruns from raw files</span><div class="bar c-cyan" style="--w:67%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Validation rules</span><div class="bar c-coral" style="--w:67%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Arabic text and date handling</span><div class="bar c-purple" style="--w:50%"></div><span class="val">15%</span></div>
+    <div class="row"><span>Documentation</span><div class="bar c-amber" style="--w:50%"></div><span class="val">15%</span></div>
+  </div>
+  <div class="callout tip mt"><b>The repository is 50% of your result, the live rerun 20%,</b> the supervised check 30%. The pass mark is 70%.</div>
+  <aside class="notes"><p>Full marks on answers: all ten equal the reference, rounding as the brief states; question 5 keeps ties, so a hub may have four rows. Pipeline: one command from raw files, and in equals out plus dropped in the log. Validation: the defective batch is quarantined row by row with a reason, the batch with a missing column is rejected. Arabic and dates: the partner file repaired, the match rate reported with its rules, the Riyadh day used for questions 8 and 10. Documentation: dictionary with types, meanings and classification, and every assistant-written query with its test. Passing also needs at least 60% on the supervised check.</p></aside>
+</section>
+
+<section class="slide" id="format" data-label="Format" data-n="6">
+  <div class="kicker">Format</div>
+  <h2>Ten minutes of live rerun, then five minutes of questions</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>3 · Run it</h4><p class="small mb0">Clean clone, the assessor's folder, one command. Talk while it runs.</p></div>
+    <div class="card c-cyan"><h4>4 · The answers</h4><p class="small mb0">The ten answers, and the query behind one the assessor picks.</p></div>
+    <div class="card c-coral"><h4>3 · The batches</h4><p class="small mb0">Which batch loads, which rows are held and why, which is rejected.</p></div>
+  </div>
+  <div class="callout note mt"><b>Questions.</b> Five minutes on the checks that failed: what each rule caught, and what you would tell the producer.</div>
+  <aside class="notes"><p>Pick the query to explain from their repository before they start: the slowest routes (ties) or the first-attempt rate (time order against attempt_no) are the most telling. If an assistant wrote it and the participant cannot say what it reads and why it is right, note it: the capstone allows assistants, and explaining their output is what is assessed. Keep strictly to time.</p></aside>
+</section>
+
+<section class="slide order" id="running-order" data-label="Running order" data-n="7">
+  <div class="kicker">Running order</div>
+  <h2>Who reruns when</h2>
+  <table class="t small">
+    <tr><th>#</th><th>Participant</th><th>Query to explain</th></tr>
+    <tr><td>1</td><td><input placeholder="name"></td><td><input placeholder="question"></td></tr>
+    <tr><td>2</td><td><input placeholder="name"></td><td><input placeholder="question"></td></tr>
+    <tr><td>3</td><td><input placeholder="name"></td><td><input placeholder="question"></td></tr>
+    <tr><td>4</td><td><input placeholder="name"></td><td><input placeholder="question"></td></tr>
+    <tr><td>5</td><td><input placeholder="name"></td><td><input placeholder="question"></td></tr>
+    <tr><td>6</td><td><input placeholder="name"></td><td><input placeholder="question"></td></tr>
+    <tr><td>7</td><td><input placeholder="name"></td><td><input placeholder="question"></td></tr>
+    <tr><td>8</td><td><input placeholder="name"></td><td><input placeholder="question"></td></tr>
+  </table>
+  <aside class="notes"><p>Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.</p></aside>
+</section>
+
+<section class="slide dark" id="final-prep" data-label="Before the first rerun" data-n="8">
+  <div class="kicker">Before the first rerun</div>
+  <h1>Final prep · 20 minutes</h1>
+  <div class="timer" data-minutes="20"></div>
+  <p class="lead">Clone your repository into a new folder, run it once, and check the numbers against your README.</p>
+  <aside class="notes"><p>Press T to start the timer. Copy the live batch to a shared folder now, so the first participant does not wait for it.</p></aside>
+</section>
+
+<section class="slide dark presenting" id="now-presenting" data-label="Now rerunning" data-n="9">
+  <div class="kicker center">Now rerunning</div>
+  <div class="center"><input placeholder="Participant · query to explain"></div>
+  <div class="timers mt">
+    <div><h3>Live rerun</h3><div class="timer" data-minutes="10"></div></div>
+    <div><h3>Questions</h3><div class="timer" data-minutes="5"></div></div>
+  </div>
+  <aside class="notes"><p>Type the participant's name and press T to start the first timer; start the second when the questions begin. Reuse this slide for every participant.</p></aside>
+</section>
+
+<section class="slide" id="review" data-label="Trainer review" data-n="10">
+  <div class="kicker">Trainer review</div>
+  <h2>What the reruns showed</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several pipelines got right.</p></div>
+    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most would fix next.</p></div>
+    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+  </div>
+  <aside class="notes"><p>Fill these in from your scoring notes during the last break. Name repositories for strengths; keep gaps anonymous. Gaps worth checking for: fees summed after a join to attempts, first attempts taken by attempt_no, a top three that drops ties, the UTC day used for cash collected, and a validation that stops at the first failing rule.</p></aside>
+</section>
+
+<section class="slide" id="what-next" data-label="After the course" data-n="11">
+  <div class="kicker">After the course</div>
+  <h2>The follow-up task, and where to go next</h2>
+  <ul class="bullets">
+    <li><b>Follow-up task.</b> Generate December (<code>--seed 31 --month 2026-12</code>), rerun your pipeline, and explain every check that fails.</li>
+    <li><b>Keep the repository.</b> It is the evidence of your Foundations badge.</li>
+    <li><b>Next Academy course:</b> AE-306 Modern Data Engineering takes these skills to pipelines, data contracts, table formats and governance.</li>
+  </ul>
+  <aside class="notes"><p>The command is in labs/capstone/README.md. The catalog names a tracked follow-up task for this format; confirm its deadline with the programme office before the cohort. AE-306 starts where this course stops: partitioning, contracts and governance were left out of FN-104 on purpose because AE-306 teaches them.</p></aside>
+</section>
+
+<section class="slide dark" id="thanks" data-label="Thank you" data-n="12">
+  <div class="kicker">SDAIA Academy</div>
+  <h1>Thank you</h1>
+  <p class="lead">SQL and Data Wrangling</p>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T15:28:55Z","version":"2027.1.0","commit":"36af48f"},"course":{"id":"fn-104","code":"FN-104","title":"SQL and Data Wrangling","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-104/","repo":"SDAIAAcademy/fn-104","home":"../index.html"},"deck":{"id":"capstone","kind":"capstone","day":5,"label":"Capstone","title":"Capstone: the operations brief and its live rerun","prev":"day4.html","next":null,"md":"capstone.md","alt":{}},"sessions":[],"slides":[{"id":"title","n":1,"title":"Capstone: the operations brief and its live rerun","kind":"title","session":0,"hash":"387d809c","md":"#### [capstone#title] Capstone: the operations brief and its live rerun\n\n*SDAIA Academy · SQL and Data Wrangling*\n\nCapstone: A ten-minute live rerun on the assessor's batch, then five minutes of questions\n\nData & AI Foundations Track · 4 teaching days + capstone day · 10 min talk and demo · 5 min Q&A · FN-104","notes":"Today is theirs: keep your own talking to the opening and the closing. Before the room fills, generate the live batch with a seed nobody has seen (uv run python mirsal_data.py --capstone --seed \\\u003cyours> --out capstone/raw_live), run the reference script from the private exams folder on it, and keep the answers on your own screen. Confirm screen sharing and that each participant has a clean clone ready.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"How the day runs","kind":"content","session":0,"hash":"16f66a20","md":"#### [capstone#agenda] How the day runs\n\n*Capstone*\n\n- **The brief and the rubric**: what is scored, and how the live rerun works\n- **Final prep**: a clean clone, one full run, the README checked against it\n- **Live reruns**: ten minutes each on the assessor's batch, then five minutes of questions\n- **Review and closing**: what the reruns showed, the follow-up task, what next","notes":"With eight participants the reruns take two hours with changeovers; plan a break after the fourth. Breaks are not slides: press B when the room needs one.","minutes":null,"lo":[]},{"id":"the-brief","n":3,"title":"Ten answers operations can trust, and a pipeline integration can rerun","kind":"content","session":0,"hash":"5a2f6f50","md":"#### [capstone#the-brief] Ten answers operations can trust, and a pipeline integration can rerun\n\n*The November operations brief*\n\n- **Tested SQL** for the ten questions: grain, NULLs, fan-out, ranking with ties, weeks, first attempts in time order\n- **A dataframe pipeline** from the raw export to the analysis-ready table, with a cleaning log\n- **Arabic text and dates:** billing matched to the CRM; Hijri and UTC converted\n\n- **Validation rules** run on three daily batches: load, quarantine or reject, with reasons\n- **A data dictionary** with an NDMO classification level for every column\n- **Pseudonymised** customer ids in every published table","notes":"The full brief is labs/capstone/README.md; the extract comes from mirsal_data.py --capstone (seed 2027, November 2026, about 5,000 shipments). Every item maps to a day: questions 1 to 7 to Days 1 and 2, the pipeline to Day 3, questions 8 to 10 and the rules to Day 4. The four classification levels are Top Secret, Secret, Restricted and Public; names and phones are personal data under the PDPL, and the PDPL limits collection to the minimum necessary, which is why ids are pseudonymised.","minutes":null,"lo":["LO1","LO2","LO3","LO4","LO5","LO6"]},{"id":"live-rerun","n":4,"title":"A batch you have not seen, from a clean clone of your repository","kind":"content","session":0,"hash":"bd92110f","md":"#### [capstone#live-rerun] A batch you have not seen, from a clean clone of your repository\n\n*What the assessor runs*\n\n```bash\n# file: the live rerun\ngit clone \u003cyour repository> rerun && cd rerun\n# the commands of your README, pointed at\n# the assessor's folder, for example:\nuv run python pipeline.py --raw \u003cassessor's folder>\n```\n\n| Must show |\n| --- |\n| the ten answers, from this batch |\n| the cleaning log: rows in, out and dropped, per rule |\n| each daily batch: load, quarantine or reject, and why |\n\n> **Clone it yourself first,** into a new folder. A path that exists only on your laptop fails the run.","notes":"The batch is written by the same generator with an unseen seed, so the answers differ from the submitted README but the method must not. Compare the ten answers with the reference script's output for that seed: a hard-coded number shows up at once. The two usual failures in a clean clone are a path to the author's laptop and a file that was generated but never committed, or committed when it should have been generated.","minutes":null,"lo":["LO3","LO5"]},{"id":"rubric","n":5,"title":"The rubric","kind":"content","session":0,"hash":"1febb7c9","md":"#### [capstone#rubric] The rubric\n\n*How the repository is scored*\n\n| Item | Value |\n| --- | --- |\n| Answers against hidden references | 30% |\n| Pipeline reruns from raw files | 20% |\n| Validation rules | 20% |\n| Arabic text and date handling | 15% |\n| Documentation | 15% |\n\n> **The repository is 50% of your result, the live rerun 20%,** the supervised check 30%. The pass mark is 70%.","notes":"Full marks on answers: all ten equal the reference, rounding as the brief states; question 5 keeps ties, so a hub may have four rows. Pipeline: one command from raw files, and in equals out plus dropped in the log. Validation: the defective batch is quarantined row by row with a reason, the batch with a missing column is rejected. Arabic and dates: the partner file repaired, the match rate reported with its rules, the Riyadh day used for questions 8 and 10. Documentation: dictionary with types, meanings and classification, and every assistant-written query with its test. Passing also needs at least 60% on the supervised check.","minutes":null,"lo":["LO1","LO2","LO3","LO4","LO5","LO6"]},{"id":"format","n":6,"title":"Ten minutes of live rerun, then five minutes of questions","kind":"content","session":0,"hash":"7e09590f","md":"#### [capstone#format] Ten minutes of live rerun, then five minutes of questions\n\n*Format*\n\n- **3 · Run it.** Clean clone, the assessor's folder, one command. Talk while it runs.\n- **4 · The answers.** The ten answers, and the query behind one the assessor picks.\n- **3 · The batches.** Which batch loads, which rows are held and why, which is rejected.\n\n> **Questions.** Five minutes on the checks that failed: what each rule caught, and what you would tell the producer.","notes":"Pick the query to explain from their repository before they start: the slowest routes (ties) or the first-attempt rate (time order against attempt_no) are the most telling. If an assistant wrote it and the participant cannot say what it reads and why it is right, note it: the capstone allows assistants, and explaining their output is what is assessed. Keep strictly to time.","minutes":null,"lo":[]},{"id":"running-order","n":7,"title":"Who reruns when","kind":"order","session":0,"hash":"0cd45f09","md":"#### [capstone#running-order] Who reruns when\n\n*Running order*\n\n| # | Participant | Query to explain |\n| --- | --- | --- |\n| 1 |  |  |\n| 2 |  |  |\n| 3 |  |  |\n| 4 |  |  |\n| 5 |  |  |\n| 6 |  |  |\n| 7 |  |  |\n| 8 |  |  |","notes":"Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.","minutes":null,"lo":[]},{"id":"final-prep","n":8,"title":"Final prep · 20 minutes","kind":"content","session":0,"hash":"553bc9b6","md":"#### [capstone#final-prep] Final prep · 20 minutes\n\n*Before the first rerun*\n\nClone your repository into a new folder, run it once, and check the numbers against your README.","notes":"Press T to start the timer. Copy the live batch to a shared folder now, so the first participant does not wait for it.","minutes":null,"lo":[]},{"id":"now-presenting","n":9,"title":"Live rerun","kind":"presenting","session":0,"hash":"b890db88","md":"#### [capstone#now-presenting] Live rerun\n\n*Now rerunning*\n\n##### Questions","notes":"Type the participant's name and press T to start the first timer; start the second when the questions begin. Reuse this slide for every participant.","minutes":null,"lo":[]},{"id":"review","n":10,"title":"What the reruns showed","kind":"content","session":0,"hash":"002c330f","md":"#### [capstone#review] What the reruns showed\n\n*Trainer review*\n\n- **Strongest patterns.** What several pipelines got right.\n- **Common gaps.** What most would fix next.\n- **One surprise.** Something nobody expected.","notes":"Fill these in from your scoring notes during the last break. Name repositories for strengths; keep gaps anonymous. Gaps worth checking for: fees summed after a join to attempts, first attempts taken by attempt_no, a top three that drops ties, the UTC day used for cash collected, and a validation that stops at the first failing rule.","minutes":null,"lo":[]},{"id":"what-next","n":11,"title":"The follow-up task, and where to go next","kind":"content","session":0,"hash":"bee9a8ff","md":"#### [capstone#what-next] The follow-up task, and where to go next\n\n*After the course*\n\n- **Follow-up task.** Generate December (`--seed 31 --month 2026-12`), rerun your pipeline, and explain every check that fails.\n- **Keep the repository.** It is the evidence of your Foundations badge.\n- **Next Academy course:** AE-306 Modern Data Engineering takes these skills to pipelines, data contracts, table formats and governance.","notes":"The command is in labs/capstone/README.md. The catalog names a tracked follow-up task for this format; confirm its deadline with the programme office before the cohort. AE-306 starts where this course stops: partitioning, contracts and governance were left out of FN-104 on purpose because AE-306 teaches them.","minutes":null,"lo":[]},{"id":"thanks","n":12,"title":"Thank you","kind":"content","session":0,"hash":"12fb5e82","md":"#### [capstone#thanks] Thank you\n\n*SDAIA Academy*\n\nSQL and Data Wrangling","notes":"","minutes":null,"lo":[]}],"activities":[],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"capstone.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>
