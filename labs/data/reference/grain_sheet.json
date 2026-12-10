@@ -1,0 +1,39 @@
+{
+ "hubs": [
+  "one row per hub",
+  [
+   "hub_id"
+  ]
+ ],
+ "routes": [
+  "one row per delivery route of a hub",
+  [
+   "route_id"
+  ]
+ ],
+ "couriers": [
+  "one row per courier per stint at a hub",
+  [
+   "courier_id",
+   "valid_from"
+  ]
+ ],
+ "customers": [
+  "one row per customer",
+  [
+   "customer_id"
+  ]
+ ],
+ "shipments": [
+  "one row per shipment",
+  [
+   "shipment_id"
+  ]
+ ],
+ "delivery_attempts": [
+  "one row per delivery attempt",
+  [
+   "attempt_id"
+  ]
+ ]
+}

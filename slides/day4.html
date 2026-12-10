@@ -1,0 +1,407 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Day 3 cleaned what came from inside Mirsal Express. Today is the boundary: files that go to partners, files that come from a legacy system in another encoding, another calendar and another clock, and a daily batch that must be stopped before it reaches the database. The capstone brief comes at the end of the day.</p></aside>
+</section>
+
+<section class="slide" id="review-day-3" data-lo="LO3">
+  <div class="kicker">Review of Day 3</div>
+  <h2>The cleaning log that does not add up</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">A cleaning log reads: 17,615 rows in, 382 exact copies dropped, 246 key duplicates dropped, 16,990 rows out. What do you do before anyone uses the table?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats a small gap as rounding, when every row is a whole record">Accept it: three rows in seventeen thousand is noise</div>
+      <div class="opt" data-why="Believes duplicates are the only way rows change, so re-running the same rule will fix it">Run the duplicate rule a second time</div>
+      <div class="opt" data-ok>Find the three rows the log does not account for</div>
+      <div class="opt" data-why="Fixes the record instead of the pipeline">Change the log to 16,987 rows out</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> In must equal out plus dropped, per rule: 17,615 − 382 − 246 = 16,987. Three rows came from somewhere no rule names, perhaps a join that fanned out; the log has to say which.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. The numbers are Lab 3.2's, with the output changed by three. Ask the room where three extra rows could come from: a merge without validate is the usual answer, Day 1's fan-out in a new place.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda"></section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="three-uses" data-lo="LO6">
+  <div class="kicker">The integration engineer's question</div>
+  <h2>One table, three destinations: a partner, an archive, a feed</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>A partner</h4><p class="small mb0">Tools unknown. Must open the file without asking which library it needs.</p></div>
+    <div class="card c-cyan"><h4>The monthly archive</h4><p class="small mb0">Read many times, by analysts, for months. Size and speed matter; types must survive.</p></div>
+    <div class="card c-purple"><h4>An event feed</h4><p class="small mb0">Records arrive one at a time and are appended. Each must be complete on its own.</p></div>
+  </div>
+  <p class="small mt">The table is the 16,987 clean shipments from Lab 3.2. Lab 4.1 writes it three ways and measures.</p>
+  <aside class="notes"><p>Ask the room which format each would choose before showing any number. Write the votes on the board; the lab measures them. Most rooms choose CSV for everything, because it is what they know.</p></aside>
+</section>
+
+<section class="slide" id="three-formats" data-lo="LO6">
+  <div class="kicker">What each format stores</div>
+  <h2>Text by rows, records by lines, or typed columns</h2>
+  <table class="t small">
+    <tr><th>Format</th><th>Layout</th><th>Types stored</th><th>Defined by</th></tr>
+    <tr><td>CSV</td><td>rows of text fields</td><td>none</td><td>RFC 4180</td></tr>
+    <tr><td>JSON Lines</td><td>one JSON object per line</td><td>string, number, true/false, null</td><td>jsonlines.org</td></tr>
+    <tr class="hl"><td>Parquet</td><td>columns, in row groups, compressed</td><td>every column's type, in the file</td><td>Apache Parquet</td></tr>
+  </table>
+  <p class="small mt-s">JSON has no date type: a timestamp travels as text, and the reader must guess or be told.</p>
+  <aside class="notes"><p>Sources: RFC 4180 defines only fields, separators and quoting; JSON Lines is JSON with one value per line; the Parquet documentation describes the column chunks and the schema in the file footer. The JSON point explains a result in Lab 4.1: created_at comes back as a timestamp only because pandas guesses from the ISO text.</p></aside>
+</section>
+
+<section class="slide" id="format-measures" data-lo="LO6">
+  <div class="kicker">Measured in Lab 4.1</div>
+  <h2>Parquet is a third the size of CSV and keeps all five types</h2>
+  <table class="t small">
+    <tr><th>Format</th><th>Size</th><th>Read, best of 7</th><th>Types kept</th></tr>
+    <tr><td>CSV</td><td>2,017.6 KB</td><td>7.6 ms</td><td>3 of 5</td></tr>
+    <tr><td>JSON Lines</td><td>4,995.1 KB</td><td>101.8 ms</td><td>4 of 5</td></tr>
+    <tr class="hl"><td>Parquet</td><td>600.6 KB</td><td>12.3 ms</td><td>5 of 5</td></tr>
+  </table>
+  <p class="small mt-s">CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. CSV reads fastest here because this table is small and its reader is mature.</p>
+  <aside class="notes"><p>Numbers from one run of the Lab 4.1 solution on a laptop CPU; read times vary by machine, sizes do not. The five columns checked: phone, created_at, fee_sar, cod_sar, weight_missing. Ask why CSV beat Parquet on speed: at 17,000 rows the fixed cost of opening a Parquet file dominates; on millions of rows, or when reading two columns of thirty, Parquet wins.</p></aside>
+</section>
+
+<section class="slide" id="codecs" data-lo="LO6">
+  <div class="kicker">The stretch: compression codecs</div>
+  <h2>Most of Parquet's saving is the column layout; the codec adds the rest</h2>
+  <div class="bars">
+    <div class="row"><span>no compression</span><div class="bar c-coral" style="--w:100%"></div><span class="val">926.7 KB</span></div>
+    <div class="row"><span>snappy (the default)</span><div class="bar c-cyan" style="--w:65%"></div><span class="val">600.6 KB</span></div>
+    <div class="row"><span>gzip</span><div class="bar c-teal" style="--w:52%"></div><span class="val">478.6 KB</span></div>
+    <div class="row"><span>zstd</span><div class="bar c-teal" style="--w:51%"></div><span class="val">474.7 KB</span></div>
+  </div>
+  <p class="small mt">Even uncompressed, Parquet is less than half the CSV's 2,017.6 KB.</p>
+  <aside class="notes"><p>From the Lab 4.1 stretch. The column layout puts similar values together, and dictionary encoding stores a hub code once per column chunk. zstd is a good default for an archive that is written once and read often; snappy is pyarrow's default because it is fast to write.</p></aside>
+</section>
+
+<section class="slide" id="recommend" data-lo="LO6">
+  <div class="kicker">The recommendation</div>
+  <h2>Choose by the reader, not by habit</h2>
+  <table class="t small">
+    <tr><th>Use</th><th>Format</th><th>Because</th></tr>
+    <tr><td>a partner whose tools are unknown</td><td>CSV + a data dictionary</td><td>every tool reads it; the dictionary carries the types</td></tr>
+    <tr class="hl"><td>the monthly archive and analysis</td><td>Parquet</td><td>smallest, fast, and the types travel in the file</td></tr>
+    <tr><td>an event feed or API log</td><td>JSON Lines</td><td>each line is a complete record; appendable</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> A CSV sent without a dictionary: the partner reads phones as numbers, and the leading 0 is gone before anyone notices.</div>
+  <aside class="notes"><p>This is the LO6 evidence: the table from step 5 of Lab 4.1, with a reason per use. Accept other answers with a good reason; for instance Parquet to a partner who uses the same tools. The point is that the choice has a reason a colleague can check.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO6">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which format for the archive?</h2>
+  <div class="quiz" data-type="single" data-lo="LO6">
+    <p class="lead">Analysts will read each month's shipments many times, usually a few columns at a time, and need the timestamps as timestamps. Which format do you archive in?</p>
+    <div class="opts">
+      <div class="opt" data-ok>Parquet</div>
+      <div class="opt" data-why="Believes the format every tool opens is also best for repeated analysis; it stores no types and reads every column">CSV</div>
+      <div class="opt" data-why="Believes JSON stores dates; it has no date type and was the largest file">JSON Lines</div>
+      <div class="opt" data-why="Believes a spreadsheet file is an archive format; it has row limits and no reliable types across tools">An Excel workbook</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Parquet stores each column's type in the file and lets a reader take only the columns it needs; in Lab 4.1 it was also the smallest, at 600.6 KB.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. If someone argues for CSV, ask how the next analyst learns that phone is text: only from a separate document, which is what the partner case needs anyway.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-1" data-auto="lab" data-lab="4.1">
+  <aside class="notes"><p>Usual problems: reading the JSON Lines file without lines=True; comparing timestamps with different time units (the lab compares values, not dtypes); timing a single run. MX_QUICK=1 takes the best of 3 instead of 7. Everyone starts from data/reference/clean_shipments.parquet, so nobody depends on finishing Lab 3.2.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="bytes-not-text" data-lo="LO4">
+  <div class="kicker">A file is bytes</div>
+  <h2>The same name is different bytes in each encoding</h2>
+  <table class="t small">
+    <tr><th>Encoding</th><th>Bytes of علان</th></tr>
+    <tr><td>Windows-1256 (<code>cp1256</code>)</td><td><code>da e1 c7 e4</code>: one byte per letter</td></tr>
+    <tr class="hl"><td>UTF-8</td><td><code>d8 b9 d9 84 d8 a7 d9 86</code>: two bytes per Arabic letter</td></tr>
+  </table>
+  <ul class="bullets small mt-s">
+    <li>The legacy billing export is in Windows-1256; read as UTF-8, it fails at the first Arabic byte</li>
+    <li>The encoding is not in a CSV file. Ask the producer, or test candidates on a word you know</li>
+  </ul>
+  <aside class="notes"><p>Run the encode calls live: "علان".encode("cp1256") and .encode("utf-8"). Source: the Python codecs documentation lists cp1256 and iso8859_6 as the Arabic legacy encodings. The failure in Lab 4.2 step 1 is a UnicodeDecodeError, which is the good case: the bad case is the next slide, where nothing fails.</p></aside>
+</section>
+
+<section class="slide" id="decoded-twice" data-lo="LO4">
+  <div class="kicker">Text decoded twice</div>
+  <h2>Names that look like nonsense were read in the wrong encoding and saved again</h2>
+  <p class="lead"><span dir="rtl">ط¹ظ„ط§ظ†</span> in the partner file is <span dir="rtl">علان</span>.</p>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · UTF-8 bytes</b><code>d8 b9 d9 84 …</code> for علان</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-coral frag" data-frag="b"><b>2 · Read as cp1256</b>each byte becomes a letter: ط¹ ظ„ …</div>
+    <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Saved as UTF-8</b>valid text, wrong letters</div>
+  </div>
+  <div class="callout tip mt frag"><b>Takeaway.</b> Undo the wrong step: <code>s.encode("cp1256").decode("utf-8")</code>. Nothing raised an error at any step.</div>
+  <aside class="notes"><p>Press once per step. The tell is the repeated ظ and ط: in cp1256 they are the bytes d8 and d9 that begin every Arabic letter in UTF-8. The partner file in Lab 4.2 is like this; every name repairs with the one line. The repair function returns the text unchanged when it does not round-trip, so it is safe on text that was right.</p></aside>
+</section>
+
+<section class="slide" id="letter-variants" data-lo="LO4">
+  <div class="kicker">One name, many spellings</div>
+  <h2>Arabic names vary in ways a computer sees as different text</h2>
+  <table class="t small">
+    <tr><th>Variant</th><th>Example</th><th>Rule</th></tr>
+    <tr><td>diacritics (marks)</td><td>عَلَّان · علان</td><td>remove Unicode category Mn</td></tr>
+    <tr><td>tatweel</td><td>فـلان · فلان</td><td>remove U+0640</td></tr>
+    <tr><td>alef forms</td><td>إفلان · افلان</td><td>أ إ آ ٱ become ا</td></tr>
+    <tr><td>ya and ta marbuta</td><td>فلانة · فلانه</td><td>ى becomes ي, and ة becomes ه</td></tr>
+    <tr><td>a split compound</td><td>عبد الفلان · عبدالفلان</td><td>join عبد to the next word</td></tr>
+    <tr><td>digits</td><td>٠٥٥١٢٣٤٥٦٧ · 0551234567</td><td>Arabic-Indic to Western; +966 to 0</td></tr>
+  </table>
+  <aside class="notes"><p>Source: the Unicode Arabic code chart, U+0600 to U+06FF, and the unicodedata documentation for categories. Ask a native speaker in the room whether ة and ه are the same letter: they are not, which is why the rules build a matching key and the original name is kept.</p></aside>
+</section>
+
+<section class="slide" id="match-rates" data-lo="LO4">
+  <div class="kicker">Measured in Lab 4.2</div>
+  <h2>Seven rules took the match rate from 35.0% to 98.9%, with no wrong match</h2>
+  <div class="bars">
+    <div class="row"><span>no rule</span><div class="bar c-coral" style="--w:35%"></div><span class="val">35.0%</span></div>
+    <div class="row"><span>+ phone</span><div class="bar c-cyan" style="--w:62%"></div><span class="val">61.9%</span></div>
+    <div class="row"><span>+ spaces, diacritics</span><div class="bar c-cyan" style="--w:71%"></div><span class="val">71.2%</span></div>
+    <div class="row"><span>+ tatweel</span><div class="bar c-teal" style="--w:82%"></div><span class="val">81.8%</span></div>
+    <div class="row"><span>+ alef</span><div class="bar c-teal" style="--w:92%"></div><span class="val">91.8%</span></div>
+    <div class="row"><span>+ ya_ta, abd</span><div class="bar c-teal" style="--w:99%"></div><span class="val">98.9%</span></div>
+  </div>
+  <p class="small mt">1,800 billing accounts; every match checked against the truth file.</p>
+  <aside class="notes"><p>Full table from Lab 4.2: no rule 630; phone 1,114; spaces 1,240; diacritics 1,281; tatweel 1,472; alef 1,653; ya_ta 1,753; abd 1,780. The phone rule adds the most, 484 accounts, because billing writes +966 and the CRM writes 05. Every match was correct; a rule that merged two customers would show matched above correct.</p></aside>
+</section>
+
+<section class="slide" id="key-not-value" data-lo="LO4">
+  <div class="kicker">Where the rules go</div>
+  <h2>Normalise into a matching key; keep the name as it was written</h2>
+  <pre class="code s" data-file="Lab 4.2 · match"><code class="language-python">billing["name_key"]  = billing.customer_name.map(norm_name)
+billing["phone_key"] = billing.mobile.map(norm_phone)
+crm["name_key"]      = crm.name_ar.map(norm_name)
+crm["phone_key"]     = crm.phone.map(norm_phone)
+pairs = billing.merge(crm, on=["name_key", "phone_key"])</code></pre>
+  <div class="callout warn mt"><b>What goes wrong.</b> Writing the key over the name: a letter is lost for good, and the customer's letter arrives addressed as فلانه.</div>
+  <aside class="notes"><p>Shortened from the lab's match function, which also keeps only accounts with exactly one CRM match. The name and phone are personal data under the PDPL; the keys are too. In the capstone, both are replaced by a pseudonymous id in every published table.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>A rule that raised the match rate</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">A colleague adds a rule that removes every space from names. The match rate rises from 98.9% to 99.6%. What must you check before keeping the rule?</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes a higher rate is better by itself">Nothing: the rate went up</div>
+      <div class="opt" data-why="Believes speed is the risk of a text rule">That the rule runs fast on the whole file</div>
+      <div class="opt" data-why="Believes the risk is in the CRM side only">That the CRM has no spaces in its names</div>
+      <div class="opt" data-ok>That the new matches are the right customers</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A rule that merges different people raises the rate and the error together. Compare matched with correct against the truth file, as Lab 4.2 does.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. The 99.6% is invented for the question. In real work there is no truth file: check a sample of the new matches by hand, and keep the sample in the log.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
+  <aside class="notes"><p>On Windows, set PYTHONUTF8=1 or Arabic output fails in the console; notebooks are not affected. Usual problems: removing diacritics from a hand-typed list of marks and missing some (use the Unicode category Mn); a regular expression for عبد without the leading word boundary, which also joins a longer name that ends in those letters to the next word. The truth file is for the check only: it would not exist in real work.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="umm-al-qura" data-lo="LO3 LO4">
+  <div class="kicker">Another calendar</div>
+  <h2>The Umm al-Qura calendar is a table, not a formula</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Saudi Arabia's official Hijri calendar; months have 29 or 30 days</li>
+      <li>The lengths come from <b>published tables</b>; an arithmetic Hijri calendar can differ by a day</li>
+      <li>So a date such as <b>1448/03/30</b> can be impossible: that month has 29 days</li>
+    </ul>
+    <pre class="code s" data-file="python"><code class="language-python">from hijridate import Hijri
+Hijri(1448, 2, 18).to_gregorian()
+# 2026-08-01
+Hijri(1448, 3, 1).month_length()
+# 29</code></pre>
+  </div>
+  <aside class="notes"><p>Source: the hijridate documentation, which implements the official Umm al-Qura tables. The legacy billing system dates its invoices in Hijri; three of its 3,000 dates are 1448/03/30, which does not exist. The library raises ValueError for them, and the lab quarantines them with that reason.</p></aside>
+</section>
+
+<section class="slide" id="three-clocks" data-lo="LO3 LO4">
+  <div class="kicker">Another clock</div>
+  <h2>Three systems, three ways of writing the same moment</h2>
+  <table class="t small">
+    <tr><th>System</th><th>Writes</th><th>Means</th></tr>
+    <tr><td>billing</td><td>1448/02/18</td><td>a Hijri date, no time</td></tr>
+    <tr><td>tracking app</td><td data-example>2026-08-02T16:56:11Z</td><td>UTC: the Z says so</td></tr>
+    <tr><td>warehouse</td><td data-example>2026-08-02 19:56:11</td><td>Riyadh time, but nothing in the text says so</td></tr>
+  </table>
+  <p class="small mt-s">A time without an offset is only correct inside the system that wrote it.</p>
+  <aside class="notes"><p>The rows are from data/raw/dates. Ask what a combined file would show if the warehouse time were taken as UTC: every scan three hours late. This is the 🔍 question of Lab 4.3.</p></aside>
+</section>
+
+<section class="slide" id="tz-database" data-lo="LO3 LO4">
+  <div class="kicker">The method</div>
+  <h2>Parse as UTC, convert with the zone name, then take the day</h2>
+  <pre class="code s" data-file="Lab 4.3 · to_riyadh"><code class="language-python">utc = pd.to_datetime(scans.event_time_utc,
+                     format="%Y-%m-%dT%H:%M:%SZ", utc=True)
+riyadh = utc.dt.tz_convert("Asia/Riyadh")
+delivered_day = riyadh.dt.date</code></pre>
+  <ul class="bullets small mt-s">
+    <li>Riyadh is UTC+<time>03:00</time> all year, but write the zone, not "+3": the zone carries its rules</li>
+    <li>Store and send ISO 8601 with the offset: <span data-example>2026-08-02T19:56:11+03:00</span></li>
+  </ul>
+  <aside class="notes"><p>Source: the Python zoneinfo documentation; the IANA database ships as the tzdata package on Windows, which is in the lab environment. The same code works for a partner in a zone with daylight saving. The stretch of Lab 4.3 writes every time with its offset.</p></aside>
+</section>
+
+<section class="slide" id="day-changed" data-lo="LO3 LO4">
+  <div class="kicker">Measured in Lab 4.3</div>
+  <h2>58 deliveries land on the previous day in UTC; 13 change on-time status</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">58</div><div class="lbl">of 2,558 promised shipments change day</div></div>
+    <div class="stat"><div class="big">13</div><div class="lbl">of them change on-time status</div></div>
+    <div class="stat"><div class="big">0.5 pt</div><div class="lbl">on-time rate overstated by the UTC day: 89.3% against 88.8%</div></div>
+  </div>
+  <p class="small mt">A delivery in the three hours after midnight, Riyadh time, is the evening before in UTC: the UTC report looks better than the truth.</p>
+  <aside class="notes"><p>Numbers from Lab 4.3: 3,000 delivered shipments, 2,558 with a promised date (economy has none). The 13 were delivered the day after the promise, after midnight, and the UTC day calls them on time. Half a point of on-time rate is what a hub manager's bonus can hang on; capstone questions 8 and 10 use the Riyadh day.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which day was it delivered?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">The tracking app records a delivery scan as <span data-example>2026-10-04T22:30:00Z</span>. The promise was 4 October. For the Riyadh on-time report, when was it delivered, and was it on time?</p>
+    <div class="opts">
+      <div class="opt" data-why="Takes the day from the UTC text, before converting">4 October, on time</div>
+      <div class="opt" data-ok>5 October, late</div>
+      <div class="opt" data-why="Converts in the wrong direction, subtracting three hours">4 October, three hours before the scan, on time</div>
+      <div class="opt" data-why="Believes a date without a zone cannot be compared at all">It cannot be told without the warehouse time</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> <time>22:30</time> UTC plus three hours is <time>01:30</time> on 5 October in Riyadh: a day after the promise. Convert, then take the day.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. This is one of the 13 kinds of shipment the lab finds. If someone chooses C, write the rule on the board: Riyadh is ahead of UTC, so local time is UTC plus three.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-3" data-auto="lab" data-lab="4.3">
+  <aside class="notes"><p>Usual problems: pd.to_datetime without utc=True, which gives a naive timestamp; tz_localize where tz_convert is meant (localize says what zone a naive time is in, convert moves an aware time to another zone); taking .dt.date before converting. If hijridate is missing in Colab, rerun the setup cell.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="daily-batch" data-lo="LO5">
+  <div class="kicker">Every morning</div>
+  <h2>A daily file arrives; once loaded, a bad row is in every report</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>1 November</h4><p class="small mb0">180 rows, all good.</p></div>
+    <div class="card c-coral"><h4>2 November</h4><p class="small mb0">184 rows: weights written "0.54kg", a fee "free", a year 2062, a hub H09, a status "creatd", repeated ids.</p></div>
+    <div class="card c-purple"><h4>3 November</h4><p class="small mb0">180 rows, no fee column.</p></div>
+  </div>
+  <p class="small mt">Each defect is plausible in a real export. None of them makes a CSV reader fail.</p>
+  <aside class="notes"><p>The files are in data/raw/daily, and the planted defects are listed in data/reference/planted.json. Ask what Days 1 to 3 would have done with them: found them later, in a report, one at a time. Today we stop them at the door.</p></aside>
+</section>
+
+<section class="slide" id="five-kinds" data-lo="LO5">
+  <div class="kicker">What a good batch is</div>
+  <h2>A schema declares five kinds of rule, each named by its failure</h2>
+  <table class="t small">
+    <tr><th>Kind</th><th>Rule in Lab 4.4</th></tr>
+    <tr><td>structure</td><td>exactly the twelve columns</td></tr>
+    <tr><td>type</td><td>weight, fee, dates and times parse</td></tr>
+    <tr><td>range</td><td>weight above 0, at most 70 kg; created within the batch day; promised not before created</td></tr>
+    <tr><td>set</td><td>service, payment and status from fixed lists; hub a known hub</td></tr>
+    <tr><td>key</td><td>shipment_id in the MX form and not repeated</td></tr>
+  </table>
+  <aside class="notes"><p>The 70 kg limit is Mirsal's parcel limit in the case; a real limit comes from the business, and the schema is where it is written down. The reference rule (hub in the hubs table) is a set rule fed from the database, so a new hub is one row, not a code change.</p></aside>
+</section>
+
+<section class="slide" id="pandera" data-lo="LO5">
+  <div class="kicker">Declared, not coded</div>
+  <h2>A schema is a list of rules a program can run</h2>
+  <pre class="code s" data-file="Lab 4.4 · make_schema (part)"><code class="language-python">pa.DataFrameSchema({
+    "dest_hub":  pa.Column(str, pa.Check.isin(HUBS,
+                     error="dest_hub not a known hub")),
+    "weight_kg": pa.Column(float, [
+        pa.Check.gt(0,  error="weight_kg not above 0"),
+        pa.Check.le(70, error="weight_kg above 70")], nullable=True),
+    ...
+}, checks=[pa.Check(no_repeated_id, name="shipment_id repeated")],
+   strict=True, coerce=True)</code></pre>
+  <p class="small mt-s"><code>strict=True</code> rejects a missing or extra column; <code>error=</code> is what the report shows.</p>
+  <aside class="notes"><p>Source: the Pandera documentation (version 0.36 in the lab environment, imported as pandera.pandas). The name of a built-in check is not what failure_cases shows; the error text is, so the lab sets both. The same rules can be written as plain assertions, as in the stretch; the library adds lazy reporting and one place to read them.</p></aside>
+</section>
+
+<section class="slide" id="parse-first" data-lo="LO5">
+  <div class="kicker">The order of checks</div>
+  <h2>Read as text, parse with a rule, then check ranges on what parsed</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Read as text</b>no guessing; "0.54kg" stays as written</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Parse</b>a value that does not parse is a type failure, with its rule</div>
+    <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · Validate</b>ranges, sets and keys on the typed values</div>
+  </div>
+  <div class="callout tip mt frag"><b>Takeaway.</b> Each defect gets one reason: "0.54kg" is "not a number", not also "above 70".</div>
+  <aside class="notes"><p>Press once per step. Measured while building the lab: letting Pandera coerce "0.54kg" itself reports a coercion failure and then a confusing TypeError from the range check on the same column. Parsing first, with errors="coerce" and a record of what did not parse, gives one clear reason per defect.</p></aside>
+</section>
+
+<section class="slide" id="lazy-report" data-lo="LO5">
+  <div class="kicker">Measured in Lab 4.4</div>
+  <h2>One lazy run reports all eight failing rules on 2 November</h2>
+  <table class="t small">
+    <tr><th>Rule</th><th>Rows</th><th>Rule</th><th>Rows</th></tr>
+    <tr><td>shipment_id repeated</td><td>8</td><td>dest_hub not a known hub</td><td>1</td></tr>
+    <tr><td>weight_kg not a number</td><td>3</td><td>fee_sar not a number</td><td>1</td></tr>
+    <tr><td>created_at outside the batch day</td><td>2</td><td>status not in the allowed set</td><td>1</td></tr>
+    <tr><td>promised_date before created_at</td><td>2</td><td>weight_kg above 70</td><td>1</td></tr>
+  </table>
+  <p class="small mt-s">Without <code>lazy=True</code> the run stops at the first rule, and the producer fixes one problem a day.</p>
+  <aside class="notes"><p>Four ids are repeated, so eight rows fail the key rule: both copies, because nothing says which is right. One of the two "promised before created" rows is the year-2062 row: a wrong creation date breaks a second rule. Every planted defect is caught by its own rule; the lab checks that against planted.json.</p></aside>
+</section>
+
+<section class="slide" id="reject-or-quarantine" data-lo="LO5">
+  <div class="kicker">The decision</div>
+  <h2>Reject the file when the file is wrong; quarantine rows when rows are</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Reject the batch</h4><p class="small mb0">A structure rule fails, or more than 10% of rows fail. Load nothing; tell the producer why. <b>3 November: no fee_sar column.</b></p></div>
+    <div class="card c-teal"><h4>Quarantine rows</h4><p class="small mb0">Load the good rows; send the failing ones back with their reasons. <b>2 November: 18 of 184 rows held, 166 loaded.</b></p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Choosing the line after seeing the batch. 18 of 184 is 9.8%, just under 10%: write the rule first, so the same file always gets the same verdict.</div>
+  <aside class="notes"><p>From Lab 4.4 step 4. The 10% line is the course's choice, made for the exercise; a real one is agreed with the data owner. Ask the room whether they would load 2 November. Both answers are defensible if the rule was written down before the batch arrived. The quarantine file is the LO5 evidence.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>Quarantine or reject?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">The 3 November file has 180 rows and every value in it passes its rule, but the fee_sar column is missing. What does the load do?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats a missing column as missing values, which hides that the producer changed the file">Load it with fee_sar empty for every row</div>
+      <div class="opt" data-why="Believes quarantine is for any failure; with every row affected there is nothing good to load">Quarantine all 180 rows</div>
+      <div class="opt" data-ok>Reject the batch and tell the producer the column is missing</div>
+      <div class="opt" data-why="Invents data to make the batch pass">Fill fee_sar from the average fee</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A structure failure means the file is wrong, not a few rows: no row in it can be right. Rejecting it with the reason gets a corrected file.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. A missing column usually means the producer changed the export. Rejecting makes that change visible on the day it happens, not in next month's revenue report.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-4-4" data-auto="lab" data-lab="4.4">
+  <aside class="notes"><p>Usual problems: a built-in check given only a name, so the report shows "less_than_or_equal_to(70)" (the lab sets error= too); forgetting lazy=True; counting rows per rule with count instead of nunique. If make_schema is not finished, the next cells use M.reference_daily_schema, so everyone reaches the quarantine step.</p></aside>
+</section>
+
+<!-- ======================= CLOSING ======================= -->
+<section class="slide" id="wrap-up">
+  <div class="kicker">Day 4 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Choose a format by its reader</h4><p class="small mb0">Parquet for analysis, CSV with a dictionary for partners, JSON Lines for feeds; measure before you claim.</p></div>
+    <div class="card c-coral"><h4>Bytes, letters, calendars, clocks</h4><p class="small mb0">Name the encoding; match on a normalised key; convert Hijri with the official tables and UTC with the zone.</p></div>
+    <div class="card c-purple"><h4>Stop a bad batch at the door</h4><p class="small mb0">Declared rules, run lazily, and a reject-or-quarantine decision written before the batch arrives.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each participant to name the defect of the four days they would most likely have missed at work. Keep the answers: they make good capstone questions for the assessor.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Capstone">
+  <div class="kicker">Capstone · the brief</div>
+  <h2>The November operations brief, and its live rerun</h2>
+  <ul class="bullets small">
+    <li><code>uv run python mirsal_data.py --capstone</code> writes a new extract: other customers, other volumes, other defects</li>
+    <li>Ten questions for the head of network operations, a pipeline the integration engineer can rerun, a data dictionary with NDMO classification levels, a cleaning log, the validation report</li>
+    <li>Customer ids pseudonymised in every published table</li>
+    <li>Ten minutes of live rerun on a batch the assessor brings, then five minutes of questions</li>
+  </ul>
+  <aside class="notes"><p>Walk through labs/capstone/README.md on screen and show the rubric. Assistants may write code in the capstone; every assistant-written query must be tested against a known answer, and the test is committed. Commit as you go: the history is read. Anyone whose laptop struggles uses Colab, with the same commands.</p></aside>
+</section>

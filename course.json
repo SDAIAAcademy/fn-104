@@ -1,0 +1,933 @@
+{
+  "$schema": "https://sdaiaacademy.github.io/engine/schemas/course.schema.json",
+  "engine": "1",
+  "id": "fn-104",
+  "code": "FN-104",
+  "version": "2027.1.0",
+  "lang": "en",
+  "title": {
+    "en": "SQL and Data Wrangling",
+    "ar": "لغة SQL ومعالجة البيانات وتجهيزها"
+  },
+  "tagline": "Answer operations questions from data with tested SQL and clean dataframes, and show that every answer is right",
+  "description": "Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, legacy Arabic encodings, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.",
+  "track": "foundations",
+  "level": 100,
+  "badge": {
+    "name": "Foundations"
+  },
+  "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
+  "prerequisites": [
+    "FN-101 Python for Data and AI Work",
+    "Writes Python functions that read files and loop over records",
+    "Setup: a laptop CPU with uv, or Google Colab. No model, no key, no cloud account. Run 00_setup_check before Day 1 and the pre-work notebook 00_prework; see labs/README.md."
+  ],
+  "site": {
+    "url": "https://sdaiaacademy.github.io/fn-104/",
+    "repo": "SDAIAAcademy/fn-104"
+  },
+  "outcomes": [
+    {
+      "id": "LO1",
+      "text": "Identify the grain and keys of each table and predict the row count of a join before running it, given a six-table courier schema",
+      "level": "Awareness",
+      "evidence": "a grain sheet and ten join predictions, at least eight correct"
+    },
+    {
+      "id": "LO2",
+      "text": "Implement SQL queries with joins, grouping, common table expressions and window functions that answer operational questions, given twenty questions from the courier's operations team",
+      "level": "Applied",
+      "evidence": "a query file that matches the hidden reference results on at least sixteen"
+    },
+    {
+      "id": "LO3",
+      "text": "Prepare an analysis-ready table from raw exports with a dataframe library, handling types, missing values, duplicates, dates and reshaping, given three months of shipment exports with seeded defects",
+      "level": "Applied",
+      "evidence": "a notebook that reruns from the raw files and a cleaning log that accounts for every dropped or changed row"
+    },
+    {
+      "id": "LO4",
+      "text": "Apply Arabic text normalisation and encoding repair so that names and addresses match across sources, given customer records in UTF-8 and a legacy code page, with letter variants, diacritics and Arabic-Indic digits",
+      "level": "Applied",
+      "evidence": "a match-rate table before and after normalisation, with the rules applied"
+    },
+    {
+      "id": "LO5",
+      "text": "Configure schema and quality checks that reject or quarantine a bad batch with a reason, given a daily file with wrong types, out-of-range timestamps and duplicate keys",
+      "level": "Applied",
+      "evidence": "a validation run that stops the load and reports each failing rule"
+    },
+    {
+      "id": "LO6",
+      "text": "Compare delimited, JSON Lines and columnar formats by size, read speed, types preserved and fitness for exchange, given the same shipment table written in three formats",
+      "level": "Awareness",
+      "evidence": "a measured comparison table with a recommended format per use"
+    }
+  ],
+  "case_study": {
+    "name": "Mirsal Express",
+    "summary": "Mirsal Express is a fictional courier company with eight hubs in six Saudi cities, delivering parcels to homes with prepaid and cash-on-delivery payment. Participants answer its operations team from six synthetic tables (hubs, routes, couriers, customers, shipments and delivery attempts, August to October 2026) and clean its raw exports: monthly dispatch files, a hand-kept hub sheet, a CRM in UTF-8 and a legacy billing file in a Windows Arabic code page, Hijri invoice dates, UTC scan times and daily batches. All data is synthetic and generated with a fixed seed, with planted problems that each lab finds."
+  },
+  "format": "intensive",
+  "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+  "hours": {
+    "instruction": 6,
+    "lab": 7,
+    "guided_self_study": 6,
+    "assessment": 1,
+    "capstone": 6
+  },
+  "unit": "day",
+  "days": [
+    {
+      "id": "day1",
+      "kind": "day",
+      "title": "Query with care",
+      "deck": "slides/day1.html",
+      "sessions": [
+        {
+          "title": "Grain, keys and cardinality",
+          "summary": "What one row of each table means, its key, and how counting proves both",
+          "outcomes": [
+            "State the grain of a table as one sentence",
+            "Confirm a key by comparing rows with distinct, non-null key values",
+            "Find orphan rows with an anti join"
+          ],
+          "lo": [
+            "LO1"
+          ],
+          "lab": {
+            "id": "1.1",
+            "title": "The grain sheet",
+            "minutes": 25,
+            "summary": "Write the grain and the key of each of the six courier tables, prove each key by counting, find the table whose grain is not what its name says, and check five foreign keys for orphans.",
+            "href": "D1_1_grain_sheet.ipynb",
+            "steps": [
+              {
+                "text": "Look at the six tables",
+                "minutes": 4
+              },
+              {
+                "text": "Write the grain and the key of each table",
+                "minutes": 6
+              },
+              {
+                "text": "Confirm each key by counting",
+                "minutes": 8
+              },
+              {
+                "text": "Check the foreign keys for orphans",
+                "minutes": 7
+              }
+            ],
+            "stretch": "A minimal customer view for analysts, labelled with its classification"
+          }
+        },
+        {
+          "title": "Filters and NULL",
+          "summary": "WHERE keeps only TRUE rows, and NULL makes a comparison neither true nor false",
+          "outcomes": [
+            "Predict the result of a filter on a column with NULLs",
+            "Explain three-valued logic, NOT IN over a NULL and = NULL",
+            "Rewrite a filter with IS NULL, IS DISTINCT FROM, COALESCE or NOT EXISTS"
+          ],
+          "lo": [
+            "LO1",
+            "LO2"
+          ],
+          "lab": {
+            "id": "1.2",
+            "title": "Ten filters where NULL decides",
+            "minutes": 25,
+            "summary": "Predict, then run, ten filters on attempts and shipments where NULL changes the answer, score the predictions, and rewrite three filters so they answer the team's question.",
+            "href": "D1_2_null_filters.ipynb",
+            "steps": [
+              {
+                "text": "Read the facts and the NULL profile",
+                "minutes": 4
+              },
+              {
+                "text": "Predict the row count of ten filters",
+                "minutes": 8
+              },
+              {
+                "text": "Run them and score your predictions",
+                "minutes": 5
+              },
+              {
+                "text": "Rewrite three filters so they answer the question",
+                "minutes": 8
+              }
+            ],
+            "stretch": "count(*), count(col) and count(DISTINCT col) on one column"
+          }
+        },
+        {
+          "title": "Joins that do not double count",
+          "summary": "Predict the row count of a join from the grain, and stop one-to-many joins from counting twice",
+          "outcomes": [
+            "Predict the row count of a join before running it",
+            "Recognise a fan-out in an inflated total",
+            "Use semi and anti joins for existence questions"
+          ],
+          "lo": [
+            "LO1",
+            "LO2"
+          ],
+          "lab": {
+            "id": "1.3",
+            "title": "The revenue that counted twice",
+            "minutes": 25,
+            "summary": "Find and fix a September revenue total inflated by a one-to-many join to delivery attempts, predict the row count of ten joins, and list the shipments no courier tried with an anti join.",
+            "href": "D1_3_fan_out.ipynb",
+            "steps": [
+              {
+                "text": "Run the hub performance lead's query and compare it with the shipments alone",
+                "minutes": 4
+              },
+              {
+                "text": "Predict the row count of ten joins, then run them",
+                "minutes": 8
+              },
+              {
+                "text": "Fix the revenue query",
+                "minutes": 7
+              },
+              {
+                "text": "Shipments that no courier tried: an anti join",
+                "minutes": 6
+              }
+            ],
+            "stretch": "Join attempts to the courier stint valid on the attempt's day"
+          }
+        },
+        {
+          "title": "Grouping and common table expressions",
+          "summary": "GROUP BY, HAVING, conditional counts and common table expressions, one named step at a time",
+          "outcomes": [
+            "Group rows and filter groups with HAVING",
+            "Count subsets inside a group with FILTER",
+            "Build a query from named steps whose grain you check"
+          ],
+          "lo": [
+            "LO2"
+          ],
+          "lab": {
+            "id": "1.4",
+            "title": "Five hub questions, built in steps",
+            "minutes": 25,
+            "summary": "Answer five hub-performance questions (delivered rate, first-attempt success, days to deliver, cash collected, address failures) with grouped queries built from common table expressions, checked against reference results.",
+            "href": "D1_4_hub_ctes.ipynb",
+            "steps": [
+              {
+                "text": "Delivered rate per hub",
+                "minutes": 5
+              },
+              {
+                "text": "First-attempt success per hub",
+                "minutes": 5
+              },
+              {
+                "text": "Days from creation to delivery per hub",
+                "minutes": 5
+              },
+              {
+                "text": "Cash collected per hub in October",
+                "minutes": 5
+              },
+              {
+                "text": "Hubs where address not found is over a quarter of failures",
+                "minutes": 5
+              }
+            ],
+            "stretch": "All five answers in one table, one row per hub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "day2",
+      "kind": "day",
+      "title": "Windows and checks",
+      "deck": "slides/day2.html",
+      "sessions": [
+        {
+          "title": "Ranking and top-N",
+          "summary": "A window function computes over related rows without collapsing them, and ties decide top-N",
+          "outcomes": [
+            "Write a window with PARTITION BY and ORDER BY",
+            "Choose ROW_NUMBER, RANK or DENSE_RANK for a top-N with ties",
+            "Filter on a window result with a subquery or QUALIFY"
+          ],
+          "lo": [
+            "LO2"
+          ],
+          "lab": {
+            "id": "2.1",
+            "title": "The three slowest routes per hub",
+            "minutes": 25,
+            "summary": "Rank the routes of each hub by average delivery hours, take the three slowest with a ranking window, find the tie that ROW_NUMBER hides, and state the rule for ties.",
+            "href": "D2_1_slowest_routes.ipynb",
+            "steps": [
+              {
+                "text": "Average delivery hours per route",
+                "minutes": 5
+              },
+              {
+                "text": "The three slowest per hub with ROW_NUMBER",
+                "minutes": 6
+              },
+              {
+                "text": "RANK and DENSE_RANK: find the tie",
+                "minutes": 7
+              },
+              {
+                "text": "The same answer with QUALIFY, and the tie rule",
+                "minutes": 7
+              }
+            ],
+            "stretch": "The slowest route per region, not per hub"
+          }
+        },
+        {
+          "title": "Change over time",
+          "summary": "LAG compares a row with an earlier one, and a frame over missing days averages the wrong days",
+          "outcomes": [
+            "Compute change from the previous period with LAG",
+            "Build a calendar spine so every day has a row",
+            "Choose a ROWS or RANGE frame for a moving average"
+          ],
+          "lo": [
+            "LO2"
+          ],
+          "lab": {
+            "id": "2.2",
+            "title": "Week on week, seven days at a time",
+            "minutes": 25,
+            "summary": "Count deliveries per hub and day, find the day Tabuk has no row, compute a seven-day moving average on a calendar spine, and compute week-on-week change with LAG.",
+            "href": "D2_2_week_on_week.ipynb",
+            "steps": [
+              {
+                "text": "Deliveries per hub and day",
+                "minutes": 5
+              },
+              {
+                "text": "Find the missing day with a calendar spine",
+                "minutes": 6
+              },
+              {
+                "text": "A seven-day moving average, with and without the spine",
+                "minutes": 7
+              },
+              {
+                "text": "Weekly totals and week-on-week change",
+                "minutes": 7
+              }
+            ],
+            "stretch": "The same moving average with a RANGE frame of seven days"
+          }
+        },
+        {
+          "title": "Sequences of events",
+          "summary": "Order events by their time, not by a counter, and pick the first or last of each sequence",
+          "outcomes": [
+            "Number events within a group by time",
+            "Take the first and last event of each sequence",
+            "Measure the gap between consecutive events with LEAD"
+          ],
+          "lo": [
+            "LO2"
+          ],
+          "lab": {
+            "id": "2.3",
+            "title": "Attempts in order",
+            "minutes": 25,
+            "summary": "Number each shipment's delivery attempts by time, find the shipments whose attempt counter disagrees, count failed first attempts by hub, and measure the wait before a second attempt.",
+            "href": "D2_3_attempt_sequences.ipynb",
+            "steps": [
+              {
+                "text": "Number the attempts by time and compare with attempt_no",
+                "minutes": 6
+              },
+              {
+                "text": "The first attempt of each shipment",
+                "minutes": 6
+              },
+              {
+                "text": "Failed first attempts by hub",
+                "minutes": 7
+              },
+              {
+                "text": "Hours between the first and second attempt",
+                "minutes": 6
+              }
+            ],
+            "stretch": "Does the last attempt agree with the shipment's status?"
+          }
+        },
+        {
+          "title": "Testing queries",
+          "summary": "A query that runs is not a query that is right: test it against answers checked by hand",
+          "outcomes": [
+            "Compare a query result with a known answer, ignoring row order",
+            "Classify a faulty query by the kind of fault",
+            "Record each fault and its fix in a log"
+          ],
+          "lo": [
+            "LO2"
+          ],
+          "lab": {
+            "id": "2.4",
+            "title": "Ten queries on trial",
+            "minutes": 25,
+            "summary": "Test ten queries said to be written by a chat assistant against hand-checked answers, write a comparison that ignores row order and rounding, and record each fault with its class and fix.",
+            "href": "D2_4_test_queries.ipynb",
+            "steps": [
+              {
+                "text": "Load the ten queries and the hand-checked answers",
+                "minutes": 4
+              },
+              {
+                "text": "Write a comparison that ignores order and rounding",
+                "minutes": 7
+              },
+              {
+                "text": "Run the tests and list the failures",
+                "minutes": 4
+              },
+              {
+                "text": "Classify each fault and fix the query",
+                "minutes": 10
+              }
+            ],
+            "stretch": "A five-row test table that exposes the fan-out on purpose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "day3",
+      "kind": "day",
+      "title": "Wrangle with dataframes",
+      "deck": "slides/day3.html",
+      "sessions": [
+        {
+          "title": "Loading and typing",
+          "summary": "Say what each column is before the library guesses: ids as text, nullable numbers, dates read day first",
+          "outcomes": [
+            "Load a file with explicit, nullable types",
+            "Parse day-first dates and formatted numbers",
+            "Record each type decision with its reason"
+          ],
+          "lo": [
+            "LO3"
+          ],
+          "lab": {
+            "id": "3.1",
+            "title": "Typed from the start",
+            "minutes": 25,
+            "summary": "Load the three monthly dispatch exports with explicit types, see what the defaults got wrong (phones, dates, fees), parse dates and numbers, and record each type decision in a type log.",
+            "href": "D3_1_typed_loading.ipynb",
+            "steps": [
+              {
+                "text": "Read one export with the defaults and list what went wrong",
+                "minutes": 5
+              },
+              {
+                "text": "Declare the types of every column",
+                "minutes": 7
+              },
+              {
+                "text": "Parse the dates and the numbers",
+                "minutes": 8
+              },
+              {
+                "text": "Write the type log",
+                "minutes": 5
+              }
+            ],
+            "stretch": "The same load in Polars with a declared schema"
+          }
+        },
+        {
+          "title": "Missing values and duplicates",
+          "summary": "Remove duplicates by a key and a rule, treat each missing field on purpose, and log every row",
+          "outcomes": [
+            "Tell exact duplicates from key duplicates",
+            "Keep the latest row per key with a stated rule",
+            "Write a cleaning log that accounts for every dropped or changed row"
+          ],
+          "lo": [
+            "LO3"
+          ],
+          "lab": {
+            "id": "3.2",
+            "title": "Duplicates, gaps and the cleaning log",
+            "minutes": 25,
+            "summary": "Resolve duplicate shipments (overlapping exports and status history), choose a treatment for each missing field, and write a cleaning log in which rows in equal rows out plus rows dropped.",
+            "href": "D3_2_duplicates_missing.ipynb",
+            "steps": [
+              {
+                "text": "Exact duplicates from overlapping exports",
+                "minutes": 5
+              },
+              {
+                "text": "Key duplicates: keep the latest update",
+                "minutes": 7
+              },
+              {
+                "text": "A treatment for each missing field",
+                "minutes": 6
+              },
+              {
+                "text": "The cleaning log adds up",
+                "minutes": 7
+              }
+            ],
+            "stretch": "Rows that tie on update time: a rule that breaks the tie"
+          }
+        },
+        {
+          "title": "Reshape and join",
+          "summary": "Tidy data has one row per observation; melt, pivot and validated joins get it there",
+          "outcomes": [
+            "Melt a wide sheet into long form",
+            "Pivot long data into one row per entity and period",
+            "Join with validated cardinality and an indicator"
+          ],
+          "lo": [
+            "LO3"
+          ],
+          "lab": {
+            "id": "3.3",
+            "title": "From a wide sheet to a checked join",
+            "minutes": 25,
+            "summary": "Melt the hand-kept wide hub-indicator sheet to long form, map its hub names to ids, pivot it to one row per hub and month, and join it with system volumes with validated cardinality and row-count checks.",
+            "href": "D3_3_reshape_join.ipynb",
+            "steps": [
+              {
+                "text": "Melt the wide sheet to long form",
+                "minutes": 6
+              },
+              {
+                "text": "Map the sheet's hub names to hub ids",
+                "minutes": 6
+              },
+              {
+                "text": "Pivot to one row per hub and month",
+                "minutes": 5
+              },
+              {
+                "text": "Join with the system volumes and check the counts",
+                "minutes": 8
+              }
+            ],
+            "stretch": "The same reshape in Polars with unpivot and pivot"
+          }
+        },
+        {
+          "title": "Same result, two engines",
+          "summary": "The same cleaning step in SQL and in a dataframe, compared row by row, shows what each engine assumes",
+          "outcomes": [
+            "Translate one cleaning step between SQL and a dataframe",
+            "Compare two results row by row with an outer join",
+            "Explain eager and lazy evaluation"
+          ],
+          "lo": [
+            "LO3",
+            "LO2"
+          ],
+          "lab": {
+            "id": "3.4",
+            "title": "One step, two engines",
+            "minutes": 25,
+            "summary": "Write one cleaning step (normalise status, keep the latest row, count delivered per hub and month) in SQL and in pandas, compare the outputs row by row, explain each difference, and read the plan of a lazy version.",
+            "href": "D3_4_two_engines.ipynb",
+            "steps": [
+              {
+                "text": "The step in SQL",
+                "minutes": 6
+              },
+              {
+                "text": "The same step in pandas",
+                "minutes": 6
+              },
+              {
+                "text": "Compare the two row by row",
+                "minutes": 6
+              },
+              {
+                "text": "Fix both so they agree",
+                "minutes": 4
+              },
+              {
+                "text": "The step as a lazy plan",
+                "minutes": 3
+              }
+            ],
+            "stretch": "Time the three versions on the full exports"
+          }
+        }
+      ]
+    },
+    {
+      "id": "day4",
+      "kind": "day",
+      "title": "Formats, text and validation",
+      "deck": "slides/day4.html",
+      "sessions": [
+        {
+          "title": "Choosing a file format",
+          "summary": "Delimited, JSON Lines and columnar files differ in size, speed, the types they keep and who can read them",
+          "outcomes": [
+            "Write one table in three formats",
+            "Measure size, read time and types kept",
+            "Recommend a format for a given use"
+          ],
+          "lo": [
+            "LO6"
+          ],
+          "lab": {
+            "id": "4.1",
+            "title": "Three formats, measured",
+            "minutes": 25,
+            "summary": "Write the clean shipment table as CSV, JSON Lines and Parquet, measure size on disk and read time, check which types survive a round trip, and recommend a format for each use.",
+            "href": "D4_1_file_formats.ipynb",
+            "steps": [
+              {
+                "text": "Write the table three ways",
+                "minutes": 5
+              },
+              {
+                "text": "Size on disk",
+                "minutes": 4
+              },
+              {
+                "text": "Read time, best of several runs",
+                "minutes": 6
+              },
+              {
+                "text": "Which types survive the round trip",
+                "minutes": 6
+              },
+              {
+                "text": "A recommended format for each use",
+                "minutes": 4
+              }
+            ],
+            "stretch": "Compression codecs of the columnar file"
+          }
+        },
+        {
+          "title": "Encodings and Arabic text",
+          "summary": "Text is bytes plus an encoding; Arabic names match only after the encoding and the spelling are repaired",
+          "outcomes": [
+            "Decode a file with its real code page",
+            "Repair text that was decoded twice",
+            "Normalise Arabic letters, marks and digits and measure match rates"
+          ],
+          "lo": [
+            "LO4"
+          ],
+          "lab": {
+            "id": "4.2",
+            "title": "Names that match",
+            "minutes": 25,
+            "summary": "Read the legacy billing export in its Windows Arabic code page, repair a partner file that was decoded twice, normalise letter variants, diacritics, elongation and digits, and measure the match rate with the CRM before and after.",
+            "href": "D4_2_arabic_text.ipynb",
+            "steps": [
+              {
+                "text": "Read the legacy export in its code page",
+                "minutes": 4
+              },
+              {
+                "text": "Repair the partner file that was decoded twice",
+                "minutes": 5
+              },
+              {
+                "text": "A normalisation function, rule by rule",
+                "minutes": 8
+              },
+              {
+                "text": "Match rates before and after",
+                "minutes": 8
+              }
+            ],
+            "stretch": "Read the records that still do not match"
+          }
+        },
+        {
+          "title": "Dates and time zones",
+          "summary": "Convert every date and time to one standard: Gregorian dates and times with their offset",
+          "outcomes": [
+            "Convert Umm al-Qura Hijri dates to Gregorian and catch impossible ones",
+            "Convert UTC timestamps to Riyadh time with a time zone database",
+            "Find the records whose day changes with the conversion"
+          ],
+          "lo": [
+            "LO3",
+            "LO4"
+          ],
+          "lab": {
+            "id": "4.3",
+            "title": "One calendar, one clock",
+            "minutes": 25,
+            "summary": "Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the impossible ones, convert UTC scan times to Riyadh time, and find the shipments whose delivery day changed and what that does to on-time delivery.",
+            "href": "D4_3_dates_time_zones.ipynb",
+            "steps": [
+              {
+                "text": "Convert the Hijri invoice dates",
+                "minutes": 7
+              },
+              {
+                "text": "Compare them with the shipment dates",
+                "minutes": 4
+              },
+              {
+                "text": "Convert UTC scans to Riyadh time",
+                "minutes": 5
+              },
+              {
+                "text": "Shipments whose day changed, and on-time delivery",
+                "minutes": 9
+              }
+            ],
+            "stretch": "Write every timestamp as ISO 8601 with its offset"
+          }
+        },
+        {
+          "title": "Checks that stop a bad batch",
+          "summary": "Declare what a good batch looks like, then reject the batch or quarantine rows, always with a reason",
+          "outcomes": [
+            "Declare a schema with type, range, set, key and reference rules",
+            "Run it lazily and report every failing rule",
+            "Decide between rejecting a load and quarantining rows"
+          ],
+          "lo": [
+            "LO5"
+          ],
+          "lab": {
+            "id": "4.4",
+            "title": "The batch that does not load",
+            "minutes": 25,
+            "summary": "Declare a schema with type, range, key and reference rules, run it on a good and a defective daily file, report each failing rule, quarantine the failing rows with a reason, and reject the batch whose structure is wrong.",
+            "href": "D4_4_batch_checks.ipynb",
+            "steps": [
+              {
+                "text": "Declare the schema",
+                "minutes": 8
+              },
+              {
+                "text": "Run it on the good file",
+                "minutes": 3
+              },
+              {
+                "text": "Run it on the defective file and report each rule",
+                "minutes": 6
+              },
+              {
+                "text": "Quarantine rows or reject the batch",
+                "minutes": 8
+              }
+            ],
+            "stretch": "The same rules as plain assertions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "capstone",
+      "kind": "capstone",
+      "title": "Capstone: the operations brief and its live rerun",
+      "deck": "slides/capstone.html",
+      "subtitle": "A ten-minute live rerun on the assessor's batch, then five minutes of questions"
+    }
+  ],
+  "capstone": {
+    "summary": "An analysis-ready dataset and a ten-question operations brief for a new synthetic extract: tested SQL and a dataframe pipeline that rerun from raw files, a data dictionary, a cleaning log and validation rules, submitted as a public repository whose README reports the answers, then rerun live on a batch the assessor supplies",
+    "submission": "A public GitHub repository whose README reports the ten answers of the operations brief, with the tested SQL, the dataframe pipeline that reruns from the raw files, the data dictionary, the cleaning log and the validation rules committed. Then a ten-minute live rerun on a batch the assessor supplies, with five minutes of questions on the checks that failed.",
+    "rubric": [
+      {
+        "criterion": "Answers against hidden references",
+        "weight": 30
+      },
+      {
+        "criterion": "Pipeline reruns from raw files",
+        "weight": 20
+      },
+      {
+        "criterion": "Validation rules",
+        "weight": 20
+      },
+      {
+        "criterion": "Arabic text and date handling",
+        "weight": 15
+      },
+      {
+        "criterion": "Documentation",
+        "weight": 15
+      }
+    ],
+    "talk_minutes": 10,
+    "qa_minutes": 5
+  },
+  "labs": {
+    "kind": "notebooks",
+    "base": "labs/"
+  },
+  "tools": [
+    {
+      "slot": "Embedded analytical SQL engine",
+      "examples": [
+        "DuckDB",
+        "SQLite"
+      ]
+    },
+    {
+      "slot": "Dataframe library",
+      "examples": [
+        "pandas",
+        "Polars"
+      ]
+    },
+    {
+      "slot": "Columnar files",
+      "examples": [
+        "Apache Parquet",
+        "Apache Arrow files"
+      ]
+    },
+    {
+      "slot": "Schema and data checks",
+      "examples": [
+        "Pandera",
+        "JSON Schema",
+        "plain assertions"
+      ]
+    },
+    {
+      "slot": "Text and calendar processing",
+      "examples": [
+        "Python re and unicodedata modules",
+        "ICU libraries, including the Umm al-Qura calendar"
+      ]
+    },
+    {
+      "slot": "Notebook environment",
+      "examples": [
+        "JupyterLab",
+        "marimo"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "group": "SQL and the embedded database",
+      "items": [
+        {
+          "title": "DuckDB documentation: window functions",
+          "url": "https://duckdb.org/docs/stable/sql/functions/window_functions"
+        },
+        {
+          "title": "DuckDB documentation: the QUALIFY clause",
+          "url": "https://duckdb.org/docs/stable/sql/query_syntax/qualify"
+        },
+        {
+          "title": "DuckDB documentation: NULL values",
+          "url": "https://duckdb.org/docs/stable/sql/data_types/nulls"
+        },
+        {
+          "title": "DuckDB documentation: CSV import",
+          "url": "https://duckdb.org/docs/stable/data/csv/overview"
+        }
+      ]
+    },
+    {
+      "group": "Dataframes and tidy data",
+      "items": [
+        {
+          "title": "pandas user guide: working with missing data",
+          "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+        },
+        {
+          "title": "pandas user guide: reshaping and pivot tables",
+          "url": "https://pandas.pydata.org/docs/user_guide/reshaping.html"
+        },
+        {
+          "title": "pandas API reference: merge, with validate and indicator",
+          "url": "https://pandas.pydata.org/docs/reference/api/pandas.merge.html"
+        },
+        {
+          "title": "Polars user guide: the lazy API",
+          "url": "https://docs.pola.rs/user-guide/concepts/lazy-api/"
+        },
+        {
+          "title": "Hadley Wickham: Tidy Data, Journal of Statistical Software 59(10), 2014",
+          "url": "https://www.jstatsoft.org/article/view/v059i10"
+        }
+      ]
+    },
+    {
+      "group": "Formats, text, calendars and validation",
+      "items": [
+        {
+          "title": "RFC 4180: Common Format and MIME Type for Comma-Separated Values (CSV) Files",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180"
+        },
+        {
+          "title": "JSON Lines",
+          "url": "https://jsonlines.org/"
+        },
+        {
+          "title": "Apache Parquet documentation",
+          "url": "https://parquet.apache.org/docs/"
+        },
+        {
+          "title": "Python documentation: codecs and standard encodings",
+          "url": "https://docs.python.org/3/library/codecs.html"
+        },
+        {
+          "title": "Python documentation: unicodedata",
+          "url": "https://docs.python.org/3/library/unicodedata.html"
+        },
+        {
+          "title": "Python documentation: zoneinfo",
+          "url": "https://docs.python.org/3/library/zoneinfo.html"
+        },
+        {
+          "title": "The Unicode Standard: Arabic code chart (U+0600 to U+06FF)",
+          "url": "https://www.unicode.org/charts/PDF/U0600.pdf"
+        },
+        {
+          "title": "hijridate: Hijri and Gregorian conversion on the Umm al-Qura calendar",
+          "url": "https://hijridate.readthedocs.io/"
+        },
+        {
+          "title": "Pandera documentation",
+          "url": "https://pandera.readthedocs.io/en/stable/"
+        }
+      ]
+    },
+    {
+      "group": "National references",
+      "items": [
+        {
+          "title": "Personal Data Protection Law",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf"
+        },
+        {
+          "title": "Implementing Regulation of the Personal Data Protection Law",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf"
+        },
+        {
+          "title": "NDMO Data Classification Policy",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf"
+        },
+        {
+          "title": "NDMO Data Management and Personal Data Protection Standards",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/DataManagementPersonalDataProtectionStandards.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+ "csv": {
+  "phone": false,
+  "created_at": false,
+  "fee_sar": true,
+  "cod_sar": true,
+  "weight_missing": true
+ },
+ "jsonl": {
+  "phone": false,
+  "created_at": true,
+  "fee_sar": true,
+  "cod_sar": true,
+  "weight_missing": true
+ },
+ "parquet": {
+  "phone": true,
+  "created_at": true,
+  "fee_sar": true,
+  "cod_sar": true,
+  "weight_missing": true
+ }
+}

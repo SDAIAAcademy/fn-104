@@ -1,0 +1,7 @@
+{
+ "shipments.customer_id -> customers": 0,
+ "shipments.dest_hub -> hubs": 0,
+ "shipments.route_id -> routes": 0,
+ "delivery_attempts.shipment_id -> shipments": 0,
+ "delivery_attempts.courier_id -> couriers": 0
+}

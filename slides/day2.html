@@ -1,0 +1,459 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Open with yesterday's number: the hub performance lead's September revenue was 21 percent too high because of one join. Today the queries get more powerful (windows) and so do the ways to be wrong; the last session is about catching them.</p></aside>
+</section>
+
+<section class="slide" id="review-day-1" data-lo="LO1">
+  <div class="kicker">Review of Day 1</div>
+  <h2>A total that went up after a join</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">A query sums <code>shipments.fee_sar</code> after joining shipments to couriers through the attempts. The total is above the shipments' own sum. Which check comes first?</p>
+    <div class="opts">
+      <div class="opt" data-ok>Compare the joined row count with the shipments' row count</div>
+      <div class="opt" data-why="Assumes a rounding problem can move a total by thousands of riyals">Round the fees before summing them</div>
+      <div class="opt" data-why="Treats a fan-out as a NULL problem; NULLs make totals smaller, not larger">Replace NULL fees with 0</div>
+      <div class="opt" data-why="Believes removing identical rows fixes repeats, when the repeated rows differ in their attempt columns">Add DISTINCT to the SELECT</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> More rows than shipments means the join repeats shipments: one per attempt, and one per courier stint on top. The row count shows it in one query.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. Option D is the tempting one: DISTINCT over whole rows keeps every attempt's row because they differ in attempt columns; DISTINCT over the fee alone would merge different shipments with equal fees. The fix is the grain, not DISTINCT.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda"></section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="window-keeps-rows" data-lo="LO2">
+  <div class="kicker">Window functions</div>
+  <h2>A window computes over related rows and keeps every row</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>GROUP BY</h4><p class="small mb0">48 routes become 8 rows, one per hub. The routes are gone.</p></div>
+    <div class="card c-teal"><h4>OVER (PARTITION BY ...)</h4><p class="small mb0">48 routes stay 48 rows. Each gets a value computed over its hub: a rank, a total, a previous value.</p></div>
+  </div>
+  <pre class="code mt" data-file="sql"><code class="language-sql">SELECT dest_hub, route_id, hours,
+       avg(hours) OVER (PARTITION BY dest_hub) AS hub_avg
+FROM route_hours;</code></pre>
+  <aside class="notes"><p>Run it live on route_hours from Lab 2.1 step 1. Point at the result: every route, and next to it its hub's average. This is the move that GROUP BY cannot make without a join back. Source: DuckDB documentation on window functions.</p></aside>
+</section>
+
+<section class="slide" id="partition-and-order" data-lo="LO2">
+  <div class="kicker">The parts of a window</div>
+  <h2>PARTITION BY says which rows belong together; ORDER BY says in which order</h2>
+  <table class="t">
+    <tr><th>Part</th><th>Question it answers</th><th>In Lab 2.1</th></tr>
+    <tr><td><code>PARTITION BY</code></td><td>which rows are compared with each other</td><td>the routes of one hub</td></tr>
+    <tr><td><code>ORDER BY</code></td><td>in which order the function walks them</td><td>slowest first: <code>hours DESC</code></td></tr>
+    <tr><td>frame</td><td>which rows around the current one count</td><td>Session 2</td></tr>
+  </table>
+  <p class="small mt-s">Without PARTITION BY the whole table is one partition; without ORDER BY a ranking has nothing to rank by.</p>
+  <aside class="notes"><p>Keep the frame for Session 2. A common error is partitioning by route_id: every partition then has one row and every rank is 1.</p></aside>
+</section>
+
+<section class="slide" id="route-hours" data-lo="LO2">
+  <div class="kicker">Measured in Lab 2.1</div>
+  <h2>Jeddah North's routes take from 33 to 43 hours on average</h2>
+  <div class="bars">
+    <div class="row"><span>H03-R3</span><div class="bar c-coral" style="--w:100%"></div><span class="val">42.9 h</span></div>
+    <div class="row"><span>H03-R2</span><div class="bar c-coral" style="--w:91%"></div><span class="val">39.1 h</span></div>
+    <div class="row"><span>H03-R4</span><div class="bar c-amber" style="--w:86%"></div><span class="val">36.8 h</span></div>
+    <div class="row"><span>H03-R6</span><div class="bar c-amber" style="--w:86%"></div><span class="val">36.8 h</span></div>
+    <div class="row"><span>H03-R5</span><div class="bar c-teal" style="--w:81%"></div><span class="val">34.6 h</span></div>
+    <div class="row"><span>H03-R1</span><div class="bar c-teal" style="--w:77%"></div><span class="val">33.0 h</span></div>
+  </div>
+  <p class="small mt-s">Average hours from creation to the delivered attempt, rounded to one decimal as the lead's screen shows them.</p>
+  <aside class="notes"><p>From Lab 2.1 step 1. Ask: which three are the slowest? The room will hesitate at the third place. That hesitation is the session.</p></aside>
+</section>
+
+<section class="slide" id="three-ranking-functions" data-lo="LO2">
+  <div class="kicker">Ties</div>
+  <h2>Three ranking functions, three answers to a tie</h2>
+  <table class="t">
+    <tr><th>route</th><th class="num">hours</th><th class="num">row_number</th><th class="num">rank</th><th class="num">dense_rank</th></tr>
+    <tr><td>H03-R2</td><td class="num">39.1</td><td class="num">2</td><td class="num">2</td><td class="num">2</td></tr>
+    <tr class="hl"><td>H03-R4</td><td class="num">36.8</td><td class="num">3</td><td class="num">3</td><td class="num">3</td></tr>
+    <tr class="hl"><td>H03-R6</td><td class="num">36.8</td><td class="num">4</td><td class="num">3</td><td class="num">3</td></tr>
+    <tr><td>H03-R5</td><td class="num">34.6</td><td class="num">5</td><td class="num">5</td><td class="num">4</td></tr>
+  </table>
+  <p class="small mt-s"><b>row_number</b> breaks the tie arbitrarily; <b>rank</b> shares the place and skips the next; <b>dense_rank</b> shares it and does not skip.</p>
+  <aside class="notes"><p>From Lab 2.1 step 3. Which of R4 and R6 gets row_number 3 is not defined by the data; it can change between runs or engine versions. The tie is planted, but ties are common whenever a value is rounded for display.</p></aside>
+</section>
+
+<section class="slide" id="filter-on-window" data-lo="LO2">
+  <div class="kicker">Top-N</div>
+  <h2>Filter on a window in an outer query, or with QUALIFY</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="standard SQL"><code class="language-sql">WITH ranked AS (
+  SELECT *, rank() OVER (
+    PARTITION BY dest_hub
+    ORDER BY hours DESC) AS rnk
+  FROM route_hours)
+SELECT * FROM ranked
+WHERE rnk &lt;= 3;</code></pre>
+    <pre class="code s" data-file="DuckDB"><code class="language-sql">SELECT *,
+  rank() OVER (
+    PARTITION BY dest_hub
+    ORDER BY hours DESC) AS rnk
+FROM route_hours
+QUALIFY rnk &lt;= 3;</code></pre>
+  </div>
+  <p class="small mt-s">A window is computed after WHERE, so WHERE cannot see it. QUALIFY is to windows what HAVING is to groups.</p>
+  <aside class="notes"><p>QUALIFY exists in DuckDB, Snowflake, BigQuery and Teradata, not in every engine; the CTE form works everywhere. Source: DuckDB documentation, the QUALIFY clause. With rank, Lab 2.1 returns 25 rows: three per hub, plus the tied fourth route in H03.</p></aside>
+</section>
+
+<section class="slide" id="tie-rule" data-lo="LO2">
+  <div class="kicker">Decide before the screen does</div>
+  <h2>Write the tie rule down: keep both, or break the tie on purpose</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Keep both</h4><p class="small mb0"><code>rank() &lt;= 3</code>. The list can have four routes. Honest when the screen has room.</p></div>
+    <div class="card c-cyan"><h4>Break it on purpose</h4><p class="small mb0"><code>ORDER BY hours DESC, shipments DESC, route_id</code>. A stated second key, then a unique last key.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> A row_number with no tie-breaker gives a top three that changes between runs, and nobody can explain why.</div>
+  <aside class="notes"><p>The tie rule is one sentence in Lab 2.1 step 4. Either answer is fine if it is stated and repeatable. The same idea returns in Lab 3.4, where two rows tie on their update time.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which ranking keeps the screen honest?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">The hub performance lead's screen shows the three slowest routes per hub. In one hub two routes tie for third; in another, two tie for first. He wants every route that has fewer than three routes slower than it, and nothing that depends on luck.</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes row_number orders ties by something meaningful; it picks one arbitrarily">row_number() &lt;= 3</div>
+      <div class="opt" data-why="Believes dense_rank is needed to keep ties, when after a tie for first it also admits the route with three routes slower than it">dense_rank() &lt;= 3, to be safe</div>
+      <div class="opt" data-ok>rank() &lt;= 3</div>
+      <div class="opt" data-why="Believes a top-N can be filtered in WHERE before the window is computed">WHERE rank() &lt;= 3</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> rank gives tied routes the same place and skips the next, so the list is the routes with fewer than three slower ones. After the tie for first, dense_rank numbers the next two routes 2 and 3 and lets a fourth route in.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. dense_rank is right for "the three slowest distinct values", which is a different question. Ask the room to state each function's question in one sentence.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
+  <aside class="notes"><p>AI off for the first attempt. Usual problems: rounding after ranking instead of before (the tie disappears, and so does the point); partitioning by route; putting the window in WHERE. Early finishers do the stretch: the slowest route per region.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="lag-and-lead" data-lo="LO2">
+  <div class="kicker">Looking back and ahead</div>
+  <h2>LAG reads the previous row of the partition; LEAD reads the next</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 2.2 · weekly"><code class="language-sql">SELECT dest_hub, week, delivered,
+  lag(delivered) OVER (
+    PARTITION BY dest_hub ORDER BY week) AS prev,
+  round(100.0 * (delivered - prev) / prev, 1)
+    AS change_pct
+FROM weekly;</code></pre>
+    <ul class="bullets small">
+      <li>The first row of each hub has no previous row: <b>lag gives NULL</b></li>
+      <li>NULL is the honest change for the first week; 0 would be a claim</li>
+      <li>lag(x, 4) reads four rows back: the same week a month ago</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>DuckDB lets the expression reuse the alias prev in the same SELECT; standard SQL repeats the lag expression. Session 3 uses LEAD for the wait before a second attempt.</p></aside>
+</section>
+
+<section class="slide" id="tabuk-weeks" data-lo="LO2">
+  <div class="kicker">Measured in Lab 2.2</div>
+  <h2>Tabuk's deliveries fell 27% in the week of 5 October, then rose 43%</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">96</div><div class="lbl">week of 28 September</div></div>
+    <div class="stat"><div class="big">70</div><div class="lbl">week of 5 October</div></div>
+    <div class="stat"><div class="big">100</div><div class="lbl">week of 12 October</div></div>
+  </div>
+  <p class="small mt">A closed day pushes its deliveries into the next week. A week-on-week chart shows a fall and a rebound that are one event.</p>
+  <aside class="notes"><p>From Lab 2.2 step 4: delivered attempts at H08 per Monday-to-Sunday week. The closure is the planted sandstorm day, 7 October. Ask: would you report "Tabuk down 27 percent"? Only with the reason beside it.</p></aside>
+</section>
+
+<section class="slide" id="missing-day-no-row" data-lo="LO2">
+  <div class="kicker">The row that is not there</div>
+  <h2>A day with no deliveries has no row, so it cannot be seen or averaged</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>day</th><th class="num">H08 delivered</th></tr>
+      <tr><td><time>2026-10-05</time></td><td class="num">7</td></tr>
+      <tr><td><time>2026-10-06</time></td><td class="num">10</td></tr>
+      <tr class="hl"><td><time>2026-10-08</time></td><td class="num">15</td></tr>
+      <tr><td><time>2026-10-09</time></td><td class="num">18</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>GROUP BY makes groups from rows that exist</li>
+      <li>Tabuk has 90 rows in the 91 days from 2 August; 7 October is missing</li>
+      <li>Nothing in the result says a day is missing: you must look for it</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The counts are from the daily table of Lab 2.2 step 1. Abha has 90 rows too, because 2 August had no delivered attempt there: the lab's spine starts on 3 August, a Monday, to keep that edge out.</p></aside>
+</section>
+
+<section class="slide" id="calendar-spine" data-lo="LO2">
+  <div class="kicker">The fix</div>
+  <h2>A calendar spine gives every hub a row for every day</h2>
+  <pre class="code s" data-file="Lab 2.2 · spine"><code class="language-sql">WITH days AS (
+  SELECT CAST(d AS DATE) AS day
+  FROM generate_series(DATE '2026-08-03', DATE '2026-10-31', INTERVAL 1 DAY) t(d)),
+grid AS (SELECT h.hub_id AS dest_hub, days.day FROM hubs h CROSS JOIN days)
+SELECT g.dest_hub, g.day, coalesce(d.delivered, 0) AS delivered
+FROM grid g LEFT JOIN daily d USING (dest_hub, day);</code></pre>
+  <p class="small mt-s">8 hubs times 90 days is 720 rows. The cross join is the one many-to-many join you want: every hub with every day.</p>
+  <aside class="notes"><p>Here coalesce to 0 is right: no delivered attempt on a day means zero deliveries, a fact, not a guess. Compare with Day 1, where a missing weight is not zero kilograms.</p></aside>
+</section>
+
+<section class="slide" id="rows-frame" data-lo="LO2">
+  <div class="kicker">Frames</div>
+  <h2>ROWS BETWEEN 6 PRECEDING counts rows, not days</h2>
+  <table class="t">
+    <tr><th>Tabuk, 13 October</th><th class="num">7-day average</th><th>Days it covers</th></tr>
+    <tr><td>table with the gap</td><td class="num">12.57</td><td>6 to 13 October, eight days</td></tr>
+    <tr class="hl"><td>calendar spine</td><td class="num">11.14</td><td>7 to 13 October, seven days with a 0</td></tr>
+  </table>
+  <div class="callout tip mt"><b>Two fixes.</b> Average over the spine with a ROWS frame, or use <code>RANGE BETWEEN INTERVAL 6 DAY PRECEDING AND CURRENT ROW</code> and divide the sum by seven.</div>
+  <aside class="notes"><p>From Lab 2.2 step 3. A RANGE frame counts by the value of the ORDER BY column (here, days). avg over a RANGE frame still divides by the six rows it finds, so the stretch sums and divides by 7. Source: DuckDB documentation on window frames.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What does this moving average cover?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">A hub has no row for Friday. On the following Thursday, <code>avg(delivered) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)</code> averages which days?</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes a ROWS frame counts calendar days">The seven days from Friday to Thursday, with Friday as 0</div>
+      <div class="opt" data-ok>The eight days from Thursday to Thursday, minus the missing Friday</div>
+      <div class="opt" data-why="Believes a frame stops at a gap">Only the six days after the gap</div>
+      <div class="opt" data-why="Believes the engine fills missing days by itself">The seven days, with Friday filled from its neighbours</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Seven rows back from Thursday reach the Thursday before, because Friday has no row. The average mixes eight calendar days and hides the closure.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. Draw the eight days on the board and cross out the Friday. Then show the spine version from the previous slide.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
+  <aside class="notes"><p>AI off for the first attempt. Usual problems: generate_series returns timestamps, so cast to DATE before joining; forgetting coalesce, which leaves NULL instead of 0; using date_trunc('week') and wondering why weeks start on Monday (they do, by ISO). The last week ends on 1 November, after the export: it has six days of data and its change is not comparable.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="events-in-order" data-lo="LO2">
+  <div class="kicker">Sequences</div>
+  <h2>Number events by when they happened, inside each shipment</h2>
+  <pre class="code" data-file="Lab 2.3 · numbered"><code class="language-sql">SELECT a.*,
+       row_number() OVER (PARTITION BY shipment_id
+                          ORDER BY attempted_at, attempt_id) AS seq
+FROM delivery_attempts a;</code></pre>
+  <ul class="bullets small mt-s">
+    <li><b>PARTITION BY shipment_id</b>: each shipment is its own sequence</li>
+    <li><b>ORDER BY attempted_at</b>: the time is what happened</li>
+    <li><b>attempt_id</b> last: a unique tie-breaker, so the numbering repeats exactly</li>
+  </ul>
+  <aside class="notes"><p>This one window gives first attempts (seq = 1), last attempts (seq = max), and retries (seq &gt; 1). Ask why we do not just use the attempt_no column: the next slide answers.</p></aside>
+</section>
+
+<section class="slide" id="counter-disagrees" data-lo="LO2">
+  <div class="kicker">Measured in Lab 2.3</div>
+  <h2>For 93 shipments the attempt counter disagrees with the clock</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>attempt_no</th><th>seq</th><th>outcome</th></tr>
+      <tr class="hl"><td>2</td><td>1</td><td>failed</td></tr>
+      <tr class="hl"><td>1</td><td>2</td><td>delivered</td></tr>
+    </table>
+    <div class="card c-coral flat"><h4>What happened</h4><p class="small mb0">The scanner app restarted its counter for a few shipments. <code>attempt_no = 1</code> then points at the second knock.</p></div>
+  </div>
+  <p class="small mt">A counter written by an application is a claim. A timestamp is closer to the event. Check one against the other before trusting either.</p>
+  <aside class="notes"><p>The renumbering is planted, in about one shipment in thirty of those with two or more attempts. In real systems the same thing comes from retries, merges and offline devices that sync late.</p></aside>
+</section>
+
+<section class="slide" id="failed-first-by-hub" data-lo="LO2">
+  <div class="kicker">Measured in Lab 2.3</div>
+  <h2>Abha fails a quarter of its first attempts; Riyadh North under 12 percent</h2>
+  <div class="bars">
+    <div class="row"><span>Abha (H07)</span><div class="bar c-coral" style="--w:100%"></div><span class="val">25.8%</span></div>
+    <div class="row"><span>Tabuk (H08)</span><div class="bar c-coral" style="--w:90%"></div><span class="val">23.1%</span></div>
+    <div class="row"><span>Jeddah South (H04)</span><div class="bar c-amber" style="--w:76%"></div><span class="val">19.5%</span></div>
+    <div class="row"><span>Jeddah North (H03)</span><div class="bar c-teal" style="--w:66%"></div><span class="val">16.9%</span></div>
+    <div class="row"><span>Riyadh North (H01)</span><div class="bar c-teal" style="--w:45%"></div><span class="val">11.7%</span></div>
+  </div>
+  <p class="small mt-s">2,849 failed first attempts in time order. Counted with <code>attempt_no = 1</code> the total is 2,782: every hub is undercounted.</p>
+  <aside class="notes"><p>From Lab 2.3 step 3; five of eight hubs shown. The undercount happens because in a renumbered pair the failed first knock is labelled 2. This is query q09 of Lab 2.4.</p></aside>
+</section>
+
+<section class="slide" id="first-and-last" data-lo="LO2">
+  <div class="kicker">One window, several questions</div>
+  <h2>First, last and next all come from the same ordering</h2>
+  <table class="t small">
+    <tr><th>Question</th><th>Expression</th></tr>
+    <tr><td>the first attempt</td><td><code>WHERE seq = 1</code></td></tr>
+    <tr><td>the last attempt</td><td><code>QUALIFY seq = max(seq) OVER (PARTITION BY shipment_id)</code></td></tr>
+    <tr><td>the time of the next attempt</td><td><code>lead(attempted_at) OVER (PARTITION BY shipment_id ORDER BY attempted_at, attempt_id)</code></td></tr>
+    <tr><td>the outcome of the first</td><td><code>first_value(outcome) OVER (...)</code></td></tr>
+  </table>
+  <aside class="notes"><p>Name the window once with WINDOW w AS (...) when several functions share it. The stretch of Lab 2.3 uses the last attempt to check the status column: delivered shipments end with a delivered attempt, returned ones with a failed one.</p></aside>
+</section>
+
+<section class="slide" id="retry-wait" data-lo="LO2">
+  <div class="kicker">Measured in Lab 2.3</div>
+  <h2>A courier tries again about 26 hours after a failed first knock</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">2,849</div><div class="lbl">failed first attempts</div></div>
+    <div class="stat"><div class="big">2,816</div><div class="lbl">had a second attempt</div></div>
+    <div class="stat"><div class="big">26 h</div><div class="lbl">average wait, every hub within an hour of it</div></div>
+  </div>
+  <p class="small mt">The 33 without a second attempt were still in transit at the export: lead() returns NULL for them, and they stay out of the average.</p>
+  <aside class="notes"><p>From Lab 2.3 step 4: averages between 25.8 and 26.6 hours per hub. The wait is the same everywhere because the retry rule is the same at every hub (try again the next day); the failure rate is what differs.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which attempt is the first?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">A shipment has two attempts. The one with <code>attempt_no = 1</code> was scanned a day after the one with <code>attempt_no = 2</code>. You count failed first attempts. Which row is the first?</p>
+    <div class="opts">
+      <div class="opt" data-why="Trusts a counter written by an application over the time of the event">The one with attempt_no = 1</div>
+      <div class="opt" data-why="Believes a contradiction in the data is a reason to drop the shipment rather than resolve it">Neither: drop the shipment from the count</div>
+      <div class="opt" data-why="Believes the larger id is always the later event">The one with the larger attempt_id</div>
+      <div class="opt" data-ok>The one scanned earlier, numbered by attempted_at</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The first attempt is the first one in time. Order by the timestamp, keep a unique tie-breaker, and log how many shipments had a counter that disagreed.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Dropping the shipment (B) biases the rate: renumbered shipments all have two or more attempts, so they are failures more often than average.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
+  <aside class="notes"><p>AI off for the first attempt. Usual problems: ordering by attempt_no out of habit; forgetting the tie-breaker; computing lead without the partition, so the next row belongs to another shipment. The step 3 table puts both counts side by side so everyone sees the 67-attempt difference.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="runs-is-not-right" data-lo="LO2">
+  <div class="kicker">Testing queries</div>
+  <h2>A query that runs is not a query that is right</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>A known answer</h4><p class="small mb0">A result checked by hand, by a second query written another way, or by a total from another system.</p></div>
+    <div class="card c-cyan"><h4>A tiny case</h4><p class="small mb0">Five rows you made yourself, where you know the answer before you run it.</p></div>
+    <div class="card c-coral"><h4>An invariant</h4><p class="small mb0">Something that must hold: the left join adds exactly the untried shipments; the total equals the shipments' sum.</p></div>
+  </div>
+  <aside class="notes"><p>Day 1 already used all three: the reference results of Lab 1.4, the two routes to 468 untried shipments in Lab 1.3, and the reconciliation of the lead's revenue. Today they become a habit applied to someone else's queries.</p></aside>
+</section>
+
+<section class="slide" id="assistant-queries" data-lo="LO2">
+  <div class="kicker">The case for Lab 2.4</div>
+  <h2>Ten queries from a chat assistant: all ran, six were wrong</h2>
+  <div class="cols cols-2">
+    <div class="chat">
+      <div class="msg user"><span class="who">Colleague</span>Fee revenue per hub from shipments delivered in September?</div>
+      <div class="msg ai bad"><span class="who">Assistant</span>Here is a query that joins shipments to their delivery attempts and sums the fee for delivered ones.</div>
+    </div>
+    <div class="stack">
+      <div class="stat"><div class="big">6 of 10</div><div class="lbl">failed against the hand-checked answers</div></div>
+      <div class="card c-coral flat"><h4>Plausible, every one</h4><p class="small mb0">No error, believable numbers, tidy SQL.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>The ten queries are supplied files in data/assistant_queries/; no model is called in the lab. The faults are typical of generated SQL and of rushed human SQL alike. The chat lines are written for the slide. The point is the AI policy of the capstone: every assistant-written query is tested against a known answer.</p></aside>
+</section>
+
+<section class="slide" id="compare-results" data-lo="LO2">
+  <div class="kicker">Comparing two results</div>
+  <h2>Compare as sets: same columns, same rows in any order, numbers to two decimals</h2>
+  <pre class="code s" data-file="Lab 2.4 · same"><code class="language-python">def same(got, exp):
+    if list(got.columns) != list(exp.columns):
+        return False, "columns differ"
+    if len(got) != len(exp):
+        return False, f"{len(got)} rows instead of {len(exp)}"
+    g, e = normalise(got), normalise(exp)   # sort rows, round numbers
+    diff = (g != e).any(axis=1)
+    return (not diff.any(), "" if not diff.any() else f"row {diff.idxmax()} differs")</code></pre>
+  <p class="small mt-s">Row order is not part of a result unless the query says ORDER BY; rounding noise is not a fault.</p>
+  <aside class="notes"><p>The normalise helper is supplied in the lab: it sorts rows and rounds numbers. The reason string matters: "row 0: 39450.24 instead of 33411.96" is what goes into the fault log.</p></aside>
+</section>
+
+<section class="slide" id="fault-classes" data-lo="LO2">
+  <div class="kicker">Measured in Lab 2.4</div>
+  <h2>Six faults, six classes you met in two days</h2>
+  <table class="t small">
+    <tr><th>Query</th><th>Class</th><th>Got</th><th>Hand-checked</th></tr>
+    <tr><td>q02 revenue</td><td>fan-out</td><td>39,450.24</td><td>33,411.96 (H01)</td></tr>
+    <tr><td>q03 not refused</td><td>NULL comparison</td><td>3,543</td><td>19,773</td></tr>
+    <tr><td>q04 one day</td><td>date range</td><td>0</td><td>206</td></tr>
+    <tr><td>q06 couriers</td><td>wrong grain</td><td>13</td><td>12 (H01)</td></tr>
+    <tr><td>q08 moving average</td><td>missing rows in a window</td><td>12.57</td><td>11.14</td></tr>
+    <tr><td>q09 first attempts</td><td>untrusted column</td><td>369</td><td>379 (H01)</td></tr>
+  </table>
+  <aside class="notes"><p>All numbers from Lab 2.4. q04 is new: BETWEEN '2026-09-30' AND '2026-09-30' on a timestamp keeps only the midnight instant. Use a half-open range, created_at &gt;= day AND created_at &lt; next day. The four passing queries (q01, q05, q07, q10) are right on this data; a test cannot prove more.</p></aside>
+</section>
+
+<section class="slide" id="fault-log" data-lo="LO2">
+  <div class="kicker">The record</div>
+  <h2>Log each fault with its class, its cause and the fixed query</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>query</th><th>class</th><th>cause</th></tr>
+      <tr><td>q04</td><td>date range</td><td>BETWEEN two equal dates keeps only midnight</td></tr>
+      <tr><td>q06</td><td>wrong grain</td><td>counts stints, including ended ones</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>The class tells the team what to test next time</li>
+      <li>The fixed query is tested again against the same answer</li>
+      <li>The log is part of the capstone's documentation</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The lab saves artifacts/D2_4/fault_log.csv. Ask which class appeared most often in their own Day 1 mistakes. Usually NULL comparisons and fan-out.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Is this query right?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead"><code>SELECT count(*) FROM shipments WHERE created_at BETWEEN '2026-09-30' AND '2026-09-30'</code> returns 0. <code>created_at</code> is a timestamp. What is the fault?</p>
+    <div class="opts">
+      <div class="opt" data-ok>The range holds only the midnight instant of 30 September</div>
+      <div class="opt" data-why="Believes the date literal must be cast before a comparison works at all">The string must be written as DATE '2026-09-30'</div>
+      <div class="opt" data-why="Believes BETWEEN excludes its ends">BETWEEN leaves out both ends of the range</div>
+      <div class="opt" data-why="Assumes the data, not the query, is wrong when a count is zero">No shipment was created that day</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The string becomes the timestamp 2026-09-30 00:00:00, so BETWEEN it and itself matches only that instant. Use created_at &gt;= that day AND created_at &lt; the next day: 206 shipments.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. BETWEEN includes both ends (C is false). Writing DATE '2026-09-30' (B) changes nothing: the date is still compared as midnight.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
+  <aside class="notes"><p>AI off: participants test the assistant's work themselves. Usual problems: a comparison that fails on row order or on 0.004 of rounding (the normalise helper solves both); fixing a query until it matches without being able to say why. The class and cause columns are what the trainer reads.</p></aside>
+</section>
+
+<!-- ======================= CLOSING ======================= -->
+<section class="slide" id="twenty-questions" data-lo="LO2">
+  <div class="kicker">Your evidence for two days of SQL</div>
+  <h2>Twenty questions from operations, one query file, sixteen to match</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li><code>labs/twenty_questions.sql</code> lists the twenty questions; each names the lab that taught its idea</li>
+      <li>One query per question, standing alone, with no date typed in by hand</li>
+      <li>The checker compares each result with a reference: <b>sixteen of twenty</b> is the evidence for this outcome</li>
+      <li>The assessor reruns your file on a database you have not seen</li>
+    </ul>
+    <pre class="code s" data-file="terminal, from labs/"><code class="language-bash">uv run python _tools/check_twenty.py
+# Q01  ✅
+# Q02  ❌  1 rows instead of 8
+# ...
+# 17 of 20 match the reference results</code></pre>
+  </div>
+  <aside class="notes"><p>Guided self-study, started tonight and finished before Day 4. AI off for the first attempt at each query, as in the labs. Most questions repeat a lab exercise without its dates, so a participant who did the eight labs has most of the answers; the work is to make each query stand alone. To score on unseen data, generate a database with a seed of your own and run the checker with the reference queries from the private exams folder; the header of that file has the two commands. In Colab the same command runs in a cell with an exclamation mark in front.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up">
+  <div class="kicker">Day 2 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Windows keep rows</h4><p class="small mb0">PARTITION BY groups, ORDER BY orders, and ties need a rule: rank keeps them, row_number hides them.</p></div>
+    <div class="card c-coral"><h4>Missing rows hide</h4><p class="small mb0">A closed day has no row. Build a calendar spine before a moving average or a week-on-week change.</p></div>
+    <div class="card c-purple"><h4>Test against an answer</h4><p class="small mb0">Six of ten plausible queries were wrong. Compare with a hand-checked result and log the class of each fault.</p></div>
+  </div>
+  <aside class="notes"><p>Ask: of the six fault classes, which would you check first in a query you did not write? There is no single right answer; fan-out and NULL comparisons are the most frequent in practice.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Tomorrow">
+  <div class="kicker">Tomorrow · Day 3</div>
+  <h2>Wrangle with dataframes</h2>
+  <p class="lead">From tidy tables to raw exports: monthly files with day-first dates, lost leading zeros, duplicates and gaps. You load them with explicit types, clean them with a log, reshape a hand-kept sheet, and write one step in SQL and in pandas. An assistant may tutor from tomorrow.</p>
+  <aside class="notes"><p>Day 3 labs start from the raw files or from a supplied typed copy (data/reference/typed_exports.parquet), so a participant who misses Lab 3.1 can do Lab 3.2. Keep artifacts/D2_4/fault_log.csv. Remind the room of the twenty questions: the query file is due before Day 4.</p></aside>
+</section>

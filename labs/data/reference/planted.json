@@ -1,0 +1,77 @@
+{
+ "seed": 104,
+ "tie_routes": [
+  "H03-R4",
+  "H03-R6"
+ ],
+ "exports": {
+  "history_rows": 232,
+  "tie_rows": 14,
+  "overlap_rows": 382
+ },
+ "invalid_hijri": [
+  "MX2608190037",
+  "MX2608280041",
+  "MX2609060113"
+ ],
+ "daily_defects": [
+  [
+   "weight_kg not a number",
+   "MX2611020012"
+  ],
+  [
+   "weight_kg not a number",
+   "MX2611020058"
+  ],
+  [
+   "weight_kg not a number",
+   "MX2611020141"
+  ],
+  [
+   "fee_sar not a number",
+   "MX2611020091"
+  ],
+  [
+   "created_at outside the batch day",
+   "MX2611020024"
+  ],
+  [
+   "created_at outside the batch day",
+   "MX2611020102"
+  ],
+  [
+   "promised_date before created_at",
+   "MX2611020067"
+  ],
+  [
+   "weight_kg above 70",
+   "MX2611020121"
+  ],
+  [
+   "dest_hub not a known hub",
+   "MX2611020034"
+  ],
+  [
+   "status not in the allowed set",
+   "MX2611020151"
+  ],
+  [
+   "shipment_id repeated",
+   "MX2611020006"
+  ],
+  [
+   "shipment_id repeated",
+   "MX2611020078"
+  ],
+  [
+   "shipment_id repeated",
+   "MX2611020131"
+  ],
+  [
+   "shipment_id repeated",
+   "MX2611020172"
+  ]
+ ],
+ "shipments": 16987,
+ "attempts": 20185
+}

@@ -1,0 +1,446 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Days 1 and 2 worked on a database whose six tables were already typed and loaded. Today starts one step earlier: the raw files the systems export, as they really arrive. From today an assistant may tutor in the labs: explain an error, a function or an idea, not write the cleaning.</p></aside>
+</section>
+
+<section class="slide" id="review-day-2" data-lo="LO2">
+  <div class="kicker">Review of Day 2</div>
+  <h2>A top three that changes between runs</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">The hub performance lead's "three slowest routes per hub" shows a different third route for Jeddah North on two runs of the same query over the same data. What is the most likely cause?</p>
+    <div class="opts">
+      <div class="opt" data-why="Assumes the data changed, when the query ran twice on the same tables">A shipment was added between the runs</div>
+      <div class="opt" data-ok>A tie ranked with row_number and no tie-breaker</div>
+      <div class="opt" data-why="Believes a window frame is involved in ranking; ranking functions ignore the frame">A ROWS frame that skips a missing day</div>
+      <div class="opt" data-why="Treats nondeterminism as a NULL problem">A NULL in the hours column</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Two routes share 36.8 hours. row_number must give them different numbers and nothing in the data says which comes first, so the engine may choose either.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. The same nondeterminism returns today in Lab 3.4, where two export rows tie on their update time.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda"></section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="raw-export" data-lo="LO3">
+  <div class="kicker">What arrives</div>
+  <h2>The dispatch export is text, and every column is a guess until you say otherwise</h2>
+  <pre class="code s" data-file="data/raw/exports/shipments_2026-08.csv"><code class="language-plaintext">Shipment No,Created,Customer ID,Customer Phone,Hub,Route,Service,Weight (kg),Fee (SAR),COD (SAR),Status,Updated At
+MX2608010001,01/08/2026 12:56,K01392,0598234327,H01,H01-R3,standard,n/a,19.05,,delivered,2026-08-02 20:52:31
+MX2608010002,01/08/2026 14:22,K03115,0583621593,H04,H04-R1,economy,4.46,18.69,748.02,Delivered ,2026-08-02 22:00:22
+MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,"1,548.07",,Delivered,2026-08-03 11:06:54</code></pre>
+  <ul class="bullets small mt-s">
+    <li>Three monthly files, 17,615 data rows, for 16,987 shipments</li>
+    <li>A CSV file has no types: only fields, separators and quotes</li>
+  </ul>
+  <aside class="notes"><p>Read the four lines aloud and ask what a library will make of each column. The fact that CSV carries no types is from RFC 4180, which defines only the record format. The row counts are from Lab 3.1. The 628 extra rows are Session 2's problem.</p></aside>
+</section>
+
+<section class="slide" id="defaults-guess" data-lo="LO3">
+  <div class="kicker">Measured in Lab 3.1</div>
+  <h2>The defaults lost every phone number's leading zero</h2>
+  <table class="t small">
+    <tr><th>Column</th><th>Default type</th><th>What went wrong</th></tr>
+    <tr class="hl"><td>Customer Phone</td><td>whole number</td><td>0598234327 became 598234327</td></tr>
+    <tr><td>Created</td><td>text</td><td>a date left as text; parsed without a format, month first</td></tr>
+    <tr><td>Weight (kg)</td><td>text</td><td>a few <code>n/a</code> turned the column into text; <code>-1</code> looks like a weight</td></tr>
+    <tr><td>Fee (SAR)</td><td>text</td><td>large fees carry a thousands separator: "1,548.07"</td></tr>
+  </table>
+  <p class="small mt-s">Nothing failed. Every problem is silent.</p>
+  <aside class="notes"><p>From Lab 3.1 step 1, pandas read_csv with no options. Ask which of the four would reach a report unnoticed: the phone (it looks like a number), and the dates if someone parses them without a format.</p></aside>
+</section>
+
+<section class="slide" id="day-first" data-lo="LO3">
+  <div class="kicker">Dates</div>
+  <h2>A date read without a format is read month first: 3 August becomes 8 March</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="python"><code class="language-python">pd.to_datetime("03/08/2026")
+# Timestamp('2026-03-08 00:00:00')
+
+pd.to_datetime("03/08/2026", format="%d/%m/%Y")
+# Timestamp('2026-08-03 00:00:00')</code></pre>
+    <ul class="bullets small">
+      <li>Days 1 to 12 parse either way, so the error passes most checks</li>
+      <li>Day 13 and later fail month-first, or move to another month</li>
+      <li><b>Always give a format.</b> A format never guesses</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Run the first line live: it is the 🔍 question of Lab 3.1. The export writes day first, as most Saudi systems do; ISO 8601 (YYYY-MM-DD, as in Updated At) is the only form that is never ambiguous.</p></aside>
+</section>
+
+<section class="slide" id="text-first" data-lo="LO3">
+  <div class="kicker">The method</div>
+  <h2>Read everything as text, then convert each column on purpose</h2>
+  <pre class="code s" data-file="Lab 3.1 · load_month"><code class="language-python">raw = pd.read_csv(path, dtype=str, keep_default_na=False)
+typed = pd.DataFrame({
+    "shipment_id": raw["Shipment No"].astype("string"),
+    "created_at":  pd.to_datetime(raw["Created"], format="%d/%m/%Y %H:%M"),
+    "phone":       raw["Customer Phone"].astype("string"),
+    "weight_kg":   pd.to_numeric(raw["Weight (kg)"].replace(
+                       {"": None, "n/a": None, "-1": None})).astype("Float64"),
+    "fee_sar":     pd.to_numeric(raw["Fee (SAR)"].str.replace(",", "")).astype("Float64"),
+})</code></pre>
+  <p class="small mt-s">Each line is a decision you can log, test and repeat next month.</p>
+  <aside class="notes"><p>keep_default_na=False stops pandas from turning strings such as "NA" into missing values on its own; we decide which strings mean missing. Shortened from the lab's function, which has twelve columns.</p></aside>
+</section>
+
+<section class="slide" id="nullable-types" data-lo="LO3">
+  <div class="kicker">Types that allow a gap</div>
+  <h2>Nullable types keep "missing" as missing, without changing the type</h2>
+  <table class="t small">
+    <tr><th>Type</th><th>Holds</th><th>Missing is</th></tr>
+    <tr><td><code>string</code></td><td>identifiers, codes, phone numbers</td><td><code>&lt;NA&gt;</code></td></tr>
+    <tr><td><code>Float64</code>, <code>Int64</code></td><td>quantities: weights, fees, counts</td><td><code>&lt;NA&gt;</code>, and the column stays numeric</td></tr>
+    <tr><td><code>boolean</code></td><td>flags</td><td><code>&lt;NA&gt;</code>, not False</td></tr>
+    <tr><td><code>datetime64</code></td><td>moments</td><td><code>NaT</code></td></tr>
+  </table>
+  <p class="small mt-s">The capitalised types are pandas' nullable ones. An integer column with one gap stays integer as <code>Int64</code>.</p>
+  <aside class="notes"><p>Source: pandas user guide, working with missing data. With the classic int64, one missing value turns the whole column into float. Polars and Arrow have a null for every type from the start.</p></aside>
+</section>
+
+<section class="slide" id="type-log" data-lo="LO3">
+  <div class="kicker">The record of decisions</div>
+  <h2>The type log says what each column was, what it became, and why</h2>
+  <table class="t small">
+    <tr><th>column</th><th>raw</th><th>type</th><th>reason</th></tr>
+    <tr><td>phone</td><td>0598234327</td><td>string</td><td>an identifier; a number drops the 0</td></tr>
+    <tr><td>created_at</td><td data-example>01/08/2026 12:56</td><td>datetime, %d/%m/%Y</td><td>day first</td></tr>
+    <tr><td>weight_kg</td><td>n/a, -1, empty</td><td>Float64, missing</td><td>three spellings of unknown</td></tr>
+    <tr><td>cod_sar</td><td>empty</td><td>Float64, missing</td><td>no cash on delivery, not 0</td></tr>
+  </table>
+  <aside class="notes"><p>From Lab 3.1 step 4. The type log becomes the first half of the capstone's data dictionary: every column, its type, its meaning and its classification level.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which type for the customer's phone?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">The export's Customer Phone column holds ten digits, always starting with 05. You will match it against the CRM on Day 4. Which type do you load it as?</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes all-digit values are quantities">A 64-bit integer, to save memory</div>
+      <div class="opt" data-why="Believes a float preserves digits; it drops the 0 and can round long numbers">A float, to allow missing values</div>
+      <div class="opt" data-why="Believes a category type is for any repeated text, when phones are nearly unique">A category</div>
+      <div class="opt" data-ok>Text (string)</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A phone number is an identifier: it is compared and matched, never added. Text keeps the leading 0 and any + or spaces another system writes.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. On Day 4 the billing file writes the same phones as +9665..., and the CRM sometimes in Arabic-Indic digits: only text can hold all three before they are normalised.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
+  <aside class="notes"><p>AI-tutor from this lab. Usual problems: forgetting keep_default_na=False; a format string with the wrong separator; replacing n/a with 0. The typed table is saved to artifacts/D3_1, but Lab 3.2 starts from the supplied copy in data/reference so nobody is blocked.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="two-kinds-of-duplicate" data-lo="LO3">
+  <div class="kicker">Duplicates</div>
+  <h2>Exact duplicates are one record twice; key duplicates are two records about one thing</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Exact: 382 rows</h4><p class="small mb0">Each monthly export also holds the first day of the next month. The same row is in two files. Drop the copy.</p></div>
+    <div class="card c-coral"><h4>By key: 246 rows</h4><p class="small mb0">The same shipment with an earlier status and an earlier update time. Not a copy: history. Keep one row by a rule.</p></div>
+  </div>
+  <p class="small mt">17,615 rows in, 16,987 shipments out: every one of the 628 dropped rows is one of these two kinds.</p>
+  <aside class="notes"><p>Numbers from Lab 3.2. drop_duplicates() with no subset removes only exact copies, and here the copies differ in source_file, so even that needs a subset: every column except source_file.</p></aside>
+</section>
+
+<section class="slide" id="keep-latest" data-lo="LO3">
+  <div class="kicker">The rule for key duplicates</div>
+  <h2>Normalise the key columns, then keep the latest row per key</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 3.2 · latest"><code class="language-python">df["status"] = (df.status_raw.str.strip()
+                .str.lower()
+                .str.replace(" ", "_"))
+latest = (df.sort_values(["shipment_id", "updated_at"])
+            .drop_duplicates("shipment_id", keep="last"))</code></pre>
+    <ul class="bullets small">
+      <li>"Delivered ", "DELIVERED" and "delivered" are one status after normalising</li>
+      <li>The grain after this step: <b>one row per shipment</b>, its latest state</li>
+      <li>Check it: 16,987 rows, the same as the operations database</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Day 1's habit applied to a dataframe: state the grain, then count it. The database count, 16,987, is the independent check.</p></aside>
+</section>
+
+<section class="slide" id="tie-keeps-wrong" data-lo="LO3">
+  <div class="kicker">Measured in Lab 3.2</div>
+  <h2>"Keep the last" got 14 statuses wrong where two rows tie on update time</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>updated_at</th><th>status</th></tr>
+      <tr><td>same moment</td><td>delivered</td></tr>
+      <tr class="hl"><td>same moment</td><td>in_transit, written after it</td></tr>
+    </table>
+    <div class="card c-coral flat"><h4>Order is not a rule</h4><p class="small mb0">With equal times, "last" means last in the file. A stated rule (a final status beats in transit) gives 0 disagreements with the database.</p></div>
+  </div>
+  <aside class="notes"><p>From the stretch of Lab 3.2. The tie rows are planted: 14 shipments. The same tie shows up in Lab 3.4 as a difference between SQL and pandas.</p></aside>
+</section>
+
+<section class="slide" id="missing-treatments" data-lo="LO3">
+  <div class="kicker">Missing values</div>
+  <h2>Each missing field gets its own treatment, chosen and counted</h2>
+  <table class="t small">
+    <tr><th>Field</th><th>Missing</th><th>Treatment</th><th class="num">Rows</th></tr>
+    <tr><td>hub_id</td><td>empty</td><td><b>derive</b>: the route id starts with the hub</td><td class="num">279</td></tr>
+    <tr><td>weight_kg</td><td>empty, n/a, -1</td><td><b>keep missing</b> and flag it</td><td class="num">353</td></tr>
+    <tr><td>cod_sar</td><td>written as 0</td><td><b>recode</b>: 0 means "no cash", as empty does</td><td class="num">199</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> One rule for everything (drop every row with a gap, or fill every gap with 0) loses real shipments or invents weights.</div>
+  <aside class="notes"><p>From Lab 3.2 step 3. The 199 COD zeros are the same prepaid zeros as Day 1's Lab 1.2, seen again from the export. Derive when the value is known from another column; keep missing when it is not; recode when two spellings mean one thing.</p></aside>
+</section>
+
+<section class="slide" id="cleaning-log" data-lo="LO3">
+  <div class="kicker">Accounting for every row</div>
+  <h2>The cleaning log adds up: rows in equal rows out plus rows dropped</h2>
+  <table class="t small">
+    <tr><th>rule</th><th class="num">before</th><th class="num">after</th><th class="num">changed</th></tr>
+    <tr><td>drop exact copies from overlapping exports</td><td class="num">17,615</td><td class="num">17,233</td><td class="num">0</td></tr>
+    <tr><td>keep the latest update per shipment</td><td class="num">17,233</td><td class="num">16,987</td><td class="num">0</td></tr>
+    <tr><td>hub derived from route</td><td class="num">16,987</td><td class="num">16,987</td><td class="num">279</td></tr>
+    <tr><td>COD 0 made missing</td><td class="num">16,987</td><td class="num">16,987</td><td class="num">199</td></tr>
+  </table>
+  <p class="small mt-s">17,615 = 16,987 + 628. A rule that drops rows without a line here is a hidden decision.</p>
+  <aside class="notes"><p>From Lab 3.2 step 4. The cleaning log is evidence for LO3 and part of the capstone. Responsible use: an auditor, or the data protection officer, can see every exclusion and its reason.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which treatment for the missing hubs?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">279 export rows have an empty Hub. Every row has a route id such as H04-R1, and route ids start with their hub. What do you do?</p>
+    <div class="opts">
+      <div class="opt" data-ok>Derive the hub from the route, and log 279 values changed</div>
+      <div class="opt" data-why="Treats a value that can be known as unknowable, losing real shipments">Drop the 279 rows, and log 279 dropped</div>
+      <div class="opt" data-why="Invents a value from the distribution instead of reading the row's own data">Fill with the most frequent hub, Riyadh North</div>
+      <div class="opt" data-why="Leaves a known value missing, so every count per hub undercounts">Leave them empty; analysts can skip them</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The route carries the hub, so the value is known, not guessed. Deriving keeps the shipments and the log says how many were filled and from where.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. Lab 3.4 shows what option D costs: SQL and pandas then disagree about a group with no hub.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
+  <aside class="notes"><p>AI-tutor. The lab starts from data/reference/typed_exports.parquet. Usual problems: drop_duplicates with no subset (finds nothing, because source_file differs); normalising status after deduplicating; a log whose numbers do not add up because a rule was applied twice.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="tidy-data" data-lo="LO3">
+  <div class="kicker">Tidy data</div>
+  <h2>One variable per column, one observation per row, one kind of unit per table</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Hub</th><th>2026-08 volume</th><th>2026-08 on-time %</th><th>...</th></tr>
+      <tr><td>Riyadh North</td><td class="num">1119</td><td class="num">93.8</td><td>...</td></tr>
+      <tr><td>Riyadh-South</td><td class="num">912</td><td class="num">91.8</td><td>...</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>The lead's sheet has <b>nine value columns</b>: three months times three indicators</li>
+      <li>Each column name holds two variables: the <b>month</b> and the <b>indicator</b></li>
+      <li>Easy to read by eye; hard to join, filter or chart</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The three principles are from Hadley Wickham's paper Tidy Data (Journal of Statistical Software, 2014). A wide sheet is not wrong; it is a presentation format. We reshape it to analyse it, and can pivot it back to present it.</p></aside>
+</section>
+
+<section class="slide" id="melt-then-split" data-lo="LO3">
+  <div class="kicker">Wide to long</div>
+  <h2>Melt the value columns into rows, then split the column name</h2>
+  <pre class="code s" data-file="Lab 3.3 · to_long"><code class="language-python">long = wide.melt(id_vars="Hub", var_name="column", value_name="value")
+long[["month", "indicator"]] = long["column"].str.split(" ", n=1, expand=True)</code></pre>
+  <table class="t small mt-s">
+    <tr><th>hub_name</th><th>month</th><th>indicator</th><th class="num">value</th></tr>
+    <tr><td>Riyadh North</td><td>2026-08</td><td>volume</td><td class="num">1119</td></tr>
+    <tr><td>Riyadh-South</td><td>2026-08</td><td>volume</td><td class="num">912</td></tr>
+  </table>
+  <p class="small mt-s">8 hubs, 3 months, 3 indicators: 72 rows, one per observation.</p>
+  <aside class="notes"><p>Source: pandas user guide, reshaping. In Polars the same operation is unpivot (formerly melt); the stretch uses it. Ask the room to predict the row count before running: 8 times 9.</p></aside>
+</section>
+
+<section class="slide" id="names-do-not-match" data-lo="LO3">
+  <div class="kicker">Before any join</div>
+  <h2>Two of eight hub names in the sheet do not match the system</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Sheet</th><th>System</th></tr>
+      <tr class="hl"><td>Riyadh-South</td><td>Riyadh South</td></tr>
+      <tr class="hl"><td>Jeddah&#160;&#160;South</td><td>Jeddah South</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>A join on the name silently loses both hubs</li>
+      <li>Build a <b>key</b>: lower case, hyphens as spaces, one space between words</li>
+      <li>Then map names to <code>hub_id</code> and join on the id</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>From Lab 3.3 step 2: the indicator column of the naive merge shows left_only for both. A hand-kept sheet is where spelling drifts; join on ids whenever you can. Day 4 does the same for Arabic names, with harder rules.</p></aside>
+</section>
+
+<section class="slide" id="pivot-back" data-lo="LO3">
+  <div class="kicker">Long to the shape you need</div>
+  <h2>Pivot to one row per hub and month, one column per indicator</h2>
+  <pre class="code s" data-file="Lab 3.3 · to_hub_month"><code class="language-python">sheet = long.pivot(index=["hub_id", "month"],
+                   columns="indicator", values="value").reset_index()</code></pre>
+  <div class="cols cols-2 mt-s">
+    <div class="card c-teal flat"><h4>24 rows</h4><p class="small mb0">8 hubs times 3 months. The grain matches the system's monthly volumes, so the two can be joined one to one.</p></div>
+    <div class="card c-coral flat"><h4>pivot refuses duplicates</h4><p class="small mb0">If two rows share a hub, a month and an indicator, pivot raises an error. That error is a check.</p></div>
+  </div>
+  <aside class="notes"><p>pivot_table would aggregate duplicates silently (by mean): use pivot when duplicates are an error, as here.</p></aside>
+</section>
+
+<section class="slide" id="validated-join" data-lo="LO3">
+  <div class="kicker">A join that checks itself</div>
+  <h2>validate and indicator turn a silent join into a checked one</h2>
+  <pre class="code s" data-file="Lab 3.3 · checked_join"><code class="language-python">j = sheet.merge(system, on=["hub_id", "month"], how="outer",
+                validate="one_to_one", indicator=True)
+assert (j["_merge"] == "both").all()
+assert len(j) == len(sheet) == len(system)</code></pre>
+  <ul class="bullets small mt-s">
+    <li><code>validate</code> raises if a key repeats on a side that should be unique: fan-out caught</li>
+    <li><code>indicator</code> marks rows found on one side only: lost rows caught</li>
+    <li>The row-count assertion states the grain you expect</li>
+  </ul>
+  <aside class="notes"><p>Source: pandas API reference for merge (validate takes one_to_one, one_to_many, many_to_one, many_to_many). These are Day 1's join predictions written as code.</p></aside>
+</section>
+
+<section class="slide" id="dammam-september" data-lo="LO3">
+  <div class="kicker">Measured in Lab 3.3</div>
+  <h2>23 of 24 volumes agree; Dammam's September is 100 too many</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">755</div><div class="lbl">the sheet, Dammam, September</div></div>
+    <div class="stat"><div class="big">655</div><div class="lbl">the system</div></div>
+    <div class="stat"><div class="big">23 / 24</div><div class="lbl">hub-months that agree exactly</div></div>
+  </div>
+  <p class="small mt">A hand-typed number. The checked join found it because every other row matched exactly.</p>
+  <aside class="notes"><p>From Lab 3.3 step 4. System volume: shipments not cancelled, per destination hub and month of creation, from the clean table of Lab 3.2. The error is planted. Ask what the hub performance lead should do: correct the sheet, and keep the system as the source.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO3">
+  <div class="kicker">Checkpoint</div>
+  <h2>What should this join do?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">You join the 24-row sheet to the 24-row system table on hub and month. One hub name failed to map, so its three sheet rows have no hub_id. An inner join returns 21 rows. What should your check have done?</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes an inner join that runs without error has matched everything">Nothing: 21 rows is a valid result</div>
+      <div class="opt" data-why="Changes the join type without asking why rows were lost">Switch to a left join and continue</div>
+      <div class="opt" data-ok>Fail: an outer join with an indicator shows three rows on each side unmatched</div>
+      <div class="opt" data-why="Believes validate checks matching; it checks uniqueness of keys">Rely on validate="one_to_one" to raise</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> validate checks that keys are unique, not that every row finds a partner. Only the indicator (or a row-count assertion) shows rows lost by the join.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Option D is the subtle one: three unmatched rows on each side are still one to one.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
+  <aside class="notes"><p>AI-tutor. The lab starts from the raw sheet and the supplied clean shipments. Usual problems: splitting the column name on every space ("on-time %" has one); pivot complaining about duplicates because the hub names were not mapped first; merging on hub_name instead of hub_id.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="one-step-two-engines" data-lo="LO3 LO2">
+  <div class="kicker">Two engines</div>
+  <h2>The same step in SQL and in pandas: two descriptions of one rule</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="DuckDB"><code class="language-sql">SELECT * FROM s
+QUALIFY row_number() OVER (
+  PARTITION BY shipment_id
+  ORDER BY updated_at DESC) = 1</code></pre>
+    <pre class="code s" data-file="pandas"><code class="language-python">s.sort_values("updated_at")
+ .drop_duplicates("shipment_id",
+                  keep="last")</code></pre>
+  </div>
+  <p class="small mt">Both keep the latest row per shipment. Then both count delivered shipments per hub and month. They should agree.</p>
+  <aside class="notes"><p>The nightly job is SQL; the analysis is pandas. Teams often have both, and a number that differs between them destroys trust in both. Lab 3.4 measures how much they differ and why.</p></aside>
+</section>
+
+<section class="slide" id="engines-disagree" data-lo="LO3 LO2">
+  <div class="kicker">Measured in Lab 3.4</div>
+  <h2>SQL counted 16,230 delivered, pandas 15,960</h2>
+  <table class="t small">
+    <tr><th>hub_id</th><th>month</th><th class="num">SQL</th><th class="num">pandas</th><th>cause</th></tr>
+    <tr class="hl"><td>NULL</td><td>2026-08 to 10</td><td class="num">87, 89, 90</td><td class="num">no row</td><td>pandas groupby drops a missing key</td></tr>
+    <tr><td>H01</td><td>2026-09</td><td class="num">1,027</td><td class="num">1,026</td><td>a tie on updated_at</td></tr>
+    <tr><td>H06</td><td>2026-10</td><td class="num">465</td><td class="num">464</td><td>a tie on updated_at</td></tr>
+  </table>
+  <p class="small mt-s">Seven rows differ. Three are the missing hub; four are ties, broken differently by each engine.</p>
+  <aside class="notes"><p>From Lab 3.4 step 3, on the typed exports before cleaning (the hub is not yet derived). The tie rows depend on the order each engine meets them; on another run or version the SQL side may change. That is exactly why it needs a rule.</p></aside>
+</section>
+
+<section class="slide" id="null-group" data-lo="LO3 LO2">
+  <div class="kicker">Cause 1</div>
+  <h2>SQL groups NULL keys together; pandas drops them unless told otherwise</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>GROUP BY puts every NULL key in <b>one group</b></li>
+      <li><code>df.groupby(...)</code> leaves rows with a missing key <b>out</b> by default</li>
+      <li><code>groupby(..., dropna=False)</code> keeps them</li>
+    </ul>
+    <div class="card c-coral"><h4>The decision</h4><p class="small mb0">Derive the hub from the route first (Lab 3.2's rule), so no key is missing in either engine.</p></div>
+  </div>
+  <aside class="notes"><p>Neither engine is wrong; they have different defaults. The fix is to remove the question by deciding the key, and to write the decision in both. Source: pandas user guide (groupby, dropna).</p></aside>
+</section>
+
+<section class="slide" id="tie-rule-both" data-lo="LO3 LO2">
+  <div class="kicker">Cause 2</div>
+  <h2>A tie with no rule is broken by whatever order the engine meets it in</h2>
+  <pre class="code s" data-file="Lab 3.4 · step_sql_fixed"><code class="language-sql">QUALIFY row_number() OVER (
+  PARTITION BY shipment_id
+  ORDER BY updated_at DESC,
+           CASE status WHEN 'delivered' THEN 3 WHEN 'returned' THEN 2
+                       WHEN 'cancelled' THEN 1 ELSE 0 END DESC) = 1</code></pre>
+  <p class="small mt-s">The pandas version sorts by the same rank. After the two decisions, the engines agree on every row: 16,230 delivered, as in the clean table and the database.</p>
+  <aside class="notes"><p>From Lab 3.4 step 4. The rule is Lab 3.2's stretch: a final status beats in transit at the same moment. Write it once in the cleaning log, then in both engines.</p></aside>
+</section>
+
+<section class="slide" id="eager-and-lazy" data-lo="LO3">
+  <div class="kicker">Eager and lazy</div>
+  <h2>An eager engine runs each line; a lazy one plans the whole step first</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>Eager: pandas</h4><p class="small mb0">Every method call runs at once and returns a full frame. Easy to inspect, step by step.</p></div>
+    <div class="card c-purple"><h4>Lazy: Polars scan, DuckDB</h4><p class="small mb0">The steps build a plan. At <code>collect()</code> the optimiser reads only the needed columns and filters early.</p></div>
+  </div>
+  <p class="small mt">In Lab 3.4 the lazy plan reads 6 of the file's 13 columns. On this laptop, one run each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.</p>
+  <aside class="notes"><p>The plan is printed by plan.explain() in step 5: "PROJECT 6/13 COLUMNS" is projection pushdown. Timings are from the stretch on a laptop CPU, a few runs each; they vary by machine and are not a benchmark. At 17,615 rows any engine is fast enough; the point is the plan. Source: Polars user guide, the lazy API.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO3 LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Why do the two counts differ?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">Counting delivered shipments per hub and month over three months, SQL's <code>GROUP BY hub_id, month</code> returns 27 rows; pandas' <code>groupby(["hub_id", "month"])</code> on the same data returns 24. Every other step is the same. What is the most likely cause?</p>
+    <div class="opts">
+      <div class="opt" data-why="Assumes engines differ in arithmetic, when the row counts differ">pandas rounds the counts differently</div>
+      <div class="opt" data-ok>Some rows have no hub_id: SQL keeps them as a group, pandas drops them</div>
+      <div class="opt" data-why="Believes SQL creates duplicate groups for the same key">SQL makes two groups for each of three hubs</div>
+      <div class="opt" data-why="Believes a join is involved where only grouping is">pandas lost rows in a join</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Three extra rows over three months is one extra group per month: the missing key. Decide it (derive, keep with dropna=False, or drop and log) in both engines.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. Ask how they would have found this without comparing: they would not.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
+  <aside class="notes"><p>AI-tutor: an assistant may translate pandas to SQL, which is a good use; the comparison proves the translation. Usual problems: comparing with == on frames of different shapes; a merge on hub_id that drops the NULL keys (the lab fills them with "&lt;missing&gt;" for the comparison); expecting the tie rows to be the same on every run.</p></aside>
+</section>
+
+<!-- ======================= CLOSING ======================= -->
+<section class="slide" id="wrap-up">
+  <div class="kicker">Day 3 · wrap-up</div>
+  <h2>Three things to keep</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Type on purpose</h4><p class="small mb0">Read as text, convert each column with a format, keep missing as missing, and log each decision.</p></div>
+    <div class="card c-coral"><h4>Account for every row</h4><p class="small mb0">Exact copies and key duplicates need different rules. In equals out plus dropped, per rule.</p></div>
+    <div class="card c-purple"><h4>Check every join and every engine</h4><p class="small mb0">validate and indicator catch fan-out and lost rows; a row-by-row comparison catches different defaults.</p></div>
+  </div>
+  <aside class="notes"><p>Ask: which of today's defects would the database tables of Days 1 and 2 have hidden from you? All of them: someone cleaned those exports before the database. Today you were that someone.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Tomorrow">
+  <div class="kicker">Tomorrow · Day 4</div>
+  <h2>Formats, text and validation</h2>
+  <p class="lead">The boundary of the system: three file formats measured, a legacy billing file in a Windows Arabic code page, Arabic names that must match, Hijri dates and UTC times, and checks that stop a bad daily batch. The capstone brief comes at the end of the day.</p>
+  <aside class="notes"><p>Day 4 labs start from data/reference/clean_shipments.parquet and the raw files in data/raw. Keep today's cleaning log: the capstone needs one like it.</p></aside>
+</section>
