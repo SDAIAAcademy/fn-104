@@ -48,22 +48,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | The grain sheet | [`D1_1_grain_sheet.ipynb`](labs/D1_1_grain_sheet.ipynb) |
-| 1.2 | Day 1 · Session 2 | Ten filters where NULL decides | [`D1_2_null_filters.ipynb`](labs/D1_2_null_filters.ipynb) |
-| 1.3 | Day 1 · Session 3 | The revenue that counted twice | [`D1_3_fan_out.ipynb`](labs/D1_3_fan_out.ipynb) |
-| 1.4 | Day 1 · Session 4 | Five hub questions, built in steps | [`D1_4_hub_ctes.ipynb`](labs/D1_4_hub_ctes.ipynb) |
-| 2.1 | Day 2 · Session 1 | The three slowest routes per hub | [`D2_1_slowest_routes.ipynb`](labs/D2_1_slowest_routes.ipynb) |
-| 2.2 | Day 2 · Session 2 | Week on week, seven days at a time | [`D2_2_week_on_week.ipynb`](labs/D2_2_week_on_week.ipynb) |
-| 2.3 | Day 2 · Session 3 | Attempts in order | [`D2_3_attempt_sequences.ipynb`](labs/D2_3_attempt_sequences.ipynb) |
-| 2.4 | Day 2 · Session 4 | Ten queries on trial | [`D2_4_test_queries.ipynb`](labs/D2_4_test_queries.ipynb) |
-| 3.1 | Day 3 · Session 1 | Typed from the start | [`D3_1_typed_loading.ipynb`](labs/D3_1_typed_loading.ipynb) |
-| 3.2 | Day 3 · Session 2 | Duplicates, gaps and the cleaning log | [`D3_2_duplicates_missing.ipynb`](labs/D3_2_duplicates_missing.ipynb) |
-| 3.3 | Day 3 · Session 3 | From a wide sheet to a checked join | [`D3_3_reshape_join.ipynb`](labs/D3_3_reshape_join.ipynb) |
-| 3.4 | Day 3 · Session 4 | One step, two engines | [`D3_4_two_engines.ipynb`](labs/D3_4_two_engines.ipynb) |
-| 4.1 | Day 4 · Session 1 | Three formats, measured | [`D4_1_file_formats.ipynb`](labs/D4_1_file_formats.ipynb) |
-| 4.2 | Day 4 · Session 2 | Names that match | [`D4_2_arabic_text.ipynb`](labs/D4_2_arabic_text.ipynb) |
-| 4.3 | Day 4 · Session 3 | One calendar, one clock | [`D4_3_dates_time_zones.ipynb`](labs/D4_3_dates_time_zones.ipynb) |
-| 4.4 | Day 4 · Session 4 | The batch that does not load | [`D4_4_batch_checks.ipynb`](labs/D4_4_batch_checks.ipynb) |
+| 1.1 | Day 1 · Session 1 | The grain sheet | [`D1_1_grain_sheet.ipynb`](labs/D1_1_grain_sheet.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_1_grain_sheet.ipynb) |
+| 1.2 | Day 1 · Session 2 | Ten filters where NULL decides | [`D1_2_null_filters.ipynb`](labs/D1_2_null_filters.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_2_null_filters.ipynb) |
+| 1.3 | Day 1 · Session 3 | The revenue that counted twice | [`D1_3_fan_out.ipynb`](labs/D1_3_fan_out.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_3_fan_out.ipynb) |
+| 1.4 | Day 1 · Session 4 | Five hub questions, built in steps | [`D1_4_hub_ctes.ipynb`](labs/D1_4_hub_ctes.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_4_hub_ctes.ipynb) |
+| 2.1 | Day 2 · Session 1 | The three slowest routes per hub | [`D2_1_slowest_routes.ipynb`](labs/D2_1_slowest_routes.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_1_slowest_routes.ipynb) |
+| 2.2 | Day 2 · Session 2 | Week on week, seven days at a time | [`D2_2_week_on_week.ipynb`](labs/D2_2_week_on_week.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_2_week_on_week.ipynb) |
+| 2.3 | Day 2 · Session 3 | Attempts in order | [`D2_3_attempt_sequences.ipynb`](labs/D2_3_attempt_sequences.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_3_attempt_sequences.ipynb) |
+| 2.4 | Day 2 · Session 4 | Ten queries on trial | [`D2_4_test_queries.ipynb`](labs/D2_4_test_queries.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_4_test_queries.ipynb) |
+| 3.1 | Day 3 · Session 1 | Typed from the start | [`D3_1_typed_loading.ipynb`](labs/D3_1_typed_loading.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_1_typed_loading.ipynb) |
+| 3.2 | Day 3 · Session 2 | Duplicates, gaps and the cleaning log | [`D3_2_duplicates_missing.ipynb`](labs/D3_2_duplicates_missing.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_2_duplicates_missing.ipynb) |
+| 3.3 | Day 3 · Session 3 | From a wide sheet to a checked join | [`D3_3_reshape_join.ipynb`](labs/D3_3_reshape_join.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_3_reshape_join.ipynb) |
+| 3.4 | Day 3 · Session 4 | One step, two engines | [`D3_4_two_engines.ipynb`](labs/D3_4_two_engines.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_4_two_engines.ipynb) |
+| 4.1 | Day 4 · Session 1 | Three formats, measured | [`D4_1_file_formats.ipynb`](labs/D4_1_file_formats.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_1_file_formats.ipynb) |
+| 4.2 | Day 4 · Session 2 | Names that match | [`D4_2_arabic_text.ipynb`](labs/D4_2_arabic_text.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb) |
+| 4.3 | Day 4 · Session 3 | One calendar, one clock | [`D4_3_dates_time_zones.ipynb`](labs/D4_3_dates_time_zones.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_3_dates_time_zones.ipynb) |
+| 4.4 | Day 4 · Session 4 | The batch that does not load | [`D4_4_batch_checks.ipynb`](labs/D4_4_batch_checks.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_4_batch_checks.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
