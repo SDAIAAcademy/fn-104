@@ -1,8 +1,8 @@
 # %% [markdown]
 # # Setup check
 #
-# Run this once before Day 1 (2 to 4 minutes). It installs the packages on Colab, generates Mirsal Express's synthetic
-# data, checks the package versions and runs a short smoke test of the tools the labs use. No model, no API key and
+# Run this once before Day 1 (2 to 4 minutes). It installs the packages on Colab, generates the synthetic
+# data of a parcel courier company (the case organisation), checks the package versions and runs a short smoke test of the tools the labs use. No model, no API key and
 # no cloud account are needed.
 #
 # Locally: `cd labs && uv sync && uv run jupyter lab`. On Colab: run the cells; a CPU runtime is enough.
@@ -19,11 +19,11 @@ if IN_COLAB:
     os.chdir("/content/fn-104/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mirsal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("courier.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import mirsal as M
+import courier as M
 M.ensure_data()
 print("data:", M.DATA.relative_to(M.LABS).as_posix(), "| quick mode:", M.QUICK)
 
@@ -47,9 +47,9 @@ M.check(all(v != "MISSING" for _, v in rows), "every package the labs use is ins
 pd.DataFrame(rows, columns=["package", "version"])
 
 # %% [markdown]
-# ## 2 · Mirsal Express's data
+# ## 2 · The courier company's data
 #
-# The data is synthetic, generated with a fixed seed by `mirsal_data.py`: no real customer, phone or address.
+# The data is synthetic, generated with a fixed seed by `courier_data.py`: no real customer, phone or address.
 
 # %%
 con = M.db()

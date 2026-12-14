@@ -65,8 +65,8 @@
     }
   ],
   "case_study": {
-    "name": "Mirsal Express",
-    "summary": "Mirsal Express is a fictional courier company with eight hubs in six Saudi cities, delivering parcels to homes with prepaid and cash-on-delivery payment. Participants answer its operations team from six synthetic tables (hubs, routes, couriers, customers, shipments and delivery attempts, August to October 2026) and clean its raw exports: monthly dispatch files, a hand-kept hub sheet, a CRM in UTF-8 and a legacy billing file in a Windows Arabic code page, Hijri invoice dates, UTC scan times and daily batches. All data is synthetic and generated with a fixed seed, with planted problems that each lab finds."
+    "name": "A parcel courier company",
+    "summary": "A fictional courier company with eight hubs in six Saudi cities, delivering parcels to homes with prepaid and cash-on-delivery payment. Participants answer its operations team from six synthetic tables (hubs, routes, couriers, customers, shipments and delivery attempts, August to October 2026) and clean its raw exports: monthly dispatch files, a hand-kept hub sheet, a CRM in UTF-8 and a legacy billing file in a Windows Arabic code page, Hijri invoice dates, UTC scan times and daily batches. All data is synthetic and generated with a fixed seed, with planted problems that each lab finds."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -304,7 +304,7 @@
             "id": "2.2",
             "title": "Week on week, seven days at a time",
             "minutes": 25,
-            "summary": "Count deliveries per hub and day, find the day Tabuk has no row, compute a seven-day moving average on a calendar spine, and compute week-on-week change with LAG.",
+            "summary": "Count deliveries per hub and day, find the day City C6 has no row, compute a seven-day moving average on a calendar spine, and compute week-on-week change with LAG.",
             "href": "D2_2_week_on_week.ipynb",
             "steps": [
               {
@@ -665,7 +665,7 @@
           "summary": "Convert every date and time to one standard: Gregorian dates and times with their offset",
           "outcomes": [
             "Convert Umm al-Qura Hijri dates to Gregorian and catch impossible ones",
-            "Convert UTC timestamps to Riyadh time with a time zone database",
+            "Convert UTC timestamps to Saudi time with a time zone database",
             "Find the records whose day changes with the conversion"
           ],
           "lo": [
@@ -675,7 +675,7 @@
             "id": "4.3",
             "title": "One calendar, one clock",
             "minutes": 25,
-            "summary": "Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the impossible ones, convert UTC scan times to Riyadh time, and find the shipments whose delivery day changed and what that does to on-time delivery.",
+            "summary": "Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the impossible ones, convert UTC scan times to Saudi time, and find the shipments whose delivery day changed and what that does to on-time delivery.",
             "href": "D4_3_dates_time_zones.ipynb",
             "steps": [
               {
@@ -687,7 +687,7 @@
                 "minutes": 4
               },
               {
-                "text": "Convert UTC scans to Riyadh time",
+                "text": "Convert UTC scans to Saudi time",
                 "minutes": 5
               },
               {

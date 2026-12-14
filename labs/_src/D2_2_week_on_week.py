@@ -32,11 +32,11 @@ if IN_COLAB:
     os.chdir("/content/fn-104/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mirsal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("courier.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import mirsal as M
+import courier as M
 con = M.db()
 REF = M.reference("d2_2")
 
@@ -102,7 +102,7 @@ except NotImplementedError:
 zero = con.sql("SELECT * FROM daily_full WHERE delivered = 0 ORDER BY day").df()
 print(zero.to_string(index=False))
 M.check(list(zero.dest_hub) == ["H08"] and str(zero.day.iloc[0])[:10] == "2026-10-07",
-        "one hub-day had no delivery at all: Tabuk on 7 October (the sandstorm closure)")
+        "one hub-day had no delivery at all: City C6 on 7 October (the sandstorm closure)")
 
 # %% [markdown]
 # ## 3 · A seven-day moving average, with and without the spine (7')
@@ -111,7 +111,7 @@ M.check(list(zero.dest_hub) == ["H08"] and str(zero.day.iloc[0])[:10] == "2026-1
 # current row and the six rows before it. Rows, not days.
 #
 # ✏️ **Exercise** · Write `moving_avg(table)` returning `dest_hub`, `day`, `delivered`, `avg7` from either table.
-# Compare Tabuk's values in the week after the closure.
+# Compare City C6's values in the week after the closure.
 
 # %%
 def moving_avg(table: str) -> str:
@@ -173,7 +173,7 @@ except NotImplementedError:
 print(wk[wk.dest_hub == "H08"].to_string(index=False))
 h08 = wk[wk.dest_hub == "H08"].set_index(wk[wk.dest_hub == "H08"].week.astype(str).str[:10])
 M.check(abs(float(h08.loc["2026-10-05", "change_pct"]) - REF["h08_change_week_oct5"]) < 0.05,
-        f"Tabuk's week of 5 October changed {h08.loc['2026-10-05', 'change_pct']}% against the week before")
+        f"City C6's week of 5 October changed {h08.loc['2026-10-05', 'change_pct']}% against the week before")
 
 # %% [markdown]
 # 🔍 The first week of each hub has no previous week. What does `lag` return there, and what does the change become?

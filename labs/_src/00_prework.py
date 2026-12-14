@@ -2,7 +2,7 @@
 # # Pre-work · Select and filter
 #
 # Before Day 1, about 60 minutes. Day 1 starts from the questions that SELECT and WHERE answer badly; this notebook
-# makes sure everyone can write them. Five short exercises on Mirsal Express's tables, then an entry quiz of five
+# makes sure everyone can write them. Five short exercises on the tables of a parcel courier company (the case organisation), then an entry quiz of five
 # questions. Run `00_setup_check.ipynb` first.
 #
 # **AI policy.** Do the exercises yourself: they are the entry level the course assumes.
@@ -27,12 +27,12 @@ if IN_COLAB:
     os.chdir("/content/fn-104/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mirsal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("courier.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import mirsal as M
+import courier as M
 
 con = M.db()
 print(con.sql("SELECT * FROM hubs").df().to_string(index=False))
@@ -63,7 +63,7 @@ except NotImplementedError:
 # %% [markdown]
 # ## 2 · Filter with WHERE
 #
-# ✏️ **Exercise** · Express shipments to Jeddah North (`H03`) that were delivered.
+# ✏️ **Exercise** · Express shipments to City C3 North (`H03`) that were delivered.
 
 # %%
 def q2() -> str:

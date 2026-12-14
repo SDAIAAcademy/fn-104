@@ -37,7 +37,7 @@ if IN_COLAB:
     os.chdir("/content/fn-104/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mirsal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("courier.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -45,7 +45,7 @@ import re
 import unicodedata
 import duckdb
 import pandas as pd
-import mirsal as M
+import courier as M
 
 TEXT = M.RAW / "text"
 crm = pd.read_csv(TEXT / "customers_crm.csv", dtype=str, encoding="utf-8")

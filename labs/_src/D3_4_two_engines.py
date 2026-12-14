@@ -33,13 +33,13 @@ if IN_COLAB:
     os.chdir("/content/fn-104/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mirsal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("courier.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import duckdb
 import pandas as pd
-import mirsal as M
+import courier as M
 
 PARQ = M.posix(M.REF / "typed_exports.parquet")
 typed = pd.read_parquet(PARQ)

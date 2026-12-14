@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 1.2 · Ten filters where NULL decides
 #
-# Day 1 · Session 2 (Filters and NULL) · 25 min. Ten short filters on the shipments and attempts of Mirsal Express.
+# Day 1 · Session 2 (Filters and NULL) · 25 min. Ten short filters on the shipments and attempts of a parcel courier company (the case organisation).
 # For each one you write how many rows it returns **before** running it, using only the facts in step 1. Then you
 # run them, score yourself, and rewrite three so that they mean what the operations team asked.
 #
@@ -32,11 +32,11 @@ if IN_COLAB:
     os.chdir("/content/fn-104/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mirsal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("courier.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import mirsal as M
+import courier as M
 con = M.db()
 # The billing team's block list, kept by hand. Its last line was left empty.
 con.execute("CREATE TABLE blocked (customer_id VARCHAR)")

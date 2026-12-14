@@ -1,4 +1,4 @@
-"""Score a query file against the twenty questions of Mirsal Express's operations team (the LO2 evidence).
+"""Score a query file against the twenty questions of the courier company's operations team (the LO2 evidence).
 
     uv run python _tools/check_twenty.py                         # twenty_questions.sql on the course database
     uv run python _tools/check_twenty.py my_queries.sql
@@ -23,7 +23,7 @@ from pathlib import Path
 
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
-import mirsal as M  # noqa: E402
+import courier as M  # noqa: E402
 
 HEADER = re.compile(r"^--\s*Q(\d{2})\b")
 NEEDED = 16

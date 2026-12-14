@@ -1,8 +1,8 @@
-"""Generate the synthetic data of Mirsal Express, the fictional courier company of FN-104.
+"""Generate the synthetic data of the courier company of FN-104, a fictional parcel courier (the case organisation).
 
-    uv run python mirsal_data.py                  # the course data in data/ (seed 104, Aug to Oct 2026)
-    uv run python mirsal_data.py --capstone       # the capstone extract in capstone/raw/ (seed 2027, Nov 2026)
-    uv run python mirsal_data.py --capstone --seed 31 --month 2026-12 --out capstone/raw_dec
+    uv run python courier_data.py                  # the course data in data/ (seed 104, Aug to Oct 2026)
+    uv run python courier_data.py --capstone       # the capstone extract in capstone/raw/ (seed 2027, Nov 2026)
+    uv run python courier_data.py --capstone --seed 31 --month 2026-12 --out capstone/raw_dec
 
 Everything is synthetic: customer names are placeholders (فلان, علان), couriers are labelled by id, and phone
 numbers and addresses are drawn with a fixed seed, so every run writes the same bytes. Only the standard library is used, plus hijridate for the
@@ -27,17 +27,18 @@ LABS = Path(__file__).resolve().parent
 
 HUBS = [
     # hub_id, name_en, name_ar, city, region, share of volume, base transit hours, first-attempt failure rate
-    ("H01", "Riyadh North", "مركز الرياض الشمالي", "Riyadh", "Central", 0.20, 18, 0.13),
-    ("H02", "Riyadh South", "مركز الرياض الجنوبي", "Riyadh", "Central", 0.16, 20, 0.16),
-    ("H03", "Jeddah North", "مركز جدة الشمالي", "Jeddah", "Western", 0.16, 21, 0.15),
-    ("H04", "Jeddah South", "مركز جدة الجنوبي", "Jeddah", "Western", 0.12, 23, 0.18),
-    ("H05", "Dammam", "مركز الدمام", "Dammam", "Eastern", 0.12, 22, 0.16),
-    ("H06", "Madinah", "مركز المدينة المنورة", "Madinah", "Western", 0.10, 26, 0.19),
-    ("H07", "Abha", "مركز أبها", "Abha", "Southern", 0.07, 34, 0.26),
-    ("H08", "Tabuk", "مركز تبوك", "Tabuk", "Northern", 0.07, 31, 0.23),
+    # Cities are coded labels (City C1 to City C6), not real places.
+    ("H01", "City C5 North", "مركز مدينة C5 الشمالي", "City C5", "Central", 0.20, 18, 0.13),
+    ("H02", "City C5 South", "مركز مدينة C5 الجنوبي", "City C5", "Central", 0.16, 20, 0.16),
+    ("H03", "City C3 North", "مركز مدينة C3 الشمالي", "City C3", "Western", 0.16, 21, 0.15),
+    ("H04", "City C3 South", "مركز مدينة C3 الجنوبي", "City C3", "Western", 0.12, 23, 0.18),
+    ("H05", "City C2", "مركز مدينة C2", "City C2", "Eastern", 0.12, 22, 0.16),
+    ("H06", "City C4", "مركز مدينة C4", "City C4", "Western", 0.10, 26, 0.19),
+    ("H07", "City C1", "مركز مدينة C1", "City C1", "Southern", 0.07, 34, 0.26),
+    ("H08", "City C6", "مركز مدينة C6", "City C6", "Northern", 0.07, 31, 0.23),
 ]
-DISTRICTS = ["النرجس", "الربوة", "النزهة", "الروضة", "السلامة", "الفيصلية", "الشاطئ", "الخالدية",
-             "العزيزية", "النسيم", "الصفا", "المروة", "الزهراء", "الياسمين", "الملقا", "الورود"]
+DISTRICTS = ["D-01", "D-02", "D-03", "D-04", "D-05", "D-06", "D-07", "D-08",  # coded labels, not real districts
+             "D-09", "D-10", "D-11", "D-12", "D-13", "D-14", "D-15", "D-16"]
 # Customer names are placeholders built on فلان and علان, not names of people. Lab 4.2 needs name-shaped text,
 # so each slot keeps the spelling features the matching rules act on (a hamza on the alef, ta marbuta, a final
 # ya, the word that gets diacritics, the compound that gets split). The list lengths are fixed: they set the draws.
@@ -50,7 +51,7 @@ COURIER_DRAWS = (16, 10)  # couriers are labelled by id; the two draws a name on
 REASONS = [("customer_absent", 45), ("address_not_found", 25), ("access_restricted", 12),
            ("refused", 10), ("damaged", 8)]
 SERVICES = [("express", 25, 1, 28.0), ("standard", 60, 3, 18.0), ("economy", 15, None, 12.0)]
-CLOSED = {("H08", date(2026, 10, 7))}  # a sandstorm closed Tabuk for a day: no attempts there (Lab 2.2)
+CLOSED = {("H08", date(2026, 10, 7))}  # a sandstorm closed hub H08 (City C6) for a day: no attempts there (Lab 2.2)
 ARABIC_INDIC = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 
@@ -268,7 +269,7 @@ def table_rows(world):
                 shipments=ships, delivery_attempts=atts)
 
 
-SCHEMA_SQL = """-- The six tables of Mirsal Express's operations database, as exported each night.
+SCHEMA_SQL = """-- The six tables of the courier company's operations database, as exported each night.
 -- No keys are declared: the export carries none. Lab 1.1 finds the grain of each table.
 CREATE TABLE hubs (hub_id VARCHAR, name_en VARCHAR, name_ar VARCHAR, city VARCHAR, region VARCHAR);
 CREATE TABLE routes (route_id VARCHAR, hub_id VARCHAR, district_ar VARCHAR, distance_km DOUBLE);
@@ -353,8 +354,8 @@ def write_raw_exports(world, out: Path, months):
 def write_kpi_sheet(world, out: Path, months):
     """The wide hub-indicator sheet kept by hand by the hub performance lead (Lab 3.3)."""
     rng = random.Random(world["rng"].random())
-    names = {"H01": "Riyadh North", "H02": "Riyadh-South", "H03": "Jeddah North", "H04": "Jeddah  South",
-             "H05": "Dammam", "H06": "Madinah", "H07": "Abha", "H08": "Tabuk"}
+    names = {"H01": "City C5 North", "H02": "City C5-South", "H03": "City C3 North", "H04": "City C3  South",
+             "H05": "City C2", "H06": "City C4", "H07": "City C1", "H08": "City C6"}
     header = ["Hub"]
     for (y, m) in months:
         header += [f"{y}-{m:02d} volume", f"{y}-{m:02d} on-time %", f"{y}-{m:02d} complaints"]

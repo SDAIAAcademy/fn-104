@@ -28,16 +28,16 @@
   <aside class="notes"><p>Say the policy out loud and why: the supervised check at the end asks participants to predict results and write queries in a locked console, so the skill has to be in their hands, not in a chat window. The policy comes from the catalog entry, not from the trainer.</p></aside>
 </section>
 
-<section class="slide" id="mirsal-express" data-label="Case study">
+<section class="slide" id="courier-case" data-label="Case study">
   <div class="kicker">One case study all week</div>
-  <h2>Mirsal Express: eight hubs, six cities, every parcel to a door</h2>
-  <p class="lead">A fictional courier company (<span class="ar">مرسال إكسبريس</span>). Three months of synthetic data, August to October 2026: 16,987 shipments and 20,185 delivery attempts.</p>
+  <h2>A parcel courier company: eight hubs, six cities, every parcel to a door</h2>
+  <p class="lead">The case organisation, a fictional courier company (<span class="ar">شركة توصيل طرود</span>). Three months of synthetic data, August to October 2026: 16,987 shipments and 20,185 delivery attempts.</p>
   <div class="cols cols-3 gap-s mt-s">
     <div class="card c-teal flat"><h4>Head of network operations</h4><p class="small mb0">Owns the questions the team needs answered.</p></div>
     <div class="card c-cyan flat"><h4>Hub performance lead</h4><p class="small mb0">Keeps a hand-made sheet and a revenue query.</p></div>
     <div class="card c-coral flat"><h4>Operations analyst</h4><p class="small mb0">Your role this week.</p></div>
   </div>
-  <aside class="notes"><p>Two more roles appear later: the integration engineer who owns the legacy billing export (Day 4), and the data protection officer who asks for the minimal views and the classification labels. All data is synthetic, generated with a fixed seed by labs/mirsal_data.py; customer names are placeholder words and phone numbers are drawn at random. Planted problems wait in the data; do not reveal them.</p></aside>
+  <aside class="notes"><p>Two more roles appear later: the integration engineer who owns the legacy billing export (Day 4), and the data protection officer who asks for the minimal views and the classification labels. All data is synthetic, generated with a fixed seed by labs/courier_data.py; customer names are placeholder words and phone numbers are drawn at random. Planted problems wait in the data; do not reveal them.</p></aside>
 </section>
 
 <section class="slide" id="six-tables" data-label="The schema">
@@ -102,7 +102,7 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Keys</div>
   <h2>The key is the column, or the columns, the grain names</h2>
   <table class="t">
-    <tr><th>Kind</th><th>What it is</th><th>At Mirsal</th></tr>
+    <tr><th>Kind</th><th>What it is</th><th>At the courier company</th></tr>
     <tr><td><b>Primary key</b></td><td>unique, never NULL; one value per row</td><td><code>shipment_id</code> in shipments</td></tr>
     <tr><td><b>Composite key</b></td><td>two or more columns that are unique together</td><td>a courier and the day a stint began</td></tr>
     <tr><td><b>Foreign key</b></td><td>points at the key of another table</td><td><code>shipments.customer_id</code> to customers</td></tr>
@@ -171,7 +171,7 @@ WHERE NOT EXISTS (
     <ul class="bullets small">
       <li>An orphan drops out of an inner join <b>silently</b></li>
       <li>Check every foreign key once: five links, five counts</li>
-      <li>At Mirsal all five links find their parent: write that down, it is evidence</li>
+      <li>At the courier company all five links find their parent: write that down, it is evidence</li>
     </ul>
   </div>
   <aside class="notes"><p>This is the first anti join of the week, written with NOT EXISTS; Session 3 adds the ANTI JOIN form. Zero orphans is a result worth recording in the grain sheet.</p></aside>
@@ -384,7 +384,7 @@ WHERE NOT EXISTS (SELECT 1 FROM blocked b
   <div class="cols cols-3">
     <div class="stat"><div class="big">204,121</div><div class="lbl">The lead's total, joined to attempts</div></div>
     <div class="stat"><div class="big">168,136</div><div class="lbl">the shipments alone</div></div>
-    <div class="stat"><div class="big">21%</div><div class="lbl">inflation, worst at Riyadh South</div></div>
+    <div class="stat"><div class="big">21%</div><div class="lbl">inflation, worst at City C5 South</div></div>
   </div>
   <p class="small mt">Every shipment that needed a second or third attempt paid its fee again. The more failures a hub has, the more it is inflated.</p>
   <aside class="notes"><p>Numbers from Lab 1.3: 204,121.38 against 168,136.04 in riyals, delivered shipments created in September. H02 is inflated by 8,654 riyals. The query never errors; the total looks plausible; only a reconciliation with the shipments table catches it.</p></aside>
@@ -499,7 +499,7 @@ GROUP BY dest_hub;</code></pre>
     <div class="step c-navy"><b>5 · SELECT</b>the columns</div>
   </div>
   <div class="callout tip mt"><b>In Lab 1.4.</b> "Failed attempts only" is a WHERE; "hubs where over 25% of failures are address not found" is a HAVING.</div>
-  <aside class="notes"><p>This is the logical order, not the order you write. It explains why an alias from SELECT is not visible in WHERE in most engines (DuckDB is more lenient). Three hubs pass the HAVING in the lab: Riyadh North, Jeddah North and Abha.</p></aside>
+  <aside class="notes"><p>This is the logical order, not the order you write. It explains why an alias from SELECT is not visible in WHERE in most engines (DuckDB is more lenient). Three hubs pass the HAVING in the lab: City C5 North, City C3 North and City C1.</p></aside>
 </section>
 
 <section class="slide" id="ctes-in-steps" data-lo="LO2">
@@ -527,15 +527,15 @@ GROUP BY s.dest_hub;</code></pre>
 
 <section class="slide" id="hub-answers" data-lo="LO2">
   <div class="kicker">Measured in Lab 1.4</div>
-  <h2>Abha delivers on the first knock three times in four; Riyadh North nearly nine in ten</h2>
+  <h2>City C1 delivers on the first knock three times in four; City C5 North nearly nine in ten</h2>
   <div class="bars">
-    <div class="row"><span>Riyadh North (H01)</span><div class="bar c-teal" style="--w:88%"></div><span class="val">88.3%</span></div>
-    <div class="row"><span>Riyadh South (H02)</span><div class="bar c-teal" style="--w:84%"></div><span class="val">83.5%</span></div>
-    <div class="row"><span>Jeddah South (H04)</span><div class="bar c-cyan" style="--w:81%"></div><span class="val">80.6%</span></div>
-    <div class="row"><span>Tabuk (H08)</span><div class="bar c-coral" style="--w:77%"></div><span class="val">76.9%</span></div>
-    <div class="row"><span>Abha (H07)</span><div class="bar c-coral" style="--w:74%"></div><span class="val">74.2%</span></div>
+    <div class="row"><span>City C5 North (H01)</span><div class="bar c-teal" style="--w:88%"></div><span class="val">88.3%</span></div>
+    <div class="row"><span>City C5 South (H02)</span><div class="bar c-teal" style="--w:84%"></div><span class="val">83.5%</span></div>
+    <div class="row"><span>City C3 South (H04)</span><div class="bar c-cyan" style="--w:81%"></div><span class="val">80.6%</span></div>
+    <div class="row"><span>City C6 (H08)</span><div class="bar c-coral" style="--w:77%"></div><span class="val">76.9%</span></div>
+    <div class="row"><span>City C1 (H07)</span><div class="bar c-coral" style="--w:74%"></div><span class="val">74.2%</span></div>
   </div>
-  <p class="small mt-s">First-attempt success per hub, five of eight hubs. Abha also takes longest: 2.18 days from creation to delivery on average.</p>
+  <p class="small mt-s">First-attempt success per hub, five of eight hubs. City C1 also takes longest: 2.18 days from creation to delivery on average.</p>
   <aside class="notes"><p>From Lab 1.4 q2 and q3. The other three hubs are between 82 and 84 percent. Ask the room which of the five questions would change if a shipment's attempts were renumbered; tomorrow's Session 3 answers it.</p></aside>
 </section>
 

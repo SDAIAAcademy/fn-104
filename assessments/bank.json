@@ -817,17 +817,17 @@
     {
       "id": "fn104-d4-utc-day",
       "type": "single",
-      "prompt": "A delivery scan is stored as 2026-10-04T22:30:00Z and the promised date is 4 October. For the Riyadh on-time report, is the shipment on time?",
+      "prompt": "A delivery scan is stored as 2026-10-04T22:30:00Z and the promised date is 4 October. For the on-time report, which uses Saudi time, is the shipment on time?",
       "options": [
         "Yes: it was delivered on 4 October",
         "Yes: 22:30 minus three hours is still 4 October",
-        "No: it was delivered at 01:30 on 5 October, Riyadh time",
+        "No: it was delivered at 01:30 on 5 October, Saudi time",
         "It cannot be known without the warehouse time"
       ],
       "correct": [
         2
       ],
-      "explanation": "Riyadh is UTC plus three hours, so the moment is 01:30 on 5 October locally: a day after the promise. Convert, then take the day.",
+      "explanation": "Saudi time is UTC plus three hours, so the moment is 01:30 on 5 October locally: a day after the promise. Convert, then take the day.",
       "misconceptions": [
         "Takes the day from the UTC text before converting.",
         "Converts in the wrong direction.",

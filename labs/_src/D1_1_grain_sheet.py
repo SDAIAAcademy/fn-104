@@ -6,7 +6,7 @@
 # # Lab 1.1 · The grain sheet
 #
 # Day 1 · Session 1 (Grain, keys and cardinality) · 25 min. The head of network operations at
-# Mirsal Express wants twenty questions answered from the operations database. Before any of them, you write
+# a parcel courier company (the case organisation) wants twenty questions answered from the operations database. Before any of them, you write
 # down what one row of each of the six tables means (its **grain**) and prove it with counting queries.
 #
 # **AI-off.** Grain and predictions are your own reasoning: no assistant in this lab.
@@ -32,11 +32,11 @@ if IN_COLAB:
     os.chdir("/content/fn-104/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mirsal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("courier.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import mirsal as M
+import courier as M
 con = M.db()
 
 # %% [markdown]

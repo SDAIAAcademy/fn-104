@@ -1,6 +1,6 @@
 """Write data/reference/: the results the safety-net cells fall back on and the checks compare with.
 
-    uv run python _tools/make_reference.py        (from labs/, after mirsal_data.py)
+    uv run python _tools/make_reference.py        (from labs/, after courier_data.py)
 
 The generator planted the problems; this script computes the answers from the generated tables with its own
 queries, written apart from the lab solutions, so a solution that passes its check agrees with a second,
@@ -16,7 +16,7 @@ from pathlib import Path
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
 
-import mirsal as M  # noqa: E402
+import courier as M  # noqa: E402
 
 REF = M.REF
 

@@ -6,7 +6,7 @@
   <div class="kicker">Review of Day 2</div>
   <h2>A top three that changes between runs</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">The hub performance lead's "three slowest routes per hub" shows a different third route for Jeddah North on two runs of the same query over the same data. What is the most likely cause?</p>
+    <p class="lead">The hub performance lead's "three slowest routes per hub" shows a different third route for City C3 North on two runs of the same query over the same data. What is the most likely cause?</p>
     <div class="opts">
       <div class="opt" data-why="Assumes the data changed, when the query ran twice on the same tables">A shipment was added between the runs</div>
       <div class="opt" data-ok>A tie ranked with row_number and no tie-breaker</div>
@@ -213,7 +213,7 @@ latest = (df.sort_values(["shipment_id", "updated_at"])
     <div class="opts">
       <div class="opt" data-ok>Derive the hub from the route, and log 279 values changed</div>
       <div class="opt" data-why="Treats a value that can be known as unknowable, losing real shipments">Drop the 279 rows, and log 279 dropped</div>
-      <div class="opt" data-why="Invents a value from the distribution instead of reading the row's own data">Fill with the most frequent hub, Riyadh North</div>
+      <div class="opt" data-why="Invents a value from the distribution instead of reading the row's own data">Fill with the most frequent hub, City C5 North</div>
       <div class="opt" data-why="Leaves a known value missing, so every count per hub undercounts">Leave them empty; analysts can skip them</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The route carries the hub, so the value is known, not guessed. Deriving keeps the shipments and the log says how many were filled and from where.</div>
@@ -234,8 +234,8 @@ latest = (df.sort_values(["shipment_id", "updated_at"])
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Hub</th><th>2026-08 volume</th><th>2026-08 on-time %</th><th>...</th></tr>
-      <tr><td>Riyadh North</td><td class="num">1119</td><td class="num">93.8</td><td>...</td></tr>
-      <tr><td>Riyadh-South</td><td class="num">912</td><td class="num">91.8</td><td>...</td></tr>
+      <tr><td>City C5 North</td><td class="num">1119</td><td class="num">93.8</td><td>...</td></tr>
+      <tr><td>City C5-South</td><td class="num">912</td><td class="num">91.8</td><td>...</td></tr>
     </table>
     <ul class="bullets small">
       <li>The lead's sheet has <b>nine value columns</b>: three months times three indicators</li>
@@ -253,8 +253,8 @@ latest = (df.sort_values(["shipment_id", "updated_at"])
 long[["month", "indicator"]] = long["column"].str.split(" ", n=1, expand=True)</code></pre>
   <table class="t small mt-s">
     <tr><th>hub_name</th><th>month</th><th>indicator</th><th class="num">value</th></tr>
-    <tr><td>Riyadh North</td><td>2026-08</td><td>volume</td><td class="num">1119</td></tr>
-    <tr><td>Riyadh-South</td><td>2026-08</td><td>volume</td><td class="num">912</td></tr>
+    <tr><td>City C5 North</td><td>2026-08</td><td>volume</td><td class="num">1119</td></tr>
+    <tr><td>City C5-South</td><td>2026-08</td><td>volume</td><td class="num">912</td></tr>
   </table>
   <p class="small mt-s">8 hubs, 3 months, 3 indicators: 72 rows, one per observation.</p>
   <aside class="notes"><p>Source: pandas user guide, reshaping. In Polars the same operation is unpivot (formerly melt); the stretch uses it. Ask the room to predict the row count before running: 8 times 9.</p></aside>
@@ -266,8 +266,8 @@ long[["month", "indicator"]] = long["column"].str.split(" ", n=1, expand=True)</
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Sheet</th><th>System</th></tr>
-      <tr class="hl"><td>Riyadh-South</td><td>Riyadh South</td></tr>
-      <tr class="hl"><td>Jeddah&#160;&#160;South</td><td>Jeddah South</td></tr>
+      <tr class="hl"><td>City C5-South</td><td>City C5 South</td></tr>
+      <tr class="hl"><td>City C3&#160;&#160;South</td><td>City C3 South</td></tr>
     </table>
     <ul class="bullets small">
       <li>A join on the name silently loses both hubs</li>
@@ -307,9 +307,9 @@ assert len(j) == len(sheet) == len(system)</code></pre>
 
 <section class="slide" id="dammam-september" data-lo="LO3">
   <div class="kicker">Measured in Lab 3.3</div>
-  <h2>23 of 24 volumes agree; Dammam's September is 100 too many</h2>
+  <h2>23 of 24 volumes agree; City C2's September is 100 too many</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">755</div><div class="lbl">the sheet, Dammam, September</div></div>
+    <div class="stat"><div class="big">755</div><div class="lbl">the sheet, City C2, September</div></div>
     <div class="stat"><div class="big">655</div><div class="lbl">the system</div></div>
     <div class="stat"><div class="big">23 / 24</div><div class="lbl">hub-months that agree exactly</div></div>
   </div>

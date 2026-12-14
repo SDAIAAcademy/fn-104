@@ -34,12 +34,12 @@ if IN_COLAB:
     os.chdir("/content/fn-104/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mirsal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("courier.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import mirsal as M
+import courier as M
 
 wide = pd.read_csv(M.RAW / "hub_kpis_wide.csv", dtype={"Hub": "string"})
 clean = M.reference("clean_shipments")
@@ -86,7 +86,7 @@ naive = long.merge(hubs, left_on="hub_name", right_on="name_en", how="left", ind
 print(naive.drop_duplicates("hub_name")[["hub_name", "name_en", "_merge"]].to_string(index=False))
 
 # %% [markdown]
-# ✏️ **Exercise** · Write `name_key(s)`: a key that makes "Riyadh-South" and "Jeddah  South" equal to the system's
+# ✏️ **Exercise** · Write `name_key(s)`: a key that makes "City C5-South" and "City C3  South" equal to the system's
 # names (lower case, hyphens as spaces, runs of spaces as one). Map every sheet name to a `hub_id`.
 
 # %%
@@ -164,11 +164,11 @@ except NotImplementedError:
 print(joined[["hub_id", "month", "sheet_volume", "system_volume", "gap"]].to_string(index=False))
 off = joined[joined.gap != 0]
 M.check(len(off) == 1 and off.iloc[0].hub_id == "H05" and off.iloc[0].month == "2026-09" and off.iloc[0].gap == 100,
-        "one hand-typed volume disagrees with the system: Dammam, September, 100 too many")
+        "one hand-typed volume disagrees with the system: City C2, September, 100 too many")
 joined.to_csv(M.lab_dir("D3_3") / "hub_month.csv", index=False)
 
 # %% [markdown]
-# 🔍 What would `validate="one_to_one"` have said if the sheet had kept "Riyadh-South" and "Riyadh South" as two
+# 🔍 What would `validate="one_to_one"` have said if the sheet had kept "City C5-South" and "City C5 South" as two
 # rows mapping to the same hub?
 
 # %% [markdown]
@@ -203,4 +203,4 @@ except NotImplementedError:
 #    <details><summary>Answer</summary>A key repeated on either side, which would multiply rows: the fan-out of Day 1, in a
 #    dataframe.</details>
 #
-# **Carry forward.** `artifacts/D3_3/hub_month.csv`. Tell the hub performance lead about Dammam's September volume.
+# **Carry forward.** `artifacts/D3_3/hub_month.csv`. Tell the hub performance lead about City C2's September volume.

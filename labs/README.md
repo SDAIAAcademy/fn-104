@@ -1,7 +1,7 @@
 # SQL and Data Wrangling: labs
 
 Hands-on notebooks for the SDAIA Academy course **FN-104 SQL and Data Wrangling**. Every lab answers a question of
-**Mirsal Express (مرسال إكسبريس)**, a fictional courier with eight hubs in six Saudi cities. Each lab starts from a
+**a parcel courier company (شركة توصيل طرود)**, the case organisation: fictional, with eight hubs in six Saudi cities. Each lab starts from a
 supplied reference state, so none depends on an earlier one, and each has a solution in `solutions/`.
 
 No lab uses a model, an API key or a cloud account. A laptop CPU or a Colab CPU runtime is enough.
@@ -72,14 +72,14 @@ names and differences below 0.01 are ignored. Sixteen of twenty is the evidence 
 Each query stands alone and types in no date, because the assessor reruns the file on a database written by the
 generator with a seed nobody has seen (`--db` and `--reference`; the reference queries are not in this repository).
 
-## The case study: Mirsal Express
+## The case study: the courier company
 
-Synthetic and deterministic (`mirsal_data.py`, fixed seed), covering August to October 2026; no real customer,
+Synthetic and deterministic (`courier_data.py`, fixed seed), covering August to October 2026; no real customer,
 phone or address. 16,987 shipments, 20,185 delivery attempts, 96 couriers and 4,000 customers.
 
 | Data | Folder | Contents |
 |---|---|---|
-| Operations database | `data/db/` | six tables as CSV with `schema.sql`; `mirsal.db()` loads them into DuckDB (Days 1 and 2) |
+| Operations database | `data/db/` | six tables as CSV with `schema.sql`; `courier.db()` loads them into DuckDB (Days 1 and 2) |
 | Assistant-written queries | `data/assistant_queries/` | the ten queries tested in Lab 2.4 |
 | Dispatch exports | `data/raw/exports/` | three monthly exports with planted defects (Day 3) |
 | Hub KPI sheet | `data/raw/hub_kpis_wide.csv` | the wide spreadsheet of Lab 3.3 |
@@ -92,8 +92,8 @@ phone or address. 16,987 shipments, 20,185 delivery attempts, 96 couriers and 4,
 
 | File | What it is |
 |---|---|
-| `mirsal.py` | paths, `db()` (a fresh DuckDB connection with the six tables), `check`, `reference`, `lab_dir`, `rows`, `scalar`, `reference_daily_schema` |
-| `mirsal_data.py` | regenerates the data (`uv run python mirsal_data.py --force`) or writes a capstone extract (`--capstone`) |
+| `courier.py` | paths, `db()` (a fresh DuckDB connection with the six tables), `check`, `reference`, `lab_dir`, `rows`, `scalar`, `reference_daily_schema` |
+| `courier_data.py` | regenerates the data (`uv run python courier_data.py --force`) or writes a capstone extract (`--capstone`) |
 | `_tools/make_reference.py` | rewrites `data/reference/` from the data (`uv run python _tools/make_reference.py [day1 … day4]`) |
 | `_tools/check_twenty.py` | scores a query file against the twenty questions |
 

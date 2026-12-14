@@ -51,7 +51,7 @@ FROM route_hours;</code></pre>
 
 <section class="slide" id="route-hours" data-lo="LO2">
   <div class="kicker">Measured in Lab 2.1</div>
-  <h2>Jeddah North's routes take from 33 to 43 hours on average</h2>
+  <h2>City C3 North's routes take from 33 to 43 hours on average</h2>
   <div class="bars">
     <div class="row"><span>H03-R3</span><div class="bar c-coral" style="--w:100%"></div><span class="val">42.9 h</span></div>
     <div class="row"><span>H03-R2</span><div class="bar c-coral" style="--w:91%"></div><span class="val">39.1 h</span></div>
@@ -155,14 +155,14 @@ FROM weekly;</code></pre>
 
 <section class="slide" id="tabuk-weeks" data-lo="LO2">
   <div class="kicker">Measured in Lab 2.2</div>
-  <h2>Tabuk's deliveries fell 27% in the week of 5 October, then rose 43%</h2>
+  <h2>City C6's deliveries fell 27% in the week of 5 October, then rose 43%</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">96</div><div class="lbl">week of 28 September</div></div>
     <div class="stat"><div class="big">70</div><div class="lbl">week of 5 October</div></div>
     <div class="stat"><div class="big">100</div><div class="lbl">week of 12 October</div></div>
   </div>
   <p class="small mt">A closed day pushes its deliveries into the next week. A week-on-week chart shows a fall and a rebound that are one event.</p>
-  <aside class="notes"><p>From Lab 2.2 step 4: delivered attempts at H08 per Monday-to-Sunday week. The closure is the planted sandstorm day, 7 October. Ask: would you report "Tabuk down 27 percent"? Only with the reason beside it.</p></aside>
+  <aside class="notes"><p>From Lab 2.2 step 4: delivered attempts at H08 per Monday-to-Sunday week. The closure is the planted sandstorm day, 7 October. Ask: would you report "City C6 down 27 percent"? Only with the reason beside it.</p></aside>
 </section>
 
 <section class="slide" id="missing-day-no-row" data-lo="LO2">
@@ -178,11 +178,11 @@ FROM weekly;</code></pre>
     </table>
     <ul class="bullets small">
       <li>GROUP BY makes groups from rows that exist</li>
-      <li>Tabuk has 90 rows in the 91 days from 2 August; 7 October is missing</li>
+      <li>City C6 has 90 rows in the 91 days from 2 August; 7 October is missing</li>
       <li>Nothing in the result says a day is missing: you must look for it</li>
     </ul>
   </div>
-  <aside class="notes"><p>The counts are from the daily table of Lab 2.2 step 1. Abha has 90 rows too, because 2 August had no delivered attempt there: the lab's spine starts on 3 August, a Monday, to keep that edge out.</p></aside>
+  <aside class="notes"><p>The counts are from the daily table of Lab 2.2 step 1. City C1 has 90 rows too, because 2 August had no delivered attempt there: the lab's spine starts on 3 August, a Monday, to keep that edge out.</p></aside>
 </section>
 
 <section class="slide" id="calendar-spine" data-lo="LO2">
@@ -202,7 +202,7 @@ FROM grid g LEFT JOIN daily d USING (dest_hub, day);</code></pre>
   <div class="kicker">Frames</div>
   <h2>ROWS BETWEEN 6 PRECEDING counts rows, not days</h2>
   <table class="t">
-    <tr><th>Tabuk, 13 October</th><th class="num">7-day average</th><th>Days it covers</th></tr>
+    <tr><th>City C6, 13 October</th><th class="num">7-day average</th><th>Days it covers</th></tr>
     <tr><td>table with the gap</td><td class="num">12.57</td><td>6 to 13 October, eight days</td></tr>
     <tr class="hl"><td>calendar spine</td><td class="num">11.14</td><td>7 to 13 October, seven days with a 0</td></tr>
   </table>
@@ -285,13 +285,13 @@ FROM delivery_attempts a;</code></pre>
 
 <section class="slide" id="failed-first-by-hub" data-lo="LO2">
   <div class="kicker">Measured in Lab 2.3</div>
-  <h2>Abha fails a quarter of its first attempts; Riyadh North under 12 percent</h2>
+  <h2>City C1 fails a quarter of its first attempts; City C5 North under 12 percent</h2>
   <div class="bars">
-    <div class="row"><span>Abha (H07)</span><div class="bar c-coral" style="--w:100%"></div><span class="val">25.8%</span></div>
-    <div class="row"><span>Tabuk (H08)</span><div class="bar c-coral" style="--w:90%"></div><span class="val">23.1%</span></div>
-    <div class="row"><span>Jeddah South (H04)</span><div class="bar c-amber" style="--w:76%"></div><span class="val">19.5%</span></div>
-    <div class="row"><span>Jeddah North (H03)</span><div class="bar c-teal" style="--w:66%"></div><span class="val">16.9%</span></div>
-    <div class="row"><span>Riyadh North (H01)</span><div class="bar c-teal" style="--w:45%"></div><span class="val">11.7%</span></div>
+    <div class="row"><span>City C1 (H07)</span><div class="bar c-coral" style="--w:100%"></div><span class="val">25.8%</span></div>
+    <div class="row"><span>City C6 (H08)</span><div class="bar c-coral" style="--w:90%"></div><span class="val">23.1%</span></div>
+    <div class="row"><span>City C3 South (H04)</span><div class="bar c-amber" style="--w:76%"></div><span class="val">19.5%</span></div>
+    <div class="row"><span>City C3 North (H03)</span><div class="bar c-teal" style="--w:66%"></div><span class="val">16.9%</span></div>
+    <div class="row"><span>City C5 North (H01)</span><div class="bar c-teal" style="--w:45%"></div><span class="val">11.7%</span></div>
   </div>
   <p class="small mt-s">2,849 failed first attempts in time order. Counted with <code>attempt_no = 1</code> the total is 2,782: every hub is undercounted.</p>
   <aside class="notes"><p>From Lab 2.3 step 3; five of eight hubs shown. The undercount happens because in a renumbered pair the failed first knock is labelled 2. This is query q09 of Lab 2.4.</p></aside>

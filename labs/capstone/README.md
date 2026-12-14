@@ -1,6 +1,6 @@
 # Capstone · The November operations brief
 
-Mirsal Express has a new extract: November 2026, from the same systems as the course data but with other
+The case organisation, a parcel courier company with eight hubs in six cities, has a new extract: November 2026, from the same systems as the course data but with other
 customers, other volumes and other defects. The head of network operations wants ten answers she
 can trust, and the integration engineer wants a pipeline he can rerun every month. You deliver both, individually, in a
 public GitHub repository, then rerun it live on a batch the assessor brings.
@@ -9,7 +9,7 @@ public GitHub repository, then rerun it live on a batch the assessor brings.
 
 ```bash
 cd labs
-uv run python mirsal_data.py --capstone          # writes capstone/raw/ (seed 2027, November 2026)
+uv run python courier_data.py --capstone          # writes capstone/raw/ (seed 2027, November 2026)
 ```
 
 `capstone/raw/` then holds the same kinds of files as `data/`:
@@ -34,9 +34,9 @@ README.
 5. The three slowest routes per hub by average hours from creation to delivery, rounded to one decimal, with ties kept.
 6. Deliveries per hub in the last full week of the month (Monday to Sunday), and the change from the week before.
 7. Failed first attempts by failure reason, across all hubs.
-8. Cash collected per hub: COD amounts of shipments delivered in November, by the **Riyadh** delivery date.
+8. Cash collected per hub: COD amounts of shipments delivered in November, by the delivery date in **Saudi time**.
 9. The share of billing accounts (legacy and partner files) that match a CRM customer after your normalisation.
-10. On-time rate per service: delivered on or before the promised date, by the Riyadh delivery date (economy has no
+10. On-time rate per service: delivered on or before the promised date, by the delivery date in Saudi time (economy has no
     promise and is left out).
 
 ## What the repository holds
@@ -73,5 +73,5 @@ against a known answer, and the test is in the repository. Commit as you go: the
 
 ## After the course
 
-The follow-up task: generate a second month (`uv run python mirsal_data.py --capstone --seed 31 --month 2026-12
+The follow-up task: generate a second month (`uv run python courier_data.py --capstone --seed 31 --month 2026-12
 --out capstone/raw_dec`), rerun your pipeline on it, and explain every check that fails.

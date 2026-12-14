@@ -6,7 +6,7 @@
 # # Lab 4.3 · One calendar, one clock
 #
 # Day 4 · Session 3 (Dates and time zones) · 25 min. The legacy billing system dates invoices in the Hijri
-# calendar (Umm al-Qura); the tracking app records delivery scans in UTC; the operations database keeps Riyadh local
+# calendar (Umm al-Qura); the tracking app records delivery scans in UTC; the operations database keeps Saudi local
 # time. You convert all of them to one standard, quarantine the dates that cannot exist, and find the shipments
 # whose delivery day changes with the conversion, and what that does to on-time delivery.
 #
@@ -18,7 +18,7 @@
 # **Tasks**
 # - [ ] 1 · Convert the Hijri invoice dates (7')
 # - [ ] 2 · Compare them with the shipment dates (4')
-# - [ ] 3 · Convert UTC scans to Riyadh time (5')
+# - [ ] 3 · Convert UTC scans to Saudi time (5')
 # - [ ] 4 · Shipments whose day changed, and on-time delivery (9')
 # - [ ] ✱ Stretch · Write every timestamp as ISO 8601 with its offset
 
@@ -34,14 +34,14 @@ if IN_COLAB:
     os.chdir("/content/fn-104/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mirsal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("courier.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 from datetime import date
 import pandas as pd
 from hijridate import Hijri, Gregorian
-import mirsal as M
+import courier as M
 
 DATES = M.RAW / "dates"
 bills = pd.read_csv(DATES / "billing_dates.csv", dtype=str)
@@ -119,15 +119,15 @@ except NotImplementedError:
 M.check(bool(chk.same_day.all()), f"all {len(chk):,} valid Hijri dates convert to the shipment's creation day")
 
 # %% [markdown]
-# ## 3 · Convert UTC scans to Riyadh time (5')
+# ## 3 · Convert UTC scans to Saudi time (5')
 #
-# `event_time_utc` ends in `Z`: UTC. Riyadh is UTC+03:00 all year (no daylight saving). Use the time-zone database
+# `event_time_utc` ends in `Z`: UTC. Saudi time is UTC+03:00 all year (no daylight saving). Use the time-zone database
 # (`Asia/Riyadh`), never a hand-written +3: the database also knows the zones where the offset changes.
 #
-# ✏️ **Exercise** · Write `to_riyadh(s)`: parse the UTC text to an aware timestamp and convert it to `Asia/Riyadh`.
+# ✏️ **Exercise** · Write `to_saudi(s)`: parse the UTC text to an aware timestamp and convert it to `Asia/Riyadh`.
 
 # %%
-def to_riyadh(s: pd.Series) -> pd.Series:
+def to_saudi(s: pd.Series) -> pd.Series:
     # BEGIN SOLUTION
     return pd.to_datetime(s, format="%Y-%m-%dT%H:%M:%SZ", utc=True).dt.tz_convert("Asia/Riyadh")
     # END SOLUTION
@@ -135,12 +135,12 @@ def to_riyadh(s: pd.Series) -> pd.Series:
 
 # %%
 try:
-    scans["riyadh"] = to_riyadh(scans.event_time_utc)
+    scans["saudi"] = to_saudi(scans.event_time_utc)
 except NotImplementedError:
-    scans["riyadh"] = pd.to_datetime(scans.event_time_utc, utc=True).dt.tz_convert("Asia/Riyadh")
+    scans["saudi"] = pd.to_datetime(scans.event_time_utc, utc=True).dt.tz_convert("Asia/Riyadh")
 local = pd.to_datetime(scans.warehouse_time_local, format="%Y-%m-%d %H:%M:%S")
-print(scans[["event_time_utc", "riyadh", "warehouse_time_local"]].head(3).to_string(index=False))
-M.check(bool((scans.riyadh.dt.tz_localize(None) == local).all()),
+print(scans[["event_time_utc", "saudi", "warehouse_time_local"]].head(3).to_string(index=False))
+M.check(bool((scans.saudi.dt.tz_localize(None) == local).all()),
         "the converted scans equal the warehouse's local times: one clock")
 
 # %% [markdown]
@@ -151,22 +151,22 @@ M.check(bool((scans.riyadh.dt.tz_localize(None) == local).all()),
 # ## 4 · Shipments whose day changed, and on-time delivery (9')
 #
 # A report that takes the delivery **day** from the UTC text puts every delivery made in the first three hours after
-# midnight, Riyadh time, on the day before.
+# midnight, Saudi time, on the day before.
 #
-# ✏️ **Exercise** · Write `day_changes()`: per shipment, the UTC date and the Riyadh date of the delivery scan, a flag
-# `day_changed`, and `on_time_utc` and `on_time_riyadh` (delivered on or before `promised_date`; economy shipments
+# ✏️ **Exercise** · Write `day_changes()`: per shipment, the UTC date and the Saudi date of the delivery scan, a flag
+# `day_changed`, and `on_time_utc` and `on_time_saudi` (delivered on or before `promised_date`; economy shipments
 # have no promise and are left out).
 
 # %%
 def day_changes() -> pd.DataFrame:
     # BEGIN SOLUTION
-    d = scans.assign(day_utc=pd.to_datetime(scans.event_time_utc, utc=True).dt.date, day_riyadh=scans.riyadh.dt.date)
-    d["day_changed"] = d.day_utc != d.day_riyadh
+    d = scans.assign(day_utc=pd.to_datetime(scans.event_time_utc, utc=True).dt.date, day_saudi=scans.saudi.dt.date)
+    d["day_changed"] = d.day_utc != d.day_saudi
     d = d.merge(ships, on="shipment_id", how="left", validate="one_to_one")
     d = d[d.promised_date.notna()].copy()
     promised = pd.to_datetime(d.promised_date).dt.date
     d["on_time_utc"] = d.day_utc <= promised
-    d["on_time_riyadh"] = d.day_riyadh <= promised
+    d["on_time_saudi"] = d.day_saudi <= promised
     return d
     # END SOLUTION
 
@@ -175,16 +175,16 @@ def day_changes() -> pd.DataFrame:
 try:
     dc = day_changes()
 except NotImplementedError:
-    dc = scans.assign(day_utc=pd.to_datetime(scans.event_time_utc, utc=True).dt.date, day_riyadh=scans.riyadh.dt.date)
-    dc["day_changed"] = dc.day_utc != dc.day_riyadh
+    dc = scans.assign(day_utc=pd.to_datetime(scans.event_time_utc, utc=True).dt.date, day_saudi=scans.saudi.dt.date)
+    dc["day_changed"] = dc.day_utc != dc.day_saudi
     dc = dc.merge(ships, on="shipment_id", how="left")
     dc = dc[dc.promised_date.notna()].copy()
     dc["on_time_utc"] = dc.day_utc <= pd.to_datetime(dc.promised_date).dt.date
-    dc["on_time_riyadh"] = dc.day_riyadh <= pd.to_datetime(dc.promised_date).dt.date
+    dc["on_time_saudi"] = dc.day_saudi <= pd.to_datetime(dc.promised_date).dt.date
 changed = int(dc.day_changed.sum())
-flips = dc[dc.on_time_utc != dc.on_time_riyadh]
+flips = dc[dc.on_time_utc != dc.on_time_saudi]
 print(f"{changed} of {len(dc):,} promised shipments change day; on-time by UTC day "
-      f"{100 * dc.on_time_utc.mean():.1f}%, by Riyadh day {100 * dc.on_time_riyadh.mean():.1f}%")
+      f"{100 * dc.on_time_utc.mean():.1f}%, by Saudi day {100 * dc.on_time_saudi.mean():.1f}%")
 print(flips[["shipment_id", "event_time_utc", "promised_date"]].head(5).to_string(index=False))
 M.check(changed == REF["day_changed"] and len(flips) == REF["on_time_flips"],
         f"{changed} deliveries move to the previous day in UTC; {len(flips)} of them change on-time status")
@@ -199,7 +199,7 @@ quarantine[["shipment_id", "invoice_date_hijri", "reason"]].to_csv(M.lab_dir("D4
 # %%
 def iso_offset() -> pd.Series:
     # BEGIN SOLUTION
-    return scans.riyadh.map(lambda t: t.isoformat())
+    return scans.saudi.map(lambda t: t.isoformat())
     # END SOLUTION
 
 
@@ -214,7 +214,7 @@ except NotImplementedError:
 # 1. Why convert Hijri dates with a library and not with "354 days a year"?
 #    <details><summary>Answer</summary>Umm al-Qura month lengths come from the official tables, not a fixed rule; an
 #    arithmetic calendar drifts by a day or more from the official one.</details>
-# 2. A delivery an hour and a half after midnight, Riyadh time, on 5 October is stored as UTC. Which date does the
+# 2. A delivery an hour and a half after midnight, Saudi time, on 5 October is stored as UTC. Which date does the
 #    UTC text show?
 #    <details><summary>Answer</summary>4 October, late in the evening. Take the day after converting to the business's
 #    zone.</details>
@@ -222,4 +222,4 @@ except NotImplementedError:
 #    <details><summary>Answer</summary>The zone name carries the rules; the same code then works for a zone with daylight
 #    saving, and the stored value says which zone it is in.</details>
 #
-# **Carry forward.** `artifacts/D4_3/quarantine.csv`. The capstone's question 8 and 10 use the Riyadh delivery date.
+# **Carry forward.** `artifacts/D4_3/quarantine.csv`. The capstone's question 8 and 10 use the delivery date in Saudi time.
