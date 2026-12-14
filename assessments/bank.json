@@ -37,9 +37,9 @@
       "prompt": "For a column order_ref, count(*) is 5,000 and count(DISTINCT order_ref) is 4,990. What must you check before saying order_ref is not unique?",
       "options": [
         "Whether order_ref has NULL values, which count(DISTINCT) leaves out",
-        "Whether the table is sorted by order_ref",
+        "Whether the rows are sorted by order_ref, so that equal values sit together",
         "Whether order_ref is stored as text or as a number",
-        "Whether the table has an index on order_ref"
+        "Whether the table has an index on order_ref to make lookups by that column fast"
       ],
       "correct": [
         0
@@ -123,20 +123,20 @@
       "type": "single",
       "prompt": "A report sums orders.amount after joining orders to order_events on order_id. Orders have between one and five events each. The sum is 38% above finance's total. What happened?",
       "options": [
-        "The join dropped the orders without events",
-        "Each order's amount is repeated once per event, so orders with several events are counted several times",
-        "The amounts were rounded before the sum",
-        "Finance used a different currency"
+        "The join dropped the orders that have no events, so part of the amount is missing from the sum",
+        "The amounts were rounded to whole numbers before the sum, and the rounding errors added up over many orders",
+        "Finance reports its total in a different currency from the one used for orders.amount in the database",
+        "Each order's amount is repeated once per event, so orders with several events are counted several times"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Joining a one-to-many link repeats every column of the one side on each match; an order with three events has its amount summed three times.",
       "misconceptions": [
         "An inner join that drops orders would make the total lower, not higher.",
-        "",
         "Rounding moves a total by small amounts, never by a third.",
-        "A currency difference would change every total by the same factor, not depend on events."
+        "A currency difference would change every total by the same factor, not depend on events.",
+        ""
       ],
       "lo": [
         "LO1"
@@ -210,10 +210,10 @@
       "type": "single",
       "prompt": "A CTE per_shipment groups attempts by shipment_id. You join it to shipments to compute a rate per hub. Why does this join not inflate the counts?",
       "options": [
-        "Because CTEs are evaluated before joins",
+        "Because a CTE is evaluated in full before the join that uses it",
         "Because the CTE has one row per shipment, so each shipment matches once",
-        "Because GROUP BY removes NULLs",
-        "Because DuckDB removes duplicate rows in joins"
+        "Because GROUP BY drops the NULL shipment ids before the join",
+        "Because DuckDB removes duplicate rows from a join result by itself"
       ],
       "correct": [
         1
@@ -268,10 +268,10 @@
       "type": "single",
       "prompt": "Two routes tie for third slowest in a hub. A query keeps row_number() <= 3. What does the screen show for that hub?",
       "options": [
-        "Both tied routes, as fourth and third",
-        "Four routes, because the tie adds a row",
+        "Both tied routes, numbered third and fourth, so the hub shows four routes",
+        "Four routes, because the two tied routes share third place",
         "Three routes, one of the tied pair chosen in no defined order",
-        "No route, because the tie is an error"
+        "No route for that hub, because a tie makes the window function fail"
       ],
       "correct": [
         2
@@ -297,10 +297,10 @@
       "type": "single",
       "prompt": "A hub has no row on a day it was closed. You compute a seven-row moving average of daily deliveries. What makes the average cover exactly seven calendar days?",
       "options": [
-        "Adding ORDER BY day DESC",
-        "Replacing NULL averages with 0",
+        "Adding ORDER BY day DESC to the window, so that it counts back from the latest day",
+        "Wrapping the average in coalesce, so that a NULL average is shown as 0",
         "Joining the counts to a calendar of every day, with 0 where nothing was delivered",
-        "Grouping by week before the moving average"
+        "Grouping the counts by week first, then taking the moving average of the weekly totals"
       ],
       "correct": [
         2
@@ -356,9 +356,9 @@
       "prompt": "You count failed first attempts per hub. The attempts carry attempt_no and attempted_at, and for some shipments the two disagree. Which window gives the first attempt?",
       "options": [
         "row_number() OVER (PARTITION BY shipment_id ORDER BY attempted_at, attempt_id) = 1",
-        "attempt_no = 1, because it is the system's own counter",
-        "row_number() OVER (ORDER BY attempted_at) = 1",
-        "min(attempt_no) OVER (PARTITION BY shipment_id)"
+        "attempt_no = 1, because the scanner app writes that counter on every attempt",
+        "row_number() OVER (ORDER BY shipment_id, attempted_at, attempt_id) = 1",
+        "attempt_no = min(attempt_no) OVER (PARTITION BY shipment_id)"
       ],
       "correct": [
         0
@@ -384,10 +384,10 @@
       "type": "single",
       "prompt": "lead(attempted_at) returns NULL for 33 failed first attempts. What should the average wait before a retry do with them?",
       "options": [
-        "Count them as a wait of 0 hours",
-        "Replace them with the hub's average wait",
+        "Count them in the average as a wait of 0 hours",
+        "Replace them with the hub's average wait, which is about 26 hours at every hub",
         "Leave them out, and report how many were left out and why",
-        "Stop the query until they are fixed"
+        "Stop the query with an error until the 33 values are filled in"
       ],
       "correct": [
         2
@@ -442,9 +442,9 @@
       "type": "single",
       "prompt": "An assistant's query returns a believable revenue per hub and runs without error. What is enough to accept it in the capstone?",
       "options": [
-        "It runs without error on the full data",
-        "Its numbers look reasonable to the analyst",
-        "A second assistant agrees with it",
+        "It runs without error on the full data and returns one row for each of the eight hubs",
+        "Its numbers look reasonable to the analyst and are close to last month's revenue per hub",
+        "A second chat assistant, asked the same question, writes a query that gives the same numbers",
         "It matches a known answer, by hand or by an independent query, and the test is committed"
       ],
       "correct": [
@@ -469,7 +469,7 @@
     {
       "id": "fn104-d3-day-first",
       "type": "single",
-      "prompt": "An export writes dates as 05/09/2026, day first. You parse the column with pd.to_datetime and no format. What happens to that value?",
+      "prompt": "An export writes dates day first, such as 05/09/2026 for 5 September 2026. You parse that one value with pd.to_datetime(\"05/09/2026\") and give no format. What do you get?",
       "options": [
         "It becomes 5 September 2026",
         "It becomes 9 May 2026",
@@ -479,11 +479,11 @@
       "correct": [
         1
       ],
-      "explanation": "Without a format the parser reads month first, so 05/09 becomes 9 May; days above 12 then fail or land in other months, so give format='%d/%m/%Y'.",
+      "explanation": "Without a format the parser reads month first, so 05/09/2026 becomes 9 May 2026, silently. On a whole column, pandas takes the format from the first value, so a later day above 12 raises an error. Give format='%d/%m/%Y'.",
       "misconceptions": [
         "Believes the parser knows the export's convention.",
         "",
-        "Believes an ambiguous date fails; only days above 12 fail.",
+        "Believes an ambiguous date fails: only a value that cannot be read month first fails",
         "Believes to_datetime leaves text it cannot be sure of."
       ],
       "lo": [
@@ -529,20 +529,20 @@
       "type": "single",
       "prompt": "After loading three monthly exports, 382 rows are identical to another row except for the file name, and 246 rows share a shipment id with another row but carry an older status and update time. How do you treat the two groups?",
       "options": [
-        "Drop all 628 with one drop_duplicates() call",
-        "Keep all of them: duplicates are history",
-        "Drop the 382 copies; for the 246, keep the latest row per shipment by a stated rule",
-        "Drop the 246 and keep the 382"
+        "Drop all 628 with one drop_duplicates() call on the combined table, using every column",
+        "Keep all 628, since both kinds of duplicate are part of each shipment's history",
+        "Drop the 246 as copies, and keep the 382 as each shipment's history",
+        "Drop the 382 copies; for the 246, keep the latest row per shipment by a stated rule"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "The 382 are the same record exported twice; the 246 are older states of a shipment, removed by a rule that keeps one row per shipment.",
       "misconceptions": [
         "Believes drop_duplicates without a subset finds key duplicates or ignores the file name column.",
         "Keeps the grain at several rows per shipment, so every count is inflated.",
-        "",
-        "Swaps the two kinds of duplicate."
+        "Swaps the two kinds of duplicate.",
+        ""
       ],
       "lo": [
         "LO3"
@@ -558,20 +558,20 @@
       "type": "single",
       "prompt": "353 shipments have no known weight (empty, n/a or -1). The brief asks for the average weight per service. What do you do with them?",
       "options": [
-        "Replace them with 0",
-        "Replace them with the overall average",
-        "Keep them missing, flag them, and report the average over known weights with the count left out",
-        "Drop the 353 shipments from the table"
+        "Replace them with 0 kg, so that every shipment has a weight and the averages use all rows",
+        "Replace them with the overall average weight, so that the average per service uses every shipment",
+        "Drop the 353 shipments from the shipment table, so that no row in it has a missing weight",
+        "Keep them missing, flag them, and report the average over known weights with the count left out"
       ],
       "correct": [
-        2
+        3
       ],
       "explanation": "An unknown weight is not a weight; leaving it missing keeps every average honest and the flag and count make the gap visible.",
       "misconceptions": [
         "Invents a weight that pulls every average down.",
         "Invents values that hide how much is unknown.",
-        "",
-        "Loses shipments that every other question still needs."
+        "Loses shipments that every other question still needs.",
+        ""
       ],
       "lo": [
         "LO3"
@@ -587,20 +587,20 @@
       "type": "single",
       "prompt": "A sheet has one row per hub and the columns '2026-08 volume', '2026-08 complaints', '2026-09 volume', '2026-09 complaints'. For a tidy table you need one row per hub, month and indicator. Which steps?",
       "options": [
-        "Pivot the sheet on Hub",
-        "Melt the four columns into rows, then split each column name into month and indicator",
-        "Transpose the sheet",
-        "Group by Hub and sum"
+        "Pivot the sheet on Hub, so that it turns from a wide table into a long one",
+        "Transpose the sheet, so that the four column names become rows and the hubs become columns",
+        "Group by Hub and sum the four value columns into one total per hub",
+        "Melt the four columns into rows, then split each column name into month and indicator"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "The column names hold two variables; melting turns them into values in rows, and splitting the name gives each variable its own column.",
       "misconceptions": [
         "Confuses pivot (long to wide) with melt (wide to long).",
-        "",
         "Swaps rows and columns, which keeps both variables in the headers.",
-        "Collapses the indicators into one meaningless total."
+        "Collapses the indicators into one meaningless total.",
+        ""
       ],
       "lo": [
         "LO3"
@@ -646,9 +646,9 @@
       "prompt": "The same count per hub in SQL and in pandas gives one extra row in SQL, with an empty hub. Why?",
       "options": [
         "SQL's GROUP BY keeps NULL keys as one group; pandas' groupby drops them by default",
-        "pandas removes duplicate rows before grouping",
-        "SQL counts NULL values as zero",
-        "The two engines sort differently"
+        "pandas removes duplicate rows before grouping, which leaves one of SQL's groups out",
+        "SQL counts NULL values as zero, so it shows the empty hub with a count of 0",
+        "The two engines sort the groups differently, so one row has no partner in the other"
       ],
       "correct": [
         0
@@ -674,10 +674,10 @@
       "type": "single",
       "prompt": "A Polars query starts with scan_parquet and ends with collect(). What does the lazy engine do that an eager one cannot?",
       "options": [
-        "It runs each step at once, so you can inspect it",
+        "It runs each step as soon as it is written, so you can inspect every result in between",
         "It optimises the whole plan first, reading only the columns needed and filtering early",
-        "It caches every intermediate frame on disk",
-        "It runs the query in the cloud"
+        "It caches every intermediate frame on disk, so that a second collect() is instant",
+        "It sends the query to a remote server, which reads the file and returns the result"
       ],
       "correct": [
         1
@@ -733,9 +733,9 @@
       "prompt": "A table is written to CSV and read back with pandas' default reader. The phone column, 0598234327, comes back as 598234327. Why?",
       "options": [
         "CSV stores no types, so the reader guessed a number and dropped the leading 0",
-        "The CSV writer removed the leading 0",
-        "The file was saved in the wrong encoding",
-        "pandas rounds long numbers when it reads"
+        "The CSV writer stored the phone as a number and removed the leading 0",
+        "The file was saved in cp1256, not in the encoding the reader expected",
+        "pandas rounds long numbers like a ten-digit phone as it reads them"
       ],
       "correct": [
         0
@@ -782,64 +782,6 @@
       "day": "day4",
       "session": 1,
       "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "fn104-d4-encoding",
-      "type": "single",
-      "prompt": "The legacy billing export raises UnicodeDecodeError when read as UTF-8. The integration engineer says the system dates from before 2010 and runs on Windows in Arabic. What do you try first?",
-      "options": [
-        "Read with errors='ignore' to skip the bad bytes",
-        "Conclude the file is corrupt and ask for a new one",
-        "Read it as Latin-1, which never fails",
-        "Read it as Windows-1256 (cp1256) and check a name you know"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Windows-1256 is the usual code page of Arabic Windows systems of that age; reading a known name confirms the choice.",
-      "misconceptions": [
-        "Drops every Arabic letter without an error.",
-        "Believes a file that is not UTF-8 is broken.",
-        "Believes a decode that does not fail is correct; Latin-1 turns every Arabic letter into Western symbols.",
-        ""
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": "day4",
-      "session": 2,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "fn104-d4-double-decode",
-      "type": "single",
-      "prompt": "A partner file opens as valid UTF-8 but every name looks like ط¹ظ„ط§ظ†. What happened, and what is the repair?",
-      "options": [
-        "The file is in Windows-1256; read it with that encoding",
-        "UTF-8 bytes were read as Windows-1256 and saved as UTF-8; encode each value back to cp1256 and decode it as UTF-8",
-        "The names are reversed; reverse each string",
-        "The diacritics were lost; normalise the names"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "The repeated ظ and ط are the cp1256 letters for the bytes that start each Arabic letter in UTF-8; undoing the wrong decode restores علان.",
-      "misconceptions": [
-        "Believes the file itself is in cp1256, when it is valid UTF-8 already.",
-        "",
-        "Mistakes the right-to-left display for a stored order.",
-        "Confuses an encoding error with a spelling variant."
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": "day4",
-      "session": 2,
-      "level": "analyze",
       "pool": "practice",
       "weight": 1
     },
@@ -893,7 +835,7 @@
         "Believes a UTC timestamp cannot be placed in a local day."
       ],
       "lo": [
-        "LO4"
+        "LO3"
       ],
       "day": "day4",
       "session": 3,
@@ -906,23 +848,23 @@
       "type": "single",
       "prompt": "An invoice is dated 1448/03/30 in the Umm al-Qura calendar, and the conversion library raises ValueError. What is the right treatment?",
       "options": [
-        "Use 1448/03/29 instead",
         "Quarantine the record with the reason that the date does not exist",
+        "Use 1448/03/29 instead, the last day of that month in the official tables",
         "Convert it with 354 days per year arithmetic, which never fails",
-        "Drop the invoice silently"
+        "Drop the invoice silently, as it is one of only three such dates in 3,000"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "That month has 29 days in the official tables, so the date cannot exist; the record is held with its reason for the billing owner to correct.",
       "misconceptions": [
-        "Invents a date without evidence of which one was meant.",
         "",
+        "Invents a date without evidence of which one was meant.",
         "Believes an arithmetic Hijri calendar matches Umm al-Qura; it can differ by a day and hides the fault.",
         "Loses an invoice with no record of why."
       ],
       "lo": [
-        "LO4"
+        "LO3"
       ],
       "day": "day4",
       "session": 3,
@@ -935,8 +877,8 @@
       "type": "single",
       "prompt": "A schema has twelve rules. Validated without lazy=True, a daily file fails on the first rule and the run stops. Why does that slow the producer down?",
       "options": [
-        "Because the validation runs twelve times slower",
-        "Because the failing rows are deleted",
+        "Because validation without lazy=True runs every rule more slowly on the daily file",
+        "Because the rows that fail the first rule are deleted from the file before it is sent again",
         "Because the schema must be rewritten after each failure",
         "Because only one failing rule is reported per run, so the problems are found one at a time"
       ],
@@ -965,9 +907,9 @@
       "prompt": "A daily file has 180 rows, every value passes its rule, but the fee_sar column is missing. What does the load do?",
       "options": [
         "Reject the batch and tell the producer the column is missing",
-        "Load it with fee_sar empty",
-        "Quarantine all 180 rows",
-        "Fill fee_sar with the average fee"
+        "Load the batch with fee_sar empty for every row",
+        "Quarantine all 180 rows, each with the reason that fee_sar is missing",
+        "Fill fee_sar with the average fee of the earlier files and load the batch"
       ],
       "correct": [
         0
@@ -993,20 +935,20 @@
       "type": "single",
       "prompt": "A weight is written \"0.54kg\". Validation reports it twice: as a value that does not parse and as a failed range check. How do you make it report one reason?",
       "options": [
-        "Remove the range rule",
-        "Parse the column from text first, record what does not parse, then run range rules on the parsed values",
-        "Replace every unparseable weight with 0",
-        "Let the library coerce types and ignore its errors"
+        "Remove the range rule, since the value is already reported as a type failure",
+        "Replace every weight that does not parse with 0, so that the range rule only sees numbers",
+        "Let the library coerce the text to numbers during validation, and ignore the errors it reports",
+        "Parse the column from text first, record what does not parse, then run range rules on the parsed values"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Parsing first gives each defect its own rule; the range rule then sees only real numbers, and the missing value from a failed parse is already recorded.",
       "misconceptions": [
         "Loses the check that catches a 95 kg parcel.",
-        "",
         "Turns a type fault into a range fault and an invented weight.",
-        "Hides failures the report exists to show."
+        "Hides failures the report exists to show.",
+        ""
       ],
       "lo": [
         "LO5"
@@ -1014,6 +956,589 @@
       "day": "day4",
       "session": 4,
       "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d1-key-exact-copies",
+      "type": "single",
+      "prompt": "An analyst at a courier company checks whether shipment_id is the key of a shipments export. She runs three counts:\nRows: 48,210;\nDistinct shipment_id values: 48,195;\nRows with a NULL shipment_id: 0.\nShe also finds that each repeated id appears exactly twice, with the same value in every column. What should she conclude about the grain and the key?",
+      "options": [
+        "shipment_id is not a key yet: 15 rows are exact copies, so remove them and count the rows again.",
+        "shipment_id is a key, because no id is NULL and the 48,195 distinct ids cover every shipment.",
+        "The grain is one row per delivery attempt, so 15 shipments had a second attempt on the same day.",
+        "The key must be shipment_id plus all the other columns, which together make every row unique."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "48,210 - 48,195 = 15 extra rows, and each is an exact copy of another row. The grain is one row per shipment, but the export holds 15 copies. Remove the exact duplicates, then confirm the key: rows = distinct shipment_id = 48,195, with no NULL ids.",
+      "misconceptions": [
+        "",
+        "Checks only for NULLs: a key also needs as many distinct values as there are rows",
+        "Reads copies as new events: a second attempt would differ in its time or its outcome",
+        "Adds columns to hide duplicates: exact copies stay equal under any set of columns"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d1-not-in-null-count",
+      "type": "single",
+      "prompt": "The shipments table has 9,400 rows for October. A second table, returned_ids, has 310 rows: 309 ids of shipments that came back to a hub, and 1 row whose id is NULL. An analyst counts the shipments that did not come back with this query: SELECT count(*) FROM shipments WHERE shipment_id NOT IN (SELECT shipment_id FROM returned_ids). Which count does the query return?",
+      "options": [
+        "9,091, because the 309 returned ids are removed and the NULL row matches no shipment.",
+        "0, because a comparison with the NULL id is never true, so no row passes NOT IN.",
+        "9,090, because the NULL row also removes one shipment whose own id is missing.",
+        "9,400, because NOT IN ignores a subquery that holds a NULL and keeps every row."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "x NOT IN (a, b, NULL) means x <> a AND x <> b AND x <> NULL. The last part is unknown for every x, so no row is TRUE and WHERE keeps none: the count is 0. NOT EXISTS, or removing the NULL from the subquery, gives 9,400 - 309 = 9,091.",
+      "misconceptions": [
+        "Expects NOT IN to skip the NULL: x <> NULL is unknown, so every row fails the filter",
+        "",
+        "Believes NULL matches a missing id: NULL is equal to nothing, not even another NULL",
+        "Believes the subquery is ignored: it is used, and its NULL makes every result unknown"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d1-not-delivered-two",
+      "type": "multi",
+      "prompt": "The status column of 2,000 shipment rows holds 'delivered' in 1,640 rows, 'returned' in 220 rows and NULL in 140 rows. The operations lead wants every shipment that is not marked delivered, which is 360 rows. Which TWO filters return exactly those 360 rows? (Choose TWO.)",
+      "options": [
+        "WHERE status <> 'delivered', which keeps every row whose status differs from delivered.",
+        "WHERE status IS DISTINCT FROM 'delivered', which treats NULL as a value that differs.",
+        "WHERE status <> 'delivered' OR status IS NULL, which adds the NULL rows back on purpose.",
+        "WHERE NOT (status = 'delivered'), which turns every comparison that is not true into true."
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "220 + 140 = 360. A comparison with NULL is unknown, and WHERE keeps only TRUE rows, so status <> 'delivered' and NOT (status = 'delivered') both return 220 rows. IS DISTINCT FROM treats NULL as a value, and the OR ... IS NULL form adds the 140 rows back.",
+      "misconceptions": [
+        "Forgets that NULL <> 'delivered' is unknown: this filter returns 220 rows",
+        "",
+        "",
+        "Believes NOT turns unknown into true: NOT unknown is still unknown, so 220 rows"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d1-fee-fan-out-case",
+      "type": "single",
+      "prompt": "A courier company charges a cash-on-delivery fee of SAR 12 per shipment. The finance officer asks for the total fee for October. The shipments table has one row per shipment, with 5,000 cash-on-delivery shipments in October. The attempts table has one row per delivery attempt. Of the 5,000 shipments, 4,200 were delivered at the first attempt, 700 at the second and 100 at the third. An analyst joins shipments to attempts on shipment_id and sums the fee of the joined rows. Her total is SAR 70,800, and the finance officer thinks it is too high. What explains the gap, and what is the right total?",
+      "options": [
+        "Some attempts have no matching shipment, so the join adds orphan rows; the right total is SAR 58,800.",
+        "The fee was also summed for returned shipments; the right total is SAR 50,400, from first-attempt deliveries.",
+        "The join is right, because every attempt costs the courier money; SAR 70,800 is the total to report.",
+        "The join repeats each shipment once per attempt, so 5,900 rows are summed; the right total is SAR 60,000."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Joined rows: 4,200 x 1 + 700 x 2 + 100 x 3 = 5,900, and 5,900 x SAR 12 = SAR 70,800. The fee belongs to the shipment grain: 5,000 x SAR 12 = SAR 60,000. Sum the fee on shipments, or reduce attempts to one row per shipment before the join.",
+      "misconceptions": [
+        "Blames orphans: an inner join drops attempts without a shipment, it cannot add rows",
+        "Changes the question: the fee is due for every cash-on-delivery shipment, not first attempts only",
+        "Changes the grain of the question from shipments to attempts",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d1-having-filter-count",
+      "type": "single",
+      "prompt": "An analyst wants each hub's failed attempts in October, for hubs with more than 40 failures. The attempts of three hubs are:\nHub H1: 620 attempts, 45 failed;\nHub H2: 410 attempts, 38 failed;\nHub H3: 300 attempts, 52 failed.\nShe runs: SELECT hub_id, count(*) AS failed FROM attempts GROUP BY hub_id HAVING count(*) FILTER (WHERE outcome = 'failed') > 40. Which rows does the query return?",
+      "options": [
+        "H1 with 45 and H3 with 52, the failed attempts of the two hubs above 40 failures.",
+        "H1 with 45, H2 with 38 and H3 with 52, because HAVING runs before the rows are grouped.",
+        "H1 with 620 and H3 with 300: HAVING picks the right hubs, but the count is of all attempts.",
+        "H1 with 620, H2 with 410 and H3 with 300, because HAVING tests the count of all attempts."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "HAVING keeps the groups whose failed count is above 40: H1 (45) and H3 (52), not H2 (38). The select list has count(*) with no filter, so it shows all attempts: 620 and 300. The select list needs count(*) FILTER (WHERE outcome = 'failed') as well.",
+      "misconceptions": [
+        "Trusts the column name: the select list counts all attempts, whatever the alias says",
+        "Believes HAVING filters rows before grouping: that is WHERE; HAVING filters groups",
+        "",
+        "Believes HAVING ignores the FILTER clause: it tests failures only, so H2 with 38 drops out"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d2-top3-ties",
+      "type": "single",
+      "prompt": "The operations lead wants the top 3 couriers by October deliveries, and any courier tied with the third place must be kept too. The counts are:\nCourier C-101: 412 deliveries;\nCourier C-102: 398 deliveries;\nCourier C-103: 398 deliveries;\nCourier C-104: 385 deliveries;\nCourier C-105: 371 deliveries.\nAn analyst ranks the couriers by deliveries, highest first, and keeps rank <= 3. Which statement is right?",
+      "options": [
+        "DENSE_RANK keeps 3 couriers, because the two couriers on 398 share rank 2.",
+        "ROW_NUMBER keeps 4 couriers, because it gives the two couriers on 398 one number.",
+        "RANK keeps 2 couriers, because the tie on 398 moves the next rank up to 4.",
+        "RANK keeps 3 couriers; DENSE_RANK would also keep C-104, the courier on 385."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "RANK gives 1, 2, 2, 4, 5, so rank <= 3 keeps C-101, C-102 and C-103. DENSE_RANK gives 1, 2, 2, 3, 4 and keeps C-104 as a fourth courier. RANK leaves a gap after a tie, as a top-N needs, and with a tie at the third place it keeps every tied courier.",
+      "misconceptions": [
+        "Forgets that DENSE_RANK gives 385 rank 3, so it keeps a fourth courier",
+        "Believes ROW_NUMBER shares numbers on ties: it numbers the rows 1, 2, 3 and so on",
+        "Believes the tied pair loses a place: both have rank 2 and both are kept",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d2-frame-closed-day",
+      "type": "single",
+      "prompt": "A hub stores its daily parcel counts, one row for each day that had parcels. The hub was closed on 2026-10-09, so that day has no row:\n2026-10-06: 300 parcels;\n2026-10-07: 330 parcels;\n2026-10-08: 360 parcels;\n2026-10-10: 420 parcels;\n2026-10-11: 390 parcels.\nAn analyst computes a 3-day moving average with AVG(parcels) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW). What does the query give for 2026-10-10, and what would a calendar spine with 0 for the closed day give?",
+      "options": [
+        "370 from the query, over 7, 8 and 10 October; 260 with the spine, over 8, 9 and 10 October.",
+        "260 from the query, because a ROWS frame counts calendar days and fills the closed day with 0.",
+        "390 from the query, which averages 8 and 10 October only; 390 with the spine as well.",
+        "370 from both, because an average leaves out a spine row whose parcel count is 0."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A ROWS frame counts rows: (330 + 360 + 420) / 3 = 370, which reaches back to 7 October. With a spine, the frame holds 8, 9 and 10 October: (360 + 0 + 420) / 3 = 260. AVG skips NULL but not 0, so a spine with NULL would give (360 + 420) / 2 = 390.",
+      "misconceptions": [
+        "",
+        "Believes ROWS counts days: it counts rows, and the closed day has none",
+        "Mixes ROWS with a 3-day RANGE frame, and forgets that the spine's 0 counts in the average",
+        "Confuses 0 with NULL: AVG skips NULL, but 0 is a value and is averaged"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d2-lead-by-time",
+      "type": "single",
+      "prompt": "Shipment S-20417 has three delivery attempts. Couriers type the attempt number by hand, and here the numbers are out of order. Attempt 1 was scanned on 2026-10-14, attempt 2 on 2026-10-12 and attempt 3 on 2026-10-15. An analyst measures the gap after each attempt with LEAD(scan_date) over the shipment's attempts, ordered by scan time. What gap does she get for the earliest attempt?",
+      "options": [
+        "-2 days, because the attempt of 14 October is followed by the attempt of 12 October.",
+        "No gap: LEAD returns NULL for the first attempt of each shipment, so the gap is unknown.",
+        "2 days, because the attempt of 12 October is followed by the attempt of 14 October.",
+        "3 days, because LEAD returns the last attempt of the shipment, which is on 15 October."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Ordered by scan time, the attempts fall on 12, 14 and 15 October. LEAD on the 12 October row returns 14 October: a gap of 2 days. Ordering by the typed number would start at 14 October and give -2 days. Order events by their time, never by a counter typed by hand.",
+      "misconceptions": [
+        "Orders by the typed attempt number instead of the scan time",
+        "Confuses LEAD with LAG: LAG is NULL on the first row, LEAD on the last",
+        "",
+        "Believes LEAD jumps to the last row: it returns the next row"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d2-test-rate",
+      "type": "single",
+      "prompt": "An analyst rewrites the query behind the daily on-time report. Before it replaces the old one, she builds a test table of 12 shipments by hand. Her hand check finds 9 shipments on time, which is 75.0%. The new query returns the right hubs, but in a different order from her expected table. It also reports 83.3% on time for the test table. What should she conclude?",
+      "options": [
+        "The query is right, because it runs without an error and returns every hub of the test table.",
+        "The hand check is probably wrong, because a query applies the same rule to every row.",
+        "The query is wrong twice: the hub order differs from the expected table, and so does the rate.",
+        "The query is wrong: 83.3% means it counts 10 of 12 on time, and row order does not matter."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "10 / 12 = 83.3% and 9 / 12 = 75.0%, so the query counts one shipment too many as on time. Compare results ignoring row order, by sorting both or joining them. Only the rate differs, so that is the fault to find and record in the log.",
+      "misconceptions": [
+        "Believes a query that runs is a query that is right",
+        "Trusts the code over a hand-checked answer, which is the point of the test",
+        "Counts row order as a fault: without ORDER BY, row order is not part of the result",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d3-leading-zeros",
+      "type": "single",
+      "prompt": "A hub sheet lists hub codes such as 0042 and 0107, and customer ids such as 000731. An analyst loads it with a dataframe library and lets the library guess every type. The codes come back as 42 and 107, and the ids as 731. Joins with the hub table now fail. Why did the zeros disappear, and what is the fix?",
+      "options": [
+        "The file was saved in a legacy code page that cannot store a leading zero; save it as UTF-8.",
+        "The library read the columns as integers, which drop leading zeros; read them as text.",
+        "The library trims spaces at the start of each value; turn off trimming when reading the file.",
+        "The zeros are padding that the sheet adds for display; add them back with a format after loading."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Codes and ids are labels, not quantities: 0042 read as an integer is 42. Declare these columns as text when loading, so that they keep every character and still match the hub table.",
+      "misconceptions": [
+        "Blames the encoding: every code page stores the digit 0",
+        "",
+        "Mistakes the zeros for spaces: they are digits in the file",
+        "Repairs the damage afterwards: reading the ids as text keeps them as written"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d3-day-first-count",
+      "type": "single",
+      "prompt": "A dispatch file writes dates day first, such as 03/10/2026 for 3 October 2026. It has 31 rows for October, one per day. An analyst parses the column month first, without giving the format. The parser turns any impossible date into a missing value. How many rows get a wrong date, how many are right, and how many are missing?",
+      "options": [
+        "11 rows get a wrong date, 1 row (10 October) is right by chance, and 19 rows are missing.",
+        "12 rows get a wrong date and 19 rows are missing, because no day-first date reads right month first.",
+        "31 rows get a wrong date, because the parser swaps day and month whenever a date is impossible.",
+        "No row is wrong, because the parser checks that every month lies between 1 and 12."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Days 1 to 12 are read month first: 01/10/2026 becomes 10 January, and so on, except 10/10/2026, which is right. That makes 11 wrong and 1 right. Days 13 to 31 have no month 13 to 31, so 19 are missing. 11 + 1 + 19 = 31. Always give the format, day first.",
+      "misconceptions": [
+        "",
+        "Misses 10/10/2026, where the day and the month are equal",
+        "Ignores the parser described, which marks impossible dates as missing",
+        "Believes the month check catches every swap: days 1 to 12 pass it with the wrong month"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d3-latest-per-key",
+      "type": "single",
+      "prompt": "A customer export has these rows:\nRow 1: C-0412, city code 11, updated 2026-09-01;\nRow 2: C-0412, city code 11, updated 2026-09-01;\nRow 3: C-0412, city code 14, updated 2026-10-03;\nRow 4: C-0587, city code 21, updated 2026-08-15;\nRow 5: C-0731, city code 31, updated 2026-10-01;\nRow 6: C-0731, city code 32, updated 2026-09-20.\nThe rule is one row per customer, keeping the latest update. What does the clean table hold?",
+      "options": [
+        "5 rows: only row 2 is a duplicate, because every other row differs in at least one column.",
+        "3 rows, with city code 11 for C-0412 and 31 for C-0731, the first row of each id in the file.",
+        "3 rows, with city code 14 for C-0412 and 31 for C-0731, each id's row with the latest update.",
+        "3 rows, with city code 14 for C-0412 and 32 for C-0731, the last row of each id in the file."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Six rows hold three customers, so the clean table has 3 rows. C-0412: 2026-10-03 is the latest, city code 14. C-0587 has one row, city code 21. C-0731: 2026-10-01 is later than 2026-09-20, city code 31. The log records 3 dropped rows: 1 exact copy and 2 older versions.",
+      "misconceptions": [
+        "Removes only exact duplicates: the key, customer id, must be unique",
+        "Keeps the first row in file order instead of the latest update",
+        "",
+        "Keeps the last row in file order: the file is not sorted by update"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d3-melt-rows",
+      "type": "single",
+      "prompt": "A hand-kept sheet has one row per hub and one column per month: 8 hubs and the months August, September and October. After a melt into long form, with one row per hub and month, how many rows are there?",
+      "options": [
+        "8 rows, one per hub, with the three months still kept as three columns side by side, as in the sheet.",
+        "3 rows, one per month, with the eight hubs now kept as eight columns side by side.",
+        "11 rows, one for each of the 8 hubs and one for each of the 3 month columns.",
+        "24 rows, one for each of the 8 hubs in each of the 3 months, with the month in its own column."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A melt turns each hub's 3 month columns into 3 rows: 8 x 3 = 24 rows, with the columns hub, month and value.",
+      "misconceptions": [
+        "Describes the wide sheet before the melt",
+        "Describes a transpose, not a melt",
+        "Adds the counts instead of pairing every hub with every month",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 3,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d3-null-group-engines",
+      "type": "single",
+      "prompt": "An analyst counts shipments per payment type in SQL and in pandas. The table has 1,000 rows: 600 prepaid, 340 cash on delivery and 60 with no payment type. The SQL query uses GROUP BY payment_type. The pandas code uses groupby(\"payment_type\").size() with its default settings. What does a row-by-row comparison of the two results show?",
+      "options": [
+        "Both give the same 3 groups, because both engines treat a missing type as a group of its own.",
+        "SQL has a group of 60 for the missing type, which pandas drops by default: 1,000 against 940.",
+        "pandas has a group of 60 for the missing type, which SQL drops, because GROUP BY skips NULL.",
+        "Both give 2 groups that add up to 940, because neither engine can group by a missing value."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "SQL gives prepaid 600, cash on delivery 340 and NULL 60, a total of 1,000. pandas groupby drops missing keys by default (dropna=True): 600 + 340 = 940. Use groupby(..., dropna=False), or fill the missing type with a label, so that both engines report all 1,000 rows.",
+      "misconceptions": [
+        "Assumes the engines agree: pandas groupby has dropna=True by default",
+        "",
+        "Swaps the engines: SQL keeps all NULLs as one group",
+        "Believes SQL drops NULL groups: GROUP BY puts all NULLs in one group"
+      ],
+      "lo": [
+        "LO3",
+        "LO2"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d4-format-two-teams-case",
+      "type": "single",
+      "prompt": "A courier company keeps one year of shipment scans as a 2.0 GB comma-separated values (CSV) file with 40 columns. The same table in Parquet, a columnar format, takes 0.4 GB. The data science team queries it many times a day, and each query reads 3 of the 40 columns; in Parquet that query reads about 30 MB. A partner's finance team needs one month of rows and opens files in a spreadsheet program; it writes no code. The data protection officer asks that each team gets only the data it needs. Which plan fits both teams and the officer?",
+      "options": [
+        "Parquet of the year for the data science team, and Parquet of one month for the finance team.",
+        "CSV of the year for the data science team, and CSV of one month for the finance team.",
+        "Parquet of the year for the data science team, and CSV of one month for the finance team.",
+        "JSON Lines of the year for the data science team, and JSON Lines of one month for the finance team."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "2.0 / 0.4 = 5 times smaller, and a 3-column query reads about 30 MB instead of 2,000 MB, about 67 times less. Columnar storage suits the repeated queries. One month of CSV suits a team without code and gives it only what it needs.",
+      "misconceptions": [
+        "The finance team's spreadsheet program does not open Parquet",
+        "Each query then reads 2,000 MB instead of about 30 MB, about 67 times more",
+        "",
+        "JSON Lines keeps no column types, repeats every column name and is not a spreadsheet format"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 1,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d4-code-point-diff",
+      "type": "single",
+      "prompt": "Two customer names of 9 letters each look the same on screen, but name_a = name_b is false in SQL. Which step shows best why the two values differ?",
+      "options": [
+        "List the Unicode code point of every character in both names and find the first that differs.",
+        "Print both names in a larger font, so that the letter that differs can be seen by eye.",
+        "Compare len() of both names, which counts the characters each one holds.",
+        "Normalise both names to NFC first, and then compare them again."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Two strings are equal only when every code point is equal. Listing them, for example with f\"U+{ord(ch):04X}\" for each character, shows the first difference, such as U+0625 against U+0627: two alef forms that look almost alike.",
+      "misconceptions": [
+        "",
+        "Trusts the eye: different code points can draw the same shape",
+        "Both names have 9 characters, so equal lengths show nothing about the difference",
+        "NFC can make some pairs equal, or leave them unequal, without showing which character differs"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d4-two-normalisation-rules",
+      "type": "multi",
+      "prompt": "Billing and the customer system hold one customer's name in two forms:\nBilling: U+0623 (alef with hamza above), then 4 letters, then U+0629 (teh marbuta);\nCustomer system: U+0627 (alef), then the same 4 letters, then U+0647 (heh);\nNeither form has diacritics, elongation (U+0640) or digits.\nThe matching key must make the two forms equal. Which TWO normalisation rules are needed? (Choose TWO.)",
+      "options": [
+        "Map the alef forms with hamza or madda, U+0622, U+0623 and U+0625, to plain alef, U+0627.",
+        "Remove diacritics, the combining marks of Unicode category Mn, from both forms of the name.",
+        "Convert the Arabic-Indic digits U+0660 to U+0669 to the digits 0 to 9 in both forms.",
+        "Map teh marbuta, U+0629, to heh, U+0647, so that both endings give the same key."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "The forms differ in 2 places: U+0623 against U+0627 at the start, and U+0629 against U+0647 at the end. Mapping the alef forms to U+0627 and teh marbuta to U+0647 makes both keys equal. The key is kept beside the written name, which is never changed.",
+      "misconceptions": [
+        "",
+        "Applies a rule the facts rule out: neither form has diacritics",
+        "Applies a rule the facts rule out: neither form has digits",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d4-one-candidate-case",
+      "type": "single",
+      "prompt": "A courier company matches 2,400 billing accounts to its customer system, to send payment reminders. Names and phone numbers are normalised into keys first. A join on the name key alone returns 41,300 rows, because many customers share a common name. A join on the name key and the phone key gives these results per account: 2,150 accounts have exactly 1 candidate, 130 have 2 or more, and 120 have none. A reminder sent to the wrong customer would disclose personal data under the Personal Data Protection Law. The finance officer wants every account accounted for. Which result should the team report?",
+      "options": [
+        "Name and phone keys, taking the first candidate of each account: 2,280 matched and 120 for review.",
+        "The name key alone, since it finds candidates for every account: 2,400 matched and none for review.",
+        "Name and phone keys, dropping the 130 accounts with several candidates: 2,150 matched and 120 for review.",
+        "Name and phone keys, exactly 1 candidate per account: 2,150 matched and 250 sent to review."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "2,150 + 130 + 120 = 2,400. Only exactly 1 candidate is a safe match: 2,150 of 2,400, or 89.6%. The 130 ambiguous and 120 unmatched accounts, 250 in all, go to review. Every account is then accounted for, and no reminder goes to a guessed customer.",
+      "misconceptions": [
+        "Picks one of several candidates, which can remind the wrong customer",
+        "Treats a name as a key: 41,300 rows for 2,400 accounts means many candidates per account",
+        "Loses 130 accounts: every account must end up matched or in review",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d4-utc-day-count",
+      "type": "single",
+      "prompt": "A delivery report counts parcels by the day of delivery in Saudi time, UTC+03:00, which has no daylight saving time. Four scans are stored in UTC:\nScan 1: 2026-10-04T20:15:00Z;\nScan 2: 2026-10-04T21:05:00Z;\nScan 3: 2026-10-04T23:40:00Z;\nScan 4: 2026-10-05T02:30:00Z.\nHow many of the four scans belong to 5 October in Saudi time?",
+      "options": [
+        "1 scan, only scan 4, because the date stored in UTC is already the day of delivery.",
+        "3 scans, 2, 3 and 4, because adding 3 hours moves scans 2 and 3 past local midnight.",
+        "0 scans, because Saudi time is 3 hours behind UTC, so every scan falls on 4 October.",
+        "4 scans, because each scan after 18:00 UTC already falls on the next day in Saudi time."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Saudi time = UTC + 3 hours. Scan 1 is 23:15 on 4 October. Scan 2 is 00:05, scan 3 is 02:40 and scan 4 is 05:30, all on 5 October. That is 3 scans, and scans 2 and 3 are the records whose day changes with the conversion.",
+      "misconceptions": [
+        "Uses the UTC date as the local date",
+        "",
+        "Subtracts the offset instead of adding it",
+        "Uses the wrong offset: the local day starts at 21:00 UTC, so scan 1 at 20:15 is still 4 October"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day4",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn104-d4-quarantine-case",
+      "type": "single",
+      "prompt": "A courier company loads a daily batch of delivery attempts. Its data contract says: reject the whole batch when a rule on the batch itself fails, or when more than 1% of rows fail a row rule. Otherwise, load the good rows and quarantine the rest, each with its reason. Today's batch has 12,000 rows and every expected column, with the right types. 84 rows have a weight below 0 kg, and 30 other rows name a hub that is not in the hub table. The operations lead needs today's figures for the morning meeting. Which action follows the contract?",
+      "options": [
+        "Load 11,886 rows and quarantine 114, each with its reason, since 0.95% of the rows fail a row rule.",
+        "Reject the whole batch, because 114 failing rows are too many for the figures shown to managers in the meeting.",
+        "Load all 12,000 rows and fix the 114 later, since 0.95% is below the 1% limit of the contract.",
+        "Load 11,916 rows and quarantine the 84 negative weights, since an unknown hub is only a warning."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "84 + 30 = 114 failing rows, and 114 / 12,000 = 0.95%, which is below 1%. No batch rule fails. So 12,000 - 114 = 11,886 rows load, and 114 go to quarantine, each with the rule it failed.",
+      "misconceptions": [
+        "",
+        "Ignores the contract's threshold: 0.95% is below 1%",
+        "Reads the threshold as a licence to load bad rows: below it, failing rows are quarantined",
+        "Treats a reference rule as soft: the contract counts every failing row rule"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 4,
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1
     }

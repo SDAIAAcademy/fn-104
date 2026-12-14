@@ -252,7 +252,7 @@ HAVING count(*) = 1;      -- 1,780 accounts</code></pre>
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" id="umm-al-qura" data-lo="LO3 LO4">
+<section class="slide" id="umm-al-qura" data-lo="LO3">
   <div class="kicker">Another calendar</div>
   <h2>The Umm al-Qura calendar is a table, not a formula</h2>
   <div class="cols cols-2">
@@ -270,7 +270,7 @@ Hijri(1448, 3, 1).month_length()
   <aside class="notes"><p>Source: the hijridate documentation, which implements the official Umm al-Qura tables. The legacy billing system dates its invoices in Hijri; three of its 3,000 dates are 1448/03/30, which does not exist. The library raises ValueError for them, and the lab quarantines them with that reason.</p></aside>
 </section>
 
-<section class="slide" id="three-clocks" data-lo="LO3 LO4">
+<section class="slide" id="three-clocks" data-lo="LO3">
   <div class="kicker">Another clock</div>
   <h2>Three systems, three ways of writing the same moment</h2>
   <table class="t small">
@@ -283,7 +283,7 @@ Hijri(1448, 3, 1).month_length()
   <aside class="notes"><p>The rows are from data/raw/dates. Ask what a combined file would show if the warehouse time were taken as UTC: every scan three hours late. This is the 🔍 question of Lab 4.3.</p></aside>
 </section>
 
-<section class="slide" id="tz-database" data-lo="LO3 LO4">
+<section class="slide" id="tz-database" data-lo="LO3">
   <div class="kicker">The method</div>
   <h2>Parse as UTC, convert with the zone name, then take the day</h2>
   <pre class="code s" data-file="Lab 4.3 · to_riyadh"><code class="language-python">utc = pd.to_datetime(scans.event_time_utc,
@@ -297,7 +297,7 @@ delivered_day = riyadh.dt.date</code></pre>
   <aside class="notes"><p>Source: the Python zoneinfo documentation; the IANA database ships as the tzdata package on Windows, which is in the lab environment. The same code works for a partner in a zone with daylight saving. The stretch of Lab 4.3 writes every time with its offset.</p></aside>
 </section>
 
-<section class="slide" id="day-changed" data-lo="LO3 LO4">
+<section class="slide" id="day-changed" data-lo="LO3">
   <div class="kicker">Measured in Lab 4.3</div>
   <h2>58 deliveries land on the previous day in UTC; 13 change on-time status</h2>
   <div class="cols cols-3">
@@ -309,10 +309,10 @@ delivered_day = riyadh.dt.date</code></pre>
   <aside class="notes"><p>Numbers from Lab 4.3: 3,000 delivered shipments, 2,558 with a promised date (economy has none). The 13 were delivered the day after the promise, after midnight, and the UTC day calls them on time. Half a point of on-time rate is what a hub manager's bonus can hang on; capstone questions 8 and 10 use the Riyadh day.</p></aside>
 </section>
 
-<section class="slide" id="checkpoint-3" data-lo="LO4">
+<section class="slide" id="checkpoint-3" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>Which day was it delivered?</h2>
-  <div class="quiz" data-type="single" data-lo="LO4">
+  <div class="quiz" data-type="single" data-lo="LO3">
     <p class="lead">The tracking app records a delivery scan as <span data-example>2026-10-04T22:30:00Z</span>. The promise was 4 October. For the Riyadh on-time report, when was it delivered, and was it on time?</p>
     <div class="opts">
       <div class="opt" data-why="Takes the day from the UTC text, before converting">4 October, on time</div>
