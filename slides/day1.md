@@ -207,7 +207,7 @@ Lab 1.1 · 25 min
 
 Write the grain and the key of each of the six courier tables, prove each key by counting, find the table whose grain is not what its name says, and check five foreign keys for orphans.
 
-[D1_1_grain_sheet.ipynb](https://sdaiaacademy.github.io/fn-104/labs/D1_1_grain_sheet.ipynb)
+[D1_1_grain_sheet.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_1_grain_sheet.ipynb)
 
 - [ ] Look at the six tables (4 min)
 - [ ] Write the grain and the key of each table (6 min)
@@ -326,7 +326,7 @@ Lab 1.2 · 25 min
 
 Predict, then run, ten filters on attempts and shipments where NULL changes the answer, score the predictions, and rewrite three filters so they answer the team's question.
 
-[D1_2_null_filters.ipynb](https://sdaiaacademy.github.io/fn-104/labs/D1_2_null_filters.ipynb)
+[D1_2_null_filters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_2_null_filters.ipynb)
 
 - [ ] Read the facts and the NULL profile (4 min)
 - [ ] Predict the row count of ten filters (8 min)
@@ -448,7 +448,7 @@ Lab 1.3 · 25 min
 
 Find and fix a September revenue total inflated by a one-to-many join to delivery attempts, predict the row count of ten joins, and list the shipments no courier tried with an anti join.
 
-[D1_3_fan_out.ipynb](https://sdaiaacademy.github.io/fn-104/labs/D1_3_fan_out.ipynb)
+[D1_3_fan_out.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_3_fan_out.ipynb)
 
 - [ ] Run the hub performance lead's query and compare it with the shipments alone (4 min)
 - [ ] Predict the row count of ten joins, then run them (8 min)
@@ -565,7 +565,7 @@ Lab 1.4 · 25 min
 
 Answer five hub-performance questions (delivered rate, first-attempt success, days to deliver, cash collected, address failures) with grouped queries built from common table expressions, checked against reference results.
 
-[D1_4_hub_ctes.ipynb](https://sdaiaacademy.github.io/fn-104/labs/D1_4_hub_ctes.ipynb)
+[D1_4_hub_ctes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_4_hub_ctes.ipynb)
 
 - [ ] Delivered rate per hub (5 min)
 - [ ] First-attempt success per hub (5 min)

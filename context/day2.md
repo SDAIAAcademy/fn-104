@@ -158,7 +158,7 @@ Lab 2.1 · 25 min
 
 Rank the routes of each hub by average delivery hours, take the three slowest with a ranking window, find the tie that ROW_NUMBER hides, and state the rule for ties.
 
-[D2_1_slowest_routes.ipynb](https://sdaiaacademy.github.io/fn-104/labs/D2_1_slowest_routes.ipynb)
+[D2_1_slowest_routes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_1_slowest_routes.ipynb)
 
 - [ ] Average delivery hours per route (5 min)
 - [ ] The three slowest per hub with ROW_NUMBER (6 min)
@@ -263,7 +263,7 @@ Lab 2.2 · 25 min
 
 Count deliveries per hub and day, find the day Tabuk has no row, compute a seven-day moving average on a calendar spine, and compute week-on-week change with LAG.
 
-[D2_2_week_on_week.ipynb](https://sdaiaacademy.github.io/fn-104/labs/D2_2_week_on_week.ipynb)
+[D2_2_week_on_week.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_2_week_on_week.ipynb)
 
 - [ ] Deliveries per hub and day (5 min)
 - [ ] Find the missing day with a calendar spine (6 min)
@@ -362,7 +362,7 @@ Lab 2.3 · 25 min
 
 Number each shipment's delivery attempts by time, find the shipments whose attempt counter disagrees, count failed first attempts by hub, and measure the wait before a second attempt.
 
-[D2_3_attempt_sequences.ipynb](https://sdaiaacademy.github.io/fn-104/labs/D2_3_attempt_sequences.ipynb)
+[D2_3_attempt_sequences.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_3_attempt_sequences.ipynb)
 
 - [ ] Number the attempts by time and compare with attempt_no (6 min)
 - [ ] The first attempt of each shipment (6 min)
@@ -461,7 +461,7 @@ Lab 2.4 · 25 min
 
 Test ten queries said to be written by a chat assistant against hand-checked answers, write a comparison that ignores row order and rounding, and record each fault with its class and fix.
 
-[D2_4_test_queries.ipynb](https://sdaiaacademy.github.io/fn-104/labs/D2_4_test_queries.ipynb)
+[D2_4_test_queries.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_4_test_queries.ipynb)
 
 - [ ] Load the ten queries and the hand-checked answers (4 min)
 - [ ] Write a comparison that ignores order and rounding (7 min)

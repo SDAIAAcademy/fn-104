@@ -127,7 +127,7 @@ Lab 4.1 · 25 min
 
 Write the clean shipment table as CSV, JSON Lines and Parquet, measure size on disk and read time, check which types survive a round trip, and recommend a format for each use.
 
-[D4_1_file_formats.ipynb](https://sdaiaacademy.github.io/fn-104/labs/D4_1_file_formats.ipynb)
+[D4_1_file_formats.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_1_file_formats.ipynb)
 
 - [ ] Write the table three ways (5 min)
 - [ ] Size on disk (4 min)
@@ -230,7 +230,7 @@ Lab 4.2 · 25 min
 
 Read the legacy billing export in its Windows Arabic code page, repair a partner file that was decoded twice, normalise letter variants, diacritics, elongation and digits, and measure the match rate with the CRM before and after.
 
-[D4_2_arabic_text.ipynb](https://sdaiaacademy.github.io/fn-104/labs/D4_2_arabic_text.ipynb)
+[D4_2_arabic_text.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb)
 
 - [ ] Read the legacy export in its code page (4 min)
 - [ ] Repair the partner file that was decoded twice (5 min)
@@ -319,7 +319,7 @@ Lab 4.3 · 25 min
 
 Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the impossible ones, convert UTC scan times to Riyadh time, and find the shipments whose delivery day changed and what that does to on-time delivery.
 
-[D4_3_dates_time_zones.ipynb](https://sdaiaacademy.github.io/fn-104/labs/D4_3_dates_time_zones.ipynb)
+[D4_3_dates_time_zones.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_3_dates_time_zones.ipynb)
 
 - [ ] Convert the Hijri invoice dates (7 min)
 - [ ] Compare them with the shipment dates (4 min)
@@ -427,7 +427,7 @@ Lab 4.4 · 25 min
 
 Declare a schema with type, range, key and reference rules, run it on a good and a defective daily file, report each failing rule, quarantine the failing rows with a reason, and reject the batch whose structure is wrong.
 
-[D4_4_batch_checks.ipynb](https://sdaiaacademy.github.io/fn-104/labs/D4_4_batch_checks.ipynb)
+[D4_4_batch_checks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_4_batch_checks.ipynb)
 
 - [ ] Declare the schema (8 min)
 - [ ] Run it on the good file (3 min)

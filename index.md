@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/fn-104/slides/day1.md
   - State the grain of a table as one sentence
   - Confirm a key by comparing rows with distinct, non-null key values
   - Find orphan rows with an anti join
-  - [Lab 1.1: The grain sheet (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D1_1_grain_sheet.ipynb)
+  - [Lab 1.1: The grain sheet (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_1_grain_sheet.ipynb)
 - **Session 2: Filters and NULL**
   - Predict the result of a filter on a column with NULLs
   - Explain three-valued logic, NOT IN over a NULL and = NULL
   - Rewrite a filter with IS NULL, IS DISTINCT FROM, COALESCE or NOT EXISTS
-  - [Lab 1.2: Ten filters where NULL decides (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D1_2_null_filters.ipynb)
+  - [Lab 1.2: Ten filters where NULL decides (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_2_null_filters.ipynb)
 - **Session 3: Joins that do not double count**
   - Predict the row count of a join before running it
   - Recognise a fan-out in an inflated total
   - Use semi and anti joins for existence questions
-  - [Lab 1.3: The revenue that counted twice (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D1_3_fan_out.ipynb)
+  - [Lab 1.3: The revenue that counted twice (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_3_fan_out.ipynb)
 - **Session 4: Grouping and common table expressions**
   - Group rows and filter groups with HAVING
   - Count subsets inside a group with FILTER
   - Build a query from named steps whose grain you check
-  - [Lab 1.4: Five hub questions, built in steps (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D1_4_hub_ctes.ipynb)
+  - [Lab 1.4: Five hub questions, built in steps (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_4_hub_ctes.ipynb)
 
 ### Day 2: Windows and checks
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/fn-104/slides/day2.md
   - Write a window with PARTITION BY and ORDER BY
   - Choose ROW_NUMBER, RANK or DENSE_RANK for a top-N with ties
   - Filter on a window result with a subquery or QUALIFY
-  - [Lab 2.1: The three slowest routes per hub (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D2_1_slowest_routes.ipynb)
+  - [Lab 2.1: The three slowest routes per hub (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_1_slowest_routes.ipynb)
 - **Session 2: Change over time**
   - Compute change from the previous period with LAG
   - Build a calendar spine so every day has a row
   - Choose a ROWS or RANGE frame for a moving average
-  - [Lab 2.2: Week on week, seven days at a time (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D2_2_week_on_week.ipynb)
+  - [Lab 2.2: Week on week, seven days at a time (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_2_week_on_week.ipynb)
 - **Session 3: Sequences of events**
   - Number events within a group by time
   - Take the first and last event of each sequence
   - Measure the gap between consecutive events with LEAD
-  - [Lab 2.3: Attempts in order (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D2_3_attempt_sequences.ipynb)
+  - [Lab 2.3: Attempts in order (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_3_attempt_sequences.ipynb)
 - **Session 4: Testing queries**
   - Compare a query result with a known answer, ignoring row order
   - Classify a faulty query by the kind of fault
   - Record each fault and its fix in a log
-  - [Lab 2.4: Ten queries on trial (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D2_4_test_queries.ipynb)
+  - [Lab 2.4: Ten queries on trial (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_4_test_queries.ipynb)
 
 ### Day 3: Wrangle with dataframes
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/fn-104/slides/day3.md
   - Load a file with explicit, nullable types
   - Parse day-first dates and formatted numbers
   - Record each type decision with its reason
-  - [Lab 3.1: Typed from the start (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D3_1_typed_loading.ipynb)
+  - [Lab 3.1: Typed from the start (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_1_typed_loading.ipynb)
 - **Session 2: Missing values and duplicates**
   - Tell exact duplicates from key duplicates
   - Keep the latest row per key with a stated rule
   - Write a cleaning log that accounts for every dropped or changed row
-  - [Lab 3.2: Duplicates, gaps and the cleaning log (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D3_2_duplicates_missing.ipynb)
+  - [Lab 3.2: Duplicates, gaps and the cleaning log (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_2_duplicates_missing.ipynb)
 - **Session 3: Reshape and join**
   - Melt a wide sheet into long form
   - Pivot long data into one row per entity and period
   - Join with validated cardinality and an indicator
-  - [Lab 3.3: From a wide sheet to a checked join (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D3_3_reshape_join.ipynb)
+  - [Lab 3.3: From a wide sheet to a checked join (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_3_reshape_join.ipynb)
 - **Session 4: Same result, two engines**
   - Translate one cleaning step between SQL and a dataframe
   - Compare two results row by row with an outer join
   - Explain eager and lazy evaluation
-  - [Lab 3.4: One step, two engines (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D3_4_two_engines.ipynb)
+  - [Lab 3.4: One step, two engines (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_4_two_engines.ipynb)
 
 ### Day 4: Formats, text and validation
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/fn-104/slides/day4.md
   - Write one table in three formats
   - Measure size, read time and types kept
   - Recommend a format for a given use
-  - [Lab 4.1: Three formats, measured (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D4_1_file_formats.ipynb)
+  - [Lab 4.1: Three formats, measured (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_1_file_formats.ipynb)
 - **Session 2: Encodings and Arabic text**
   - Decode a file with its real code page
   - Repair text that was decoded twice
   - Normalise Arabic letters, marks and digits and measure match rates
-  - [Lab 4.2: Names that match (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D4_2_arabic_text.ipynb)
+  - [Lab 4.2: Names that match (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb)
 - **Session 3: Dates and time zones**
   - Convert Umm al-Qura Hijri dates to Gregorian and catch impossible ones
   - Convert UTC timestamps to Riyadh time with a time zone database
   - Find the records whose day changes with the conversion
-  - [Lab 4.3: One calendar, one clock (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D4_3_dates_time_zones.ipynb)
+  - [Lab 4.3: One calendar, one clock (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_3_dates_time_zones.ipynb)
 - **Session 4: Checks that stop a bad batch**
   - Declare a schema with type, range, set, key and reference rules
   - Run it lazily and report every failing rule
   - Decide between rejecting a load and quarantining rows
-  - [Lab 4.4: The batch that does not load (25 min)](https://sdaiaacademy.github.io/fn-104/labs/D4_4_batch_checks.ipynb)
+  - [Lab 4.4: The batch that does not load (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_4_batch_checks.ipynb)
 
 ### Capstone: Capstone: the operations brief and its live rerun
 
@@ -209,4 +209,4 @@ An analysis-ready dataset and a ten-question operations brief for a new syntheti
 
 SDAIA Academy · Data & AI Foundations Track · SQL and Data Wrangling
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 36af48f
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 4a034f7
