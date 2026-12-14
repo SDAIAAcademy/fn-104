@@ -7,7 +7,7 @@ Data & AI Foundations Track · SDAIA Academy · FN-104 · Level 100
 
 Answer operations questions from data with tested SQL and clean dataframes, and show that every answer is right
 
-Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, legacy Arabic encodings, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.
+Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, Arabic names normalised into matching keys, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -33,7 +33,7 @@ Participants answer questions from data and show the answers are right. The case
 | Day 1 | Query with care | Grain, keys and cardinality; Filters and NULL; Joins that do not double count; Grouping and common table expressions | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Windows and checks | Ranking and top-N; Change over time; Sequences of events; Testing queries | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Wrangle with dataframes | Loading and typing; Missing values and duplicates; Reshape and join; Same result, two engines | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Formats, text and validation | Choosing a file format; Encodings and Arabic text; Dates and time zones; Checks that stop a bad batch | [`slides/day4.html`](slides/day4.html) |
+| Day 4 | Formats, text and validation | Choosing a file format; Arabic names as matching keys; Dates and time zones; Checks that stop a bad batch | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: the operations brief and its live rerun |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 

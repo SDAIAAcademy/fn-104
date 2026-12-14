@@ -300,6 +300,24 @@ def day4(con):
         once = j[n == 1].merge(truth, on="account_no", suffixes=("", "_t"))
         rates[label] = [int(len(once)), int((once.customer_id == once.customer_id_t).sum())]
     dump("d4_2_rates", rates)
+    # Lab 4.2, steps 2 and 5: exact text, and the keys joined in SQL (with and without the phone)
+    import duckdb
+    kb = pd.DataFrame({"account_no": bil.account_no, "name_key": bil.customer_name.map(lambda s: key(s, order)),
+                       "phone_key": bil.mobile.map(phone), "name_raw": bil.customer_name, "phone_raw": bil.mobile})
+    kc = pd.DataFrame({"customer_id": crm.customer_id, "name_key": crm.name_ar.map(lambda s: key(s, order)),
+                       "phone_key": crm.phone.map(phone), "name_raw": crm.name_ar, "phone_raw": crm.phone})
+    dk = duckdb.connect()
+    dk.register("kb", kb)
+    dk.register("kc", kc)
+    one = "SELECT count(*) FROM (SELECT kb.account_no FROM kb JOIN kc ON {on} GROUP BY 1 HAVING count(*) = 1)"
+    dump("d4_2_keys", {
+        "exact": int(dk.execute(one.format(on="kb.name_raw = kc.name_raw AND kb.phone_raw = kc.phone_raw")).fetchone()[0]),
+        "one_candidate": int(dk.execute(one.format(on="kb.name_key = kc.name_key AND kb.phone_key = kc.phone_key")).fetchone()[0]),
+        "name_only_rows": int(dk.execute("SELECT count(*) FROM kb JOIN kc USING (name_key)").fetchone()[0]),
+        "crm_name_keys": int(kc.name_key.nunique())})
+    cols = pd.concat([kb.assign(side="billing").rename(columns={"account_no": "id"}),
+                      kc.assign(side="crm").rename(columns={"customer_id": "id"})])
+    cols[["side", "id", "name_key", "phone_key"]].to_parquet(REF / "d4_2_key_columns.parquet", index=False)
     # Lab 4.3
     bills = pd.read_csv(M.RAW / "dates" / "billing_dates.csv", dtype=str)
     invalid = 0

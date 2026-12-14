@@ -46,7 +46,7 @@ check stays the same.
 | Day 3 | Session 3 · Reshape and join | [`D3_3_reshape_join.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_3_reshape_join.ipynb) |
 | Day 3 | Session 4 · Same result, two engines | [`D3_4_two_engines.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_4_two_engines.ipynb) |
 | Day 4 | Session 1 · Choosing a file format | [`D4_1_file_formats.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_1_file_formats.ipynb) |
-| Day 4 | Session 2 · Encodings and Arabic text | [`D4_2_arabic_text.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb) |
+| Day 4 | Session 2 · Arabic names as matching keys | [`D4_2_arabic_text.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb) |
 | Day 4 | Session 3 · Dates and time zones | [`D4_3_dates_time_zones.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_3_dates_time_zones.ipynb) |
 | Day 4 | Session 4 · Checks that stop a bad batch | [`D4_4_batch_checks.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_4_batch_checks.ipynb) |
 

@@ -1,26 +1,28 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["pandas>=2.2"]
+# dependencies = ["pandas>=2.2", "duckdb>=1.4"]
 # ///
 # %% [markdown]
 # # Lab 4.2 · Names that match
 #
-# Day 4 · Session 2 (Encodings and Arabic text) · 25 min. Billing wants to link its accounts to CRM customers by
-# name and mobile number. The integration engineer exports the legacy billing system in a Windows Arabic code page; a partner
-# sends a file that someone opened in the wrong encoding and saved again. You read both correctly, normalise Arabic
-# names and phone numbers rule by rule, and measure the match rate after each rule.
+# Day 4 · Session 2 (Arabic names as matching keys) · 25 min. Billing wants to link each of its accounts to one CRM
+# customer by name and mobile number. The files are already read correctly: the first cell reads the legacy export
+# in its code page and undoes the partner file's double decoding, as FN-101 taught. The text is right, and still it
+# does not match. You find out why from the characters, build normalised keys beside the written values, measure the
+# match rate rule by rule, and join on the keys in SQL, accepting an account only when exactly one customer fits.
 #
-# **AI-tutor.** An assistant may explain an encoding or a Unicode character; the rules and the table are yours.
+# **AI-tutor.** An assistant may explain a Unicode character or a pandas call; the rules and the table are yours.
 #
 # **Reference state.** `data/raw/text/customers_crm.csv` (UTF-8), `billing_legacy.csv` (Windows-1256),
 # `billing_partner.csv` (UTF-8, decoded twice); `data/reference/billing_truth.csv` says which customer each account
 # really is, for the check.
 #
 # **Tasks**
-# - [ ] 1 · Read the legacy export in its code page (4')
-# - [ ] 2 · Repair the partner file that was decoded twice (5')
-# - [ ] 3 · A normalisation function, rule by rule (8')
-# - [ ] 4 · Match rates before and after (8')
+# - [ ] 1 · Load the three files with the readers given (3')
+# - [ ] 2 · Exact text, and the characters of a near miss (5')
+# - [ ] 3 · A normalisation function, rule by rule (7')
+# - [ ] 4 · Match rates after each rule, checked against the truth (6')
+# - [ ] 5 · Keys as columns, joined in SQL (4')
 # - [ ] ✱ Stretch · Read the records that still do not match
 
 # %%
@@ -41,84 +43,88 @@ sys.path.insert(0, os.getcwd())
 
 import re
 import unicodedata
+import duckdb
 import pandas as pd
 import mirsal as M
 
 TEXT = M.RAW / "text"
 crm = pd.read_csv(TEXT / "customers_crm.csv", dtype=str, encoding="utf-8")
 truth = pd.read_csv(M.REF / "billing_truth.csv", dtype=str)
-print(crm.head(3).to_string(index=False))
-
-# %% [markdown]
-# ## 1 · Read the legacy export in its code page (4')
-#
-# A file is bytes. UTF-8 is one way to turn bytes into text; Windows-1256 (Python's `cp1256`) is another, older one
-# for Arabic. Read the legacy file as UTF-8 first and see what happens.
-
-# %%
-try:
-    pd.read_csv(TEXT / "billing_legacy.csv", dtype=str, encoding="utf-8")
-except UnicodeDecodeError as e:
-    print("UTF-8 fails:", str(e)[:90])
-print((TEXT / "billing_legacy.csv").read_bytes()[40:72])
-
-# %% [markdown]
-# ✏️ **Exercise** · Write `read_legacy()` with the right encoding.
-
-# %%
-def read_legacy() -> pd.DataFrame:
-    # BEGIN SOLUTION
-    return pd.read_csv(TEXT / "billing_legacy.csv", dtype=str, encoding="cp1256")
-    # END SOLUTION
 
 
-# %%
-try:
-    legacy = read_legacy()
-except NotImplementedError:
+def read_billing() -> pd.DataFrame:
+    """Both billing files as text, read as in FN-101: the legacy export with its code page named,
+    and the partner file repaired by undoing the wrong decode (encode back to cp1256, decode as UTF-8)."""
     legacy = pd.read_csv(TEXT / "billing_legacy.csv", dtype=str, encoding="cp1256")
-print(legacy.head(3).to_string(index=False))
-M.check(legacy.customer_name.str.contains("[؀-ۿ]", regex=True).all(), f"{len(legacy):,} accounts, every name in Arabic letters")
+    partner = pd.read_csv(TEXT / "billing_partner.csv", dtype=str, encoding="utf-8")
 
-# %% [markdown]
-# ## 2 · Repair the partner file that was decoded twice (5')
-#
-# The partner file is valid UTF-8, but its names look like `ظپظ„ط§ظ†`. Someone read UTF-8 bytes as Windows-1256 and
-# saved the result as UTF-8 again. Undo the wrong step: encode the text back to Windows-1256 bytes, then decode those
-# bytes as UTF-8.
-#
-# ✏️ **Exercise** · Write `repair(s)`: the repaired text, or `s` unchanged when it does not round-trip.
-
-# %%
-partner = pd.read_csv(TEXT / "billing_partner.csv", dtype=str, encoding="utf-8")
-print(partner.head(2).to_string(index=False))
-
-
-def repair(s: str) -> str:
-    # BEGIN SOLUTION
-    try:
-        return s.encode("cp1256").decode("utf-8")
-    except (UnicodeEncodeError, UnicodeDecodeError):
-        return s
-    # END SOLUTION
-
-
-# %%
-try:
-    fixed = partner.map(repair)
-except NotImplementedError:
-    def _r(s):
+    def undo(s: str) -> str:
         try:
             return s.encode("cp1256").decode("utf-8")
         except (UnicodeEncodeError, UnicodeDecodeError):
             return s
-    fixed = partner.map(_r)
-print(fixed.head(2).to_string(index=False))
-M.check(not fixed.customer_name.str.contains("ط§|ظ„", regex=True).any(), f"{len(fixed)} partner names repaired")
-billing = pd.concat([legacy, fixed], ignore_index=True)
+
+    return pd.concat([legacy, partner.map(undo)], ignore_index=True)
+
 
 # %% [markdown]
-# ## 3 · A normalisation function, rule by rule (8')
+# ## 1 · Load the three files with the readers given (3')
+#
+# Run the cell and read the first rows of each table. Before you go on, say the grain of each table in one sentence
+# (Day 1): what does one row of `billing` mean, and one row of `crm`?
+
+# %%
+billing = read_billing()
+print(billing.head(3).to_string(index=False))
+print(crm.head(3).to_string(index=False))
+M.check(len(billing) == 1800 and billing.customer_name.str.contains("[؀-ۿ]", regex=True).all(),
+        f"{len(billing):,} billing accounts and {len(crm):,} CRM customers, every name in Arabic letters")
+
+# %% [markdown]
+# ## 2 · Exact text, and the characters of a near miss (5')
+#
+# SQL's `=` and a pandas merge call two texts equal only when every character is the same. Count the accounts whose
+# name and mobile equal a CRM customer's name and phone exactly. Then take one account that the truth file links to a
+# customer whose name looks almost the same, and find the first character where the two names differ.
+#
+# ✏️ **Exercise** · Write `first_difference(a, b)`: the position of the first character that differs, and that
+# character in each text written as its code point and Unicode name, e.g. `U+0625 ARABIC LETTER ALEF WITH HAMZA BELOW`.
+
+# %%
+exact = billing.merge(crm, left_on=["customer_name", "mobile"], right_on=["name_ar", "phone"])
+print(f"exact matches: {exact.account_no.nunique():,} of {len(billing):,}")
+
+
+def first_difference(a: str, b: str):
+    # BEGIN SOLUTION
+    def cp(ch):
+        return f"U+{ord(ch):04X} {unicodedata.name(ch, '?')}"
+    for i, (x, y) in enumerate(zip(a, b)):
+        if x != y:
+            return i, cp(x), cp(y)
+    i = min(len(a), len(b))
+    return i, cp(a[i]) if i < len(a) else "end of text", cp(b[i]) if i < len(b) else "end of text"
+    # END SOLUTION
+
+
+# %%
+pair = (billing.merge(truth, on="account_no").merge(crm[["customer_id", "name_ar"]], on="customer_id")
+        .query("account_no == 'B700006'").iloc[0])
+print("billing:", pair.customer_name, "| CRM:", pair.name_ar)
+try:
+    pos, in_billing, in_crm = first_difference(pair.customer_name, pair.name_ar)
+    print(f"position {pos}: billing has {in_billing}; CRM has {in_crm}")
+    ok = (pos, in_crm) == (0, "U+0625 ARABIC LETTER ALEF WITH HAMZA BELOW")
+except NotImplementedError:
+    ok = False
+M.check(exact.account_no.nunique() == M.reference("d4_2_keys")["exact"] and ok,
+        "630 exact matches, and the near miss differs in its first character: a hamza below the alef")
+
+# %% [markdown]
+# 🔍 Try `first_difference` on two more pairs, e.g. accounts `B700005` and `B700011`. Which rule would each need?
+
+# %% [markdown]
+# ## 3 · A normalisation function, rule by rule (7')
 #
 # | Rule | What it does | Example |
 # |---|---|---|
@@ -175,7 +181,7 @@ except NotImplementedError:
 M.check(ok and ok_phone, "every rule passes its example; phones in three forms become one")
 
 # %% [markdown]
-# ## 4 · Match rates before and after (8')
+# ## 4 · Match rates after each rule, checked against the truth (6')
 #
 # A billing account matches when exactly one CRM customer has the same name key and the same phone key. Measure the
 # match rate with no rule, with the phone rule, and then adding each name rule in turn. Check the matches against
@@ -219,6 +225,55 @@ M.check(rates.match_pct.iloc[0] < 40 and rates.match_pct.iloc[-1] > 95 and (rate
 # 🔍 Which single rule adds the most matches? Why that one in this data?
 
 # %% [markdown]
+# ## 5 · Keys as columns, joined in SQL (4')
+#
+# Normalise once, when the data is loaded: each table gets a `name_key` and a `phone_key` column beside the name and
+# phone as written. Then SQL joins on the keys like on any key of Day 1, and the cardinality rule is one `HAVING`.
+#
+# ✏️ **Exercise** · Write `sql_one_candidate(con)`: one SQL query over `billing_k` and `crm_k` that returns the number
+# of accounts with exactly one CRM customer on both keys.
+
+# %%
+try:
+    billing_k = billing.assign(name_key=billing.customer_name.map(norm_name), phone_key=billing.mobile.map(norm_phone))
+    crm_k = crm.assign(name_key=crm.name_ar.map(norm_name), phone_key=crm.phone.map(norm_phone))
+except NotImplementedError:  # step 3 not written yet: the keys that the reference rules give
+    ref = M.reference("d4_2_key_columns")
+    billing_k = billing.merge(ref[ref.side == "billing"].drop(columns="side").rename(columns={"id": "account_no"}),
+                              on="account_no")
+    crm_k = crm.merge(ref[ref.side == "crm"].drop(columns="side").rename(columns={"id": "customer_id"}),
+                      on="customer_id")
+con = duckdb.connect()
+con.register("billing_k", billing_k)
+con.register("crm_k", crm_k)
+
+
+def sql_one_candidate(con) -> int:
+    # BEGIN SOLUTION
+    return con.execute("""
+        SELECT count(*) FROM (
+            SELECT b.account_no
+            FROM billing_k AS b
+            JOIN crm_k AS c USING (name_key, phone_key)
+            GROUP BY b.account_no
+            HAVING count(*) = 1)""").fetchone()[0]
+    # END SOLUTION
+
+
+# %%
+keys = M.reference("d4_2_keys")
+name_only = con.execute("SELECT count(*) FROM billing_k JOIN crm_k USING (name_key)").fetchone()[0]
+print(f"a join on the name key alone returns {name_only:,} rows for {len(billing):,} accounts "
+      f"({crm_k.name_key.nunique()} distinct name keys among {len(crm_k):,} customers)")
+try:
+    n = sql_one_candidate(con)
+except NotImplementedError:
+    n = keys["one_candidate"]
+print(f"name and phone keys: {n:,} accounts with exactly one candidate")
+M.check(n == keys["one_candidate"] == rates.matched.iloc[-1] and name_only == keys["name_only_rows"],
+        "SQL and pandas agree on 1,780 accounts; the name alone fans out to hundreds of candidates per account")
+
+# %% [markdown]
 # ## ✱ Stretch · The records that still do not match
 
 # %%
@@ -242,9 +297,10 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. A file fails to open as UTF-8. Is it broken?
-#    <details><summary>Answer</summary>Not necessarily: it may be in another encoding. Windows-1256 and ISO-8859-6 are the
-#    usual legacy ones for Arabic. Ask the producer, or test the candidates on a known name.</details>
+# 1. Two names look the same on screen, but `==` says `False`. How do you find out why?
+#    <details><summary>Answer</summary>Compare them character by character and print the code point of the first
+#    difference: a hamza on the alef, a second space, an elongation mark or a shadda. The difference names the rule you
+#    need.</details>
 # 2. Why not apply every normalisation rule to the stored names?
 #    <details><summary>Answer</summary>The rules make a matching key; they also lose information (ة and ه are different
 #    letters). Keep the original and store the key beside it.</details>

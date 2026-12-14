@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 3 cleaned what came from inside Mirsal Express. Today is the boundary: files that go to partners, files that come from a legacy system in another encoding, another calendar and another clock, and a daily batch that must be stopped before it reaches the database. The capstone brief comes at the end of the day.</p></aside>
+  <aside class="notes"><p>Day 3 cleaned what came from inside Mirsal Express. Today is the boundary: files that go to partners, names that must match across systems, another calendar and another clock, and a daily batch that must be stopped before it reaches the database. The capstone brief comes at the end of the day.</p></aside>
 </section>
 
 <section class="slide" id="review-day-3" data-lo="LO3">
@@ -74,6 +74,19 @@
   <aside class="notes"><p>From the Lab 4.1 stretch. The column layout puts similar values together, and dictionary encoding stores a hub code once per column chunk. zstd is a good default for an archive that is written once and read often; snappy is pyarrow's default because it is fast to write.</p></aside>
 </section>
 
+<section class="slide" id="columns-read" data-lo="LO6">
+  <div class="kicker">Reading part of a file</div>
+  <h2>A query that needs two columns reads two: 7% of the Parquet file</h2>
+  <table class="t small">
+    <tr><th>Question: fees by hub</th><th class="num">Bytes read</th></tr>
+    <tr><td>Parquet, columns <code>hub_id</code> and <code>fee_sar</code></td><td class="num">42.1 KB</td></tr>
+    <tr><td>Parquet, all 13 columns</td><td class="num">594.0 KB</td></tr>
+    <tr><td>CSV, any question</td><td class="num">2,017.6 KB, every byte parsed</td></tr>
+  </table>
+  <p class="small mt-s">Most analysis questions touch a few columns. A columnar file lets the reader skip the rest.</p>
+  <aside class="notes"><p>Sizes from the footer of the Lab 4.1 Parquet file (600.6 KB on disk): pyarrow's ParquetFile metadata gives each column chunk's compressed size; hub_id is 6.4 KB and fee_sar 35.7 KB. pd.read_parquet(path, columns=[...]) and DuckDB both read only those chunks. A CSV reader must scan every line to find the two fields. Partitions and row-group statistics, which skip rows as well as columns, belong to the data engineering courses.</p></aside>
+</section>
+
 <section class="slide" id="recommend" data-lo="LO6">
   <div class="kicker">The recommendation</div>
   <h2>Choose by the reader, not by habit</h2>
@@ -110,32 +123,42 @@
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="bytes-not-text" data-lo="LO4">
-  <div class="kicker">A file is bytes</div>
-  <h2>The same name is different bytes in each encoding</h2>
+<section class="slide" id="recall-decoding" data-lo="LO4">
+  <div class="kicker">Recall from FN-101</div>
+  <h2>The files are already decoded: the problem today starts after that</h2>
   <table class="t small">
-    <tr><th>Encoding</th><th>Bytes of علان</th></tr>
-    <tr><td>Windows-1256 (<code>cp1256</code>)</td><td><code>da e1 c7 e4</code>: one byte per letter</td></tr>
-    <tr class="hl"><td>UTF-8</td><td><code>d8 b9 d9 84 d8 a7 d9 86</code>: two bytes per Arabic letter</td></tr>
+    <tr><th>File</th><th>As it arrives</th><th>Read with (FN-101)</th></tr>
+    <tr><td>CRM customers</td><td>UTF-8</td><td><code>encoding="utf-8"</code></td></tr>
+    <tr><td>legacy billing export</td><td>Windows-1256</td><td><code>encoding="cp1256"</code></td></tr>
+    <tr><td>partner billing file</td><td>UTF-8, decoded twice</td><td><code>s.encode("cp1256").decode("utf-8")</code></td></tr>
   </table>
-  <ul class="bullets small mt-s">
-    <li>The legacy billing export is in Windows-1256; read as UTF-8, it fails at the first Arabic byte</li>
-    <li>The encoding is not in a CSV file. Ask the producer, or test candidates on a word you know</li>
-  </ul>
-  <aside class="notes"><p>Run the encode calls live: "علان".encode("cp1256") and .encode("utf-8"). Source: the Python codecs documentation lists cp1256 and iso8859_6 as the Arabic legacy encodings. The failure in Lab 4.2 step 1 is a UnicodeDecodeError, which is the good case: the bad case is the next slide, where nothing fails.</p></aside>
+  <p class="small mt-s">Lab 4.2's first cell does all three. The names are now correct Arabic text, and most still do not match.</p>
+  <aside class="notes"><p>This is a recall, not a lesson. Bytes, code pages and undoing a double decode are taught in FN-101 (text, bytes and encodings); if someone is unsure, send them there after the session. Today's question is different: two correct texts that mean the same name, and a computer that says they are different. Spend under a minute here.</p></aside>
 </section>
 
-<section class="slide" id="decoded-twice" data-lo="LO4">
-  <div class="kicker">Text decoded twice</div>
-  <h2>Names that look like nonsense were read in the wrong encoding and saved again</h2>
-  <p class="lead"><span dir="rtl">ط¹ظ„ط§ظ†</span> in the partner file is <span dir="rtl">علان</span>.</p>
-  <div class="flow">
-    <div class="step c-teal"><b>1 · UTF-8 bytes</b><code>d8 b9 d9 84 …</code> for علان</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-coral frag" data-frag="b"><b>2 · Read as cp1256</b>each byte becomes a letter: ط¹ ظ„ …</div>
-    <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Saved as UTF-8</b>valid text, wrong letters</div>
+<section class="slide" id="exact-text" data-lo="LO4">
+  <div class="kicker">Measured in Lab 4.2</div>
+  <h2>Exact text links 630 of 1,800 billing accounts: 35.0%</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">1,800</div><div class="lbl">billing accounts, legacy and partner</div></div>
+    <div class="stat"><div class="big">630</div><div class="lbl">equal to a CRM name and phone, character for character</div></div>
+    <div class="stat"><div class="big">1,780</div><div class="lbl">are in the CRM, by the truth file</div></div>
   </div>
-  <div class="callout tip mt frag"><b>Takeaway.</b> Undo the wrong step: <code>s.encode("cp1256").decode("utf-8")</code>. Nothing raised an error at any step.</div>
-  <aside class="notes"><p>Press once per step. The tell is the repeated ظ and ط: in cp1256 they are the bytes d8 and d9 that begin every Arabic letter in UTF-8. The partner file in Lab 4.2 is like this; every name repairs with the one line. The repair function returns the text unchanged when it does not round-trip, so it is safe on text that was right.</p></aside>
+  <p class="small mt">SQL's <code>=</code> and a pandas merge compare text character by character. One different character makes a different name.</p>
+  <aside class="notes"><p>Numbers from the Lab 4.2 solution. The 1,780 is what the full rule set reaches, all of them right; the 20 left are mostly accounts recorded under a different family name, which no spelling rule should match. Ask the room what they would see on screen for the 1,150 accounts that fail: names that look the same. That is the next slide.</p></aside>
+</section>
+
+<section class="slide" id="code-points" data-lo="LO4">
+  <div class="kicker">Look at the characters</div>
+  <h2>Two names that look alike differ in one code point</h2>
+  <table class="t small">
+    <tr><th></th><th>Name</th><th>First character</th></tr>
+    <tr><td>billing, account B700006</td><td class="ar">افلان فلان الفلاني</td><td><code>U+0627</code> ARABIC LETTER ALEF</td></tr>
+    <tr class="hl"><td>CRM, the same customer</td><td class="ar">إفلان فلان الفلاني</td><td><code>U+0625</code> ALEF WITH HAMZA BELOW</td></tr>
+  </table>
+  <pre class="code s mt-s" data-file="python"><code class="language-python">[f"U+{ord(ch):04X}" for ch in name]</code></pre>
+  <div class="callout tip mt-s"><b>Method.</b> Print the code points of a near miss. The first difference names the rule you need.</div>
+  <aside class="notes"><p>A code point is the number Unicode gives a character. Other near misses in the lab: a second space (U+0020 twice), an elongation mark (U+0640, tatweel), a shadda (U+0651), ta marbuta U+0629 against ha U+0647. Lab 4.2 step 2 writes first_difference, which returns the position and both code points with their Unicode names. Source: the Unicode Arabic code chart and the unicodedata documentation.</p></aside>
 </section>
 
 <section class="slide" id="letter-variants" data-lo="LO4">
@@ -168,6 +191,17 @@
   <aside class="notes"><p>Full table from Lab 4.2: no rule 630; phone 1,114; spaces 1,240; diacritics 1,281; tatweel 1,472; alef 1,653; ya_ta 1,753; abd 1,780. The phone rule adds the most, 484 accounts, because billing writes +966 and the CRM writes 05. Every match was correct; a rule that merged two customers would show matched above correct.</p></aside>
 </section>
 
+<section class="slide" id="name-not-a-key" data-lo="LO1 LO4">
+  <div class="kicker">Day 1's keys, again</div>
+  <h2>A name alone is not a key: 4,000 customers share 65 name keys</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">897,532</div><div class="lbl">rows from a join on the name key alone, for 1,800 accounts</div></div>
+    <div class="stat"><div class="big">1,780</div><div class="lbl">accounts with exactly one candidate on name and phone</div></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Matching on the name only: each account fans out to hundreds of customers, as on Day 1.</div>
+  <aside class="notes"><p>From Lab 4.2 step 5. The synthetic names are placeholders built on two words, so collisions are extreme here; real names collide too, and more often after normalisation, because the rules remove differences. The rule of the lab is the cardinality rule of Day 1: a match is a join, and an account is linked only when exactly one customer fits on both keys. Ask how many candidates per account the name-only join gives on average: about 500.</p></aside>
+</section>
+
 <section class="slide" id="key-not-value" data-lo="LO4">
   <div class="kicker">Where the rules go</div>
   <h2>Normalise into a matching key; keep the name as it was written</h2>
@@ -178,6 +212,21 @@ crm["phone_key"]     = crm.phone.map(norm_phone)
 pairs = billing.merge(crm, on=["name_key", "phone_key"])</code></pre>
   <div class="callout warn mt"><b>What goes wrong.</b> Writing the key over the name: a letter is lost for good, and the customer's letter arrives addressed as فلانه.</div>
   <aside class="notes"><p>Shortened from the lab's match function, which also keeps only accounts with exactly one CRM match. The name and phone are personal data under the PDPL; the keys are too. In the capstone, both are replaced by a pseudonymous id in every published table.</p></aside>
+</section>
+
+<section class="slide" id="keys-in-sql" data-lo="LO2 LO4">
+  <div class="kicker">In SQL</div>
+  <h2>Store the keys as columns; then SQL joins them like any other key</h2>
+  <pre class="code s" data-file="Lab 4.2 · step 5"><code class="language-sql">SELECT b.account_no
+FROM billing_k AS b
+JOIN crm_k AS c USING (name_key, phone_key)
+GROUP BY b.account_no
+HAVING count(*) = 1;      -- 1,780 accounts</code></pre>
+  <ul class="bullets small mt-s">
+    <li>Normalise once, when the data is loaded, not inside every query</li>
+    <li>Use the same function on both sides, or the keys never compare</li>
+  </ul>
+  <aside class="notes"><p>The lab registers the two dataframes with DuckDB and runs this query; it agrees with the pandas count of step 4. HAVING count(*) = 1 is the Day 1 grouping rule applied to a match: an account with two candidates is not linked, it goes to a person. A function applied in one query and forgotten in another is the usual cause of two reports that disagree on the same customers.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO4">
@@ -388,7 +437,7 @@ delivered_day = riyadh.dt.date</code></pre>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Choose a format by its reader</h4><p class="small mb0">Parquet for analysis, CSV with a dictionary for partners, JSON Lines for feeds; measure before you claim.</p></div>
-    <div class="card c-coral"><h4>Bytes, letters, calendars, clocks</h4><p class="small mb0">Name the encoding; match on a normalised key; convert Hijri with the official tables and UTC with the zone.</p></div>
+    <div class="card c-coral"><h4>Keys, calendars, clocks</h4><p class="small mb0">Match on normalised keys with one candidate; convert Hijri with the official tables and UTC with the zone.</p></div>
     <div class="card c-purple"><h4>Stop a bad batch at the door</h4><p class="small mb0">Declared rules, run lazily, and a reject-or-quarantine decision written before the batch arrives.</p></div>
   </div>
   <aside class="notes"><p>Ask each participant to name the defect of the four days they would most likely have missed at work. Keep the answers: they make good capstone questions for the assessor.</p></aside>

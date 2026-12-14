@@ -10,7 +10,7 @@
     "ar": "لغة SQL ومعالجة البيانات وتجهيزها"
   },
   "tagline": "Answer operations questions from data with tested SQL and clean dataframes, and show that every answer is right",
-  "description": "Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, legacy Arabic encodings, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.",
+  "description": "Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, Arabic names normalised into matching keys, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.",
   "track": "foundations",
   "level": 100,
   "badge": {
@@ -47,7 +47,7 @@
     },
     {
       "id": "LO4",
-      "text": "Apply Arabic text normalisation and encoding repair so that names and addresses match across sources, given customer records in UTF-8 and a legacy code page, with letter variants, diacritics and Arabic-Indic digits",
+      "text": "Apply Arabic text normalisation into matching keys, kept beside the written values, so that billing accounts and CRM customers match one to one, given names and phone numbers with letter variants, diacritics, elongation and Arabic-Indic digits",
       "level": "Applied",
       "evidence": "a match-rate table before and after normalisation, with the rules applied"
     },
@@ -619,12 +619,12 @@
           }
         },
         {
-          "title": "Encodings and Arabic text",
-          "summary": "Text is bytes plus an encoding; Arabic names match only after the encoding and the spelling are repaired",
+          "title": "Arabic names as matching keys",
+          "summary": "Correct text still fails an equality test: find the character that differs, build normalised keys beside the written values, and join on name and phone, accepting exactly one candidate",
           "outcomes": [
-            "Decode a file with its real code page",
-            "Repair text that was decoded twice",
-            "Normalise Arabic letters, marks and digits and measure match rates"
+            "Explain from their characters why two spellings of one name are not equal in SQL or a dataframe",
+            "Normalise Arabic letters, marks, elongation and digits into keys kept beside the written values",
+            "Join on the keys in SQL, accept exactly one candidate per account and check the matches"
           ],
           "lo": [
             "LO4"
@@ -633,24 +633,28 @@
             "id": "4.2",
             "title": "Names that match",
             "minutes": 25,
-            "summary": "Read the legacy billing export in its Windows Arabic code page, repair a partner file that was decoded twice, normalise letter variants, diacritics, elongation and digits, and measure the match rate with the CRM before and after.",
+            "summary": "Count the billing accounts that match the CRM on exact text, find the character behind a near miss, normalise names and phones rule by rule, measure the match rate against the truth after each rule, and join on the keys in SQL with exactly one candidate per account.",
             "href": "D4_2_arabic_text.ipynb",
             "steps": [
               {
-                "text": "Read the legacy export in its code page",
-                "minutes": 4
+                "text": "Load the three files with the readers given",
+                "minutes": 3
               },
               {
-                "text": "Repair the partner file that was decoded twice",
+                "text": "Exact text, and the characters of a near miss",
                 "minutes": 5
               },
               {
                 "text": "A normalisation function, rule by rule",
-                "minutes": 8
+                "minutes": 7
               },
               {
-                "text": "Match rates before and after",
-                "minutes": 8
+                "text": "Match rates after each rule, checked against the truth",
+                "minutes": 6
+              },
+              {
+                "text": "Keys as columns, joined in SQL",
+                "minutes": 4
               }
             ],
             "stretch": "Read the records that still do not match"

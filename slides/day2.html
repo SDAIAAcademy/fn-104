@@ -210,6 +210,26 @@ FROM grid g LEFT JOIN daily d USING (dest_hub, day);</code></pre>
   <aside class="notes"><p>From Lab 2.2 step 3. A RANGE frame counts by the value of the ORDER BY column (here, days). avg over a RANGE frame still divides by the six rows it finds, so the stretch sums and divides by 7. Source: DuckDB documentation on window frames.</p></aside>
 </section>
 
+<section class="slide" id="running-total" data-lo="LO2">
+  <div class="kicker">Running totals</div>
+  <h2>A running total is a SUM from the first row; by default, tied rows share one value</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="sql"><code class="language-sql">sum(cod_sar) OVER (
+  PARTITION BY courier_id
+  ORDER BY day)          -- frame not written
+AS to_date</code></pre>
+    <table class="t small">
+      <tr><th>day</th><th class="num">cod_sar</th><th class="num">default</th><th class="num">ROWS</th></tr>
+      <tr><td>1 Oct</td><td class="num">50</td><td class="num">50</td><td class="num">50</td></tr>
+      <tr class="hl"><td>2 Oct</td><td class="num">30</td><td class="num">100</td><td class="num">80</td></tr>
+      <tr class="hl"><td>2 Oct</td><td class="num">20</td><td class="num">100</td><td class="num">100</td></tr>
+      <tr><td>3 Oct</td><td class="num">40</td><td class="num">140</td><td class="num">140</td></tr>
+    </table>
+  </div>
+  <div class="callout tip mt"><b>Rule.</b> Write the frame (<code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>) and order by something unique.</div>
+  <aside class="notes"><p>Four rows for illustration, not lab output. With ORDER BY and no frame, SQL uses RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW: every row with the same day is a peer, so both 2 October rows show the total to the end of that day. With ROWS each row adds itself, but which 2 October row comes first is arbitrary unless the ORDER BY breaks the tie (Session 1's rule). Source: DuckDB documentation on window frames. Data engineering courses later use running totals on large tables; they rely on this slide.</p></aside>
+</section>
+
 <section class="slide" id="checkpoint-2" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
   <h2>What does this moving average cover?</h2>
