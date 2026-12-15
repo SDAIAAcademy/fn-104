@@ -209,4 +209,4 @@ An analysis-ready dataset and a ten-question operations brief for a new syntheti
 
 SDAIA Academy · Data & AI Foundations Track · SQL and Data Wrangling
 
-Course version 2027.2.0 · engine 1.0.3 · built 2026-12-15 · commit d664f95
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit d664f95
