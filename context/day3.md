@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -25,7 +25,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 *Review of Day 2*
 
-**Question:** The hub performance lead's "three slowest routes per hub" shows a different third route for Jeddah North on two runs of the same query over the same data. What is the most likely cause?
+**Question:** The hub performance lead's "three slowest routes per hub" shows a different third route for City C3 North on two runs of the same query over the same data. What is the most likely cause?
 
 - A. A shipment was added between the runs
 - B. A tie ranked with row_number and no tie-breaker
@@ -244,7 +244,7 @@ latest = (df.sort_values(["shipment_id", "updated_at"])
 
 - A. Derive the hub from the route, and log 279 values changed
 - B. Drop the 279 rows, and log 279 dropped
-- C. Fill with the most frequent hub, Riyadh North
+- C. Fill with the most frequent hub, City C5 North
 - D. Leave them empty; analysts can skip them
 
 #### [day3#lab-3-2] Duplicates, gaps and the cleaning log
@@ -277,8 +277,8 @@ Resolve duplicate shipments (overlapping exports and status history), choose a t
 
 | Hub | 2026-08 volume | 2026-08 on-time % | ... |
 | --- | --- | --- | --- |
-| Riyadh North | 1119 | 93.8 | ... |
-| Riyadh-South | 912 | 91.8 | ... |
+| City C5 North | 1119 | 93.8 | ... |
+| City C5-South | 912 | 91.8 | ... |
 
 - The lead's sheet has **nine value columns**: three months times three indicators
 - Each column name holds two variables: the **month** and the **indicator**
@@ -296,8 +296,8 @@ long[["month", "indicator"]] = long["column"].str.split(" ", n=1, expand=True)
 
 | hub_name | month | indicator | value |
 | --- | --- | --- | --- |
-| Riyadh North | 2026-08 | volume | 1119 |
-| Riyadh-South | 2026-08 | volume | 912 |
+| City C5 North | 2026-08 | volume | 1119 |
+| City C5-South | 2026-08 | volume | 912 |
 
 8 hubs, 3 months, 3 indicators: 72 rows, one per observation.
 
@@ -307,8 +307,8 @@ long[["month", "indicator"]] = long["column"].str.split(" ", n=1, expand=True)
 
 | Sheet | System |
 | --- | --- |
-| Riyadh-South | Riyadh South |
-| Jeddah South | Jeddah South |
+| City C5-South | City C5 South |
+| City C3 South | City C3 South |
 
 - A join on the name silently loses both hubs
 - Build a **key**: lower case, hyphens as spaces, one space between words
@@ -343,11 +343,11 @@ assert len(j) == len(sheet) == len(system)
 - `indicator` marks rows found on one side only: lost rows caught
 - The row-count assertion states the grain you expect
 
-#### [day3#dammam-september] 23 of 24 volumes agree; Dammam's September is 100 too many
+#### [day3#dammam-september] 23 of 24 volumes agree; City C2's September is 100 too many
 
 *Measured in Lab 3.3*
 
-- **755** the sheet, Dammam, September
+- **755** the sheet, City C2, September
 - **655** the system
 - **23 / 24** hub-months that agree exactly
 
@@ -493,4 +493,4 @@ Write one cleaning step (normalise status, keep the latest row, count delivered 
 
 *Tomorrow · Day 4*
 
-The boundary of the system: three file formats measured, a legacy billing file in a Windows Arabic code page, Arabic names that must match, Hijri dates and UTC times, and checks that stop a bad daily batch. The capstone brief comes at the end of the day.
+The boundary of the system: three file formats measured, Arabic names that must match across billing and the CRM, Hijri dates and UTC times, and checks that stop a bad daily batch. The capstone brief comes at the end of the day.

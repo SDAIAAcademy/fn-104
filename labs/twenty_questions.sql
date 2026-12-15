@@ -1,4 +1,4 @@
--- The twenty questions of Mirsal Express's operations team (the head of network operations), Days 1 and 2.
+-- The twenty questions of the operations team of a parcel courier company, the case organisation (the head of network operations), Days 1 and 2.
 --
 -- Write one query under each question, then score the file from labs/:
 --     uv run python _tools/check_twenty.py
@@ -62,7 +62,7 @@
 --          that has a delivered attempt, and 0 where a hub delivered nothing. Columns: dest_hub, day, delivered.
 
 
--- Q16 [2.2] The seven-day moving average of Tabuk's (H08) deliveries over the days of Q15: each day with the six
+-- Q16 [2.2] The seven-day moving average of City C6's (H08) deliveries over the days of Q15: each day with the six
 --          calendar days before it (fewer at the start), two decimals. Columns: day, avg7.
 
 

@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.1.0"
+version: "2027.2.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-104/index.html"
@@ -15,7 +15,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 26 hours · Lev
 
 Answer operations questions from data with tested SQL and clean dataframes, and show that every answer is right
 
-Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, legacy Arabic encodings, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.
+Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, Arabic names normalised into matching keys, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.
 
 **Who it is for:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
 
@@ -23,7 +23,7 @@ Participants answer questions from data and show the answers are right. The case
 
 ## The case study
 
-**Mirsal Express.** Mirsal Express is a fictional courier company with eight hubs in six Saudi cities, delivering parcels to homes with prepaid and cash-on-delivery payment. Participants answer its operations team from six synthetic tables (hubs, routes, couriers, customers, shipments and delivery attempts, August to October 2026) and clean its raw exports: monthly dispatch files, a hand-kept hub sheet, a CRM in UTF-8 and a legacy billing file in a Windows Arabic code page, Hijri invoice dates, UTC scan times and daily batches. All data is synthetic and generated with a fixed seed, with planted problems that each lab finds.
+**A parcel courier company.** A fictional courier company with eight hubs in six Saudi cities, delivering parcels to homes with prepaid and cash-on-delivery payment. Participants answer its operations team from six synthetic tables (hubs, routes, couriers, customers, shipments and delivery attempts, August to October 2026) and clean its raw exports: monthly dispatch files, a hand-kept hub sheet, a CRM in UTF-8 and a legacy billing file in a Windows Arabic code page, Hijri invoice dates, UTC scan times and daily batches. All data is synthetic and generated with a fixed seed, with planted problems that each lab finds.
 
 ## The course
 
@@ -111,14 +111,14 @@ Slides: https://sdaiaacademy.github.io/fn-104/slides/day4.md
   - Measure size, read time and types kept
   - Recommend a format for a given use
   - [Lab 4.1: Three formats, measured (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_1_file_formats.ipynb)
-- **Session 2: Encodings and Arabic text**
-  - Decode a file with its real code page
-  - Repair text that was decoded twice
-  - Normalise Arabic letters, marks and digits and measure match rates
+- **Session 2: Arabic names as matching keys**
+  - Explain from their characters why two spellings of one name are not equal in SQL or a dataframe
+  - Normalise Arabic letters, marks, elongation and digits into keys kept beside the written values
+  - Join on the keys in SQL, accept exactly one candidate per account and check the matches
   - [Lab 4.2: Names that match (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb)
 - **Session 3: Dates and time zones**
   - Convert Umm al-Qura Hijri dates to Gregorian and catch impossible ones
-  - Convert UTC timestamps to Riyadh time with a time zone database
+  - Convert UTC timestamps to Saudi time with a time zone database
   - Find the records whose day changes with the conversion
   - [Lab 4.3: One calendar, one clock (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_3_dates_time_zones.ipynb)
 - **Session 4: Checks that stop a bad batch**
@@ -150,7 +150,7 @@ An analysis-ready dataset and a ten-question operations brief for a new syntheti
 - **LO1** Identify the grain and keys of each table and predict the row count of a join before running it, given a six-table courier schema (Awareness) Evidence: a grain sheet and ten join predictions, at least eight correct
 - **LO2** Implement SQL queries with joins, grouping, common table expressions and window functions that answer operational questions, given twenty questions from the courier's operations team (Applied) Evidence: a query file that matches the hidden reference results on at least sixteen
 - **LO3** Prepare an analysis-ready table from raw exports with a dataframe library, handling types, missing values, duplicates, dates and reshaping, given three months of shipment exports with seeded defects (Applied) Evidence: a notebook that reruns from the raw files and a cleaning log that accounts for every dropped or changed row
-- **LO4** Apply Arabic text normalisation and encoding repair so that names and addresses match across sources, given customer records in UTF-8 and a legacy code page, with letter variants, diacritics and Arabic-Indic digits (Applied) Evidence: a match-rate table before and after normalisation, with the rules applied
+- **LO4** Apply Arabic text normalisation into matching keys, kept beside the written values, so that billing accounts and CRM customers match one to one, given names and phone numbers with letter variants, diacritics, elongation and Arabic-Indic digits (Applied) Evidence: a match-rate table before and after normalisation, with the rules applied
 - **LO5** Configure schema and quality checks that reject or quarantine a bad batch with a reason, given a daily file with wrong types, out-of-range timestamps and duplicate keys (Applied) Evidence: a validation run that stops the load and reports each failing rule
 - **LO6** Compare delimited, JSON Lines and columnar formats by size, read speed, types preserved and fitness for exchange, given the same shipment table written in three formats (Awareness) Evidence: a measured comparison table with a recommended format per use
 
@@ -209,4 +209,4 @@ An analysis-ready dataset and a ten-question operations brief for a new syntheti
 
 SDAIA Academy · Data & AI Foundations Track · SQL and Data Wrangling
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 4a034f7
+Course version 2027.2.0 · engine 1.0.3 · built 2026-12-15 · commit d664f95

@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -28,7 +28,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **Day 1 · Query with care.** Grain and keys, NULL, joins that do not double count, grouping in steps.
 - **Day 2 · Windows and checks.** Ranking, change over time, sequences of events, testing queries.
 - **Day 3 · Dataframes.** Types, missing values, duplicates, reshaping, one step in two engines.
-- **Day 4 · The boundary.** File formats, Arabic text and encodings, Hijri dates and time zones, batch checks.
+- **Day 4 · The boundary.** File formats, Arabic names as matching keys, Hijri dates and time zones, batch checks.
 
 > **Day 5 · Capstone.** An analysis-ready dataset and a ten-question operations brief on a new extract, then a live rerun on a batch you have not seen.
 
@@ -42,11 +42,11 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 > **AI policy.** AI off for predictions, first attempts at the query labs and the supervised check. A tutor on Days 3 and 4. In the capstone an assistant may write queries; each one is tested against a known answer.
 
-#### [day1#mirsal-express] Mirsal Express: eight hubs, six cities, every parcel to a door
+#### [day1#courier-case] A parcel courier company: eight hubs, six cities, every parcel to a door
 
 *One case study all week*
 
-A fictional courier company (مرسال إكسبريس). Three months of synthetic data, August to October 2026: 16,987 shipments and 20,185 delivery attempts.
+The case organisation, a fictional courier company (شركة توصيل طرود). Three months of synthetic data, August to October 2026: 16,987 shipments and 20,185 delivery attempts.
 
 - **Head of network operations.** Owns the questions the team needs answered.
 - **Hub performance lead.** Keeps a hand-made sheet and a revenue query.
@@ -118,7 +118,7 @@ uv run jupyter lab
 
 *Keys*
 
-| Kind | What it is | At Mirsal |
+| Kind | What it is | At the courier company |
 | --- | --- | --- |
 | **Primary key** | unique, never NULL; one value per row | `shipment_id` in shipments |
 | **Composite key** | two or more columns that are unique together | a courier and the day a stint began |
@@ -178,7 +178,7 @@ WHERE NOT EXISTS (
 
 - An orphan drops out of an inner join **silently**
 - Check every foreign key once: five links, five counts
-- At Mirsal all five links find their parent: write that down, it is evidence
+- At the courier company all five links find their parent: write that down, it is evidence
 
 #### [day1#minimal-view] Expose only what the analysis needs, and label every table
 
@@ -388,7 +388,7 @@ DuckDB also writes the last two as `SEMI JOIN` and `ANTI JOIN`; other engines us
 
 - **204,121** The lead's total, joined to attempts
 - **168,136** the shipments alone
-- **21%** inflation, worst at Riyadh South
+- **21%** inflation, worst at City C5 South
 
 Every shipment that needed a second or third attempt paid its fee again. The more failures a hub has, the more it is inflated.
 
@@ -534,19 +534,19 @@ GROUP BY s.dest_hub;
 - So the join back to shipments is one to one: no fan-out
 - Run `SELECT count(*) FROM per_shipment` on its own: 16,519
 
-#### [day1#hub-answers] Abha delivers on the first knock three times in four; Riyadh North nearly nine in ten
+#### [day1#hub-answers] City C1 delivers on the first knock three times in four; City C5 North nearly nine in ten
 
 *Measured in Lab 1.4*
 
 | Item | Value |
 | --- | --- |
-| Riyadh North (H01) | 88.3% |
-| Riyadh South (H02) | 83.5% |
-| Jeddah South (H04) | 80.6% |
-| Tabuk (H08) | 76.9% |
-| Abha (H07) | 74.2% |
+| City C5 North (H01) | 88.3% |
+| City C5 South (H02) | 83.5% |
+| City C3 South (H04) | 80.6% |
+| City C6 (H08) | 76.9% |
+| City C1 (H07) | 74.2% |
 
-First-attempt success per hub, five of eight hubs. Abha also takes longest: 2.18 days from creation to delivery on average.
+First-attempt success per hub, five of eight hubs. City C1 also takes longest: 2.18 days from creation to delivery on average.
 
 #### [day1#checkpoint-4] Where does the condition go?
 

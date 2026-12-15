@@ -1,4 +1,4 @@
-# Mirsal Express · November operations brief
+# Parcel courier company · November operations brief
 
 Capstone of the SDAIA Academy course FN-104 SQL and Data Wrangling. All data is synthetic.
 
@@ -13,7 +13,7 @@ Capstone of the SDAIA Academy course FN-104 SQL and Data Wrangling. All data is 
 | 5 | Three slowest routes per hub | | | |
 | 6 | Last full week and the change from the week before | | | |
 | 7 | Failed first attempts by reason | | | |
-| 8 | Cash collected per hub, by Riyadh delivery date | | | |
+| 8 | Cash collected per hub, by delivery date in Saudi time | | | |
 | 9 | Billing accounts matched to CRM customers | | | |
 | 10 | On-time rate per service | | | |
 

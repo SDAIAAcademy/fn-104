@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -77,7 +77,7 @@ FROM route_hours;
 
 Without PARTITION BY the whole table is one partition; without ORDER BY a ranking has nothing to rank by.
 
-#### [day2#route-hours] Jeddah North's routes take from 33 to 43 hours on average
+#### [day2#route-hours] City C3 North's routes take from 33 to 43 hours on average
 
 *Measured in Lab 2.1*
 
@@ -194,7 +194,7 @@ FROM weekly;
 - NULL is the honest change for the first week; 0 would be a claim
 - lag(x, 4) reads four rows back: the same week a month ago
 
-#### [day2#tabuk-weeks] Tabuk's deliveries fell 27% in the week of 5 October, then rose 43%
+#### [day2#tabuk-weeks] City C6's deliveries fell 27% in the week of 5 October, then rose 43%
 
 *Measured in Lab 2.2*
 
@@ -216,7 +216,7 @@ A closed day pushes its deliveries into the next week. A week-on-week chart show
 | 2026-10-09 | 18 |
 
 - GROUP BY makes groups from rows that exist
-- Tabuk has 90 rows in the 91 days from 2 August; 7 October is missing
+- City C6 has 90 rows in the 91 days from 2 August; 7 October is missing
 - Nothing in the result says a day is missing: you must look for it
 
 #### [day2#calendar-spine] A calendar spine gives every hub a row for every day
@@ -239,12 +239,33 @@ FROM grid g LEFT JOIN daily d USING (dest_hub, day);
 
 *Frames*
 
-| Tabuk, 13 October | 7-day average | Days it covers |
+| City C6, 13 October | 7-day average | Days it covers |
 | --- | --- | --- |
 | table with the gap | 12.57 | 6 to 13 October, eight days |
 | calendar spine | 11.14 | 7 to 13 October, seven days with a 0 |
 
 > **Two fixes.** Average over the spine with a ROWS frame, or use `RANGE BETWEEN INTERVAL 6 DAY PRECEDING AND CURRENT ROW` and divide the sum by seven.
+
+#### [day2#running-total] A running total is a SUM from the first row; by default, tied rows share one value
+
+*Running totals*
+
+```sql
+-- file: sql
+sum(cod_sar) OVER (
+  PARTITION BY courier_id
+  ORDER BY day)          -- frame not written
+AS to_date
+```
+
+| day | cod_sar | default | ROWS |
+| --- | --- | --- | --- |
+| 1 Oct | 50 | 50 | 50 |
+| 2 Oct | 30 | 100 | 80 |
+| 2 Oct | 20 | 100 | 100 |
+| 3 Oct | 40 | 140 | 140 |
+
+> **Rule.** Write the frame (`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`) and order by something unique.
 
 #### [day2#checkpoint-2] What does this moving average cover?
 
@@ -261,7 +282,7 @@ FROM grid g LEFT JOIN daily d USING (dest_hub, day);
 
 Lab 2.2 · 25 min
 
-Count deliveries per hub and day, find the day Tabuk has no row, compute a seven-day moving average on a calendar spine, and compute week-on-week change with LAG.
+Count deliveries per hub and day, find the day City C6 has no row, compute a seven-day moving average on a calendar spine, and compute week-on-week change with LAG.
 
 [D2_2_week_on_week.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_2_week_on_week.ipynb)
 
@@ -310,17 +331,17 @@ FROM delivery_attempts a;
 
 A counter written by an application is a claim. A timestamp is closer to the event. Check one against the other before trusting either.
 
-#### [day2#failed-first-by-hub] Abha fails a quarter of its first attempts; Riyadh North under 12 percent
+#### [day2#failed-first-by-hub] City C1 fails a quarter of its first attempts; City C5 North under 12 percent
 
 *Measured in Lab 2.3*
 
 | Item | Value |
 | --- | --- |
-| Abha (H07) | 25.8% |
-| Tabuk (H08) | 23.1% |
-| Jeddah South (H04) | 19.5% |
-| Jeddah North (H03) | 16.9% |
-| Riyadh North (H01) | 11.7% |
+| City C1 (H07) | 25.8% |
+| City C6 (H08) | 23.1% |
+| City C3 South (H04) | 19.5% |
+| City C3 North (H03) | 16.9% |
+| City C5 North (H01) | 11.7% |
 
 2,849 failed first attempts in time order. Counted with `attempt_no = 1` the total is 2,782: every hub is undercounted.
 

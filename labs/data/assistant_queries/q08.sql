@@ -1,4 +1,4 @@
--- Question: what was Tabuk's (H08) seven-day moving average of deliveries on 13 October 2026, counting a day with no delivery as 0?
+-- Question: what was City C6's (H08) seven-day moving average of deliveries on 13 October 2026, counting a day with no delivery as 0?
 WITH daily AS (
   SELECT CAST(a.attempted_at AS DATE) AS day, count(*) AS delivered
   FROM delivery_attempts a JOIN shipments s USING (shipment_id)

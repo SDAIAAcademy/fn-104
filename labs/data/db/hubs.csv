@@ -1,9 +1,9 @@
 hub_id,name_en,name_ar,city,region
-H01,Riyadh North,مركز الرياض الشمالي,Riyadh,Central
-H02,Riyadh South,مركز الرياض الجنوبي,Riyadh,Central
-H03,Jeddah North,مركز جدة الشمالي,Jeddah,Western
-H04,Jeddah South,مركز جدة الجنوبي,Jeddah,Western
-H05,Dammam,مركز الدمام,Dammam,Eastern
-H06,Madinah,مركز المدينة المنورة,Madinah,Western
-H07,Abha,مركز أبها,Abha,Southern
-H08,Tabuk,مركز تبوك,Tabuk,Northern
+H01,City C5 North,مركز مدينة C5 الشمالي,City C5,Central
+H02,City C5 South,مركز مدينة C5 الجنوبي,City C5,Central
+H03,City C3 North,مركز مدينة C3 الشمالي,City C3,Western
+H04,City C3 South,مركز مدينة C3 الجنوبي,City C3,Western
+H05,City C2,مركز مدينة C2,City C2,Eastern
+H06,City C4,مركز مدينة C4,City C4,Western
+H07,City C1,مركز مدينة C1,City C1,Southern
+H08,City C6,مركز مدينة C6,City C6,Northern

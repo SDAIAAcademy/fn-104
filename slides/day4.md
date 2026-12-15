@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -37,7 +37,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 *Today*
 
 - **Session 1 · Choosing a file format**: Delimited, JSON Lines and columnar files differ in size, speed, the types they keep and who can read them
-- **Session 2 · Encodings and Arabic text**: Text is bytes plus an encoding; Arabic names match only after the encoding and the spelling are repaired
+- **Session 2 · Arabic names as matching keys**: Correct text still fails an equality test: find the character that differs, build normalised keys beside the written values, and join on name and phone, accepting exactly one candidate
 - **Session 3 · Dates and time zones**: Convert every date and time to one standard: Gregorian dates and times with their offset
 - **Session 4 · Checks that stop a bad batch**: Declare what a good batch looks like, then reject the batch or quarantine rows, always with a reason
 
@@ -98,6 +98,18 @@ CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone
 
 Even uncompressed, Parquet is less than half the CSV's 2,017.6 KB.
 
+#### [day4#columns-read] A query that needs two columns reads two: 7% of the Parquet file
+
+*Reading part of a file*
+
+| Question: fees by hub | Bytes read |
+| --- | --- |
+| Parquet, columns `hub_id` and `fee_sar` | 42.1 KB |
+| Parquet, all 13 columns | 594.0 KB |
+| CSV, any question | 2,017.6 KB, every byte parsed |
+
+Most analysis questions touch a few columns. A columnar file lets the reader skip the rest.
+
 #### [day4#recommend] Choose by the reader, not by habit
 
 *The recommendation*
@@ -136,39 +148,53 @@ Write the clean shipment table as CSV, JSON Lines and Parquet, measure size on d
 - [ ] A recommended format for each use (4 min)
 - [ ] ✱ Stretch: Compression codecs of the columnar file
 
-### Session 2: Encodings and Arabic text
+### Session 2: Arabic names as matching keys
 
-#### [day4#s2] Encodings and Arabic text
+#### [day4#s2] Arabic names as matching keys
 
 *Session 2*
 
-- Decode a file with its real code page
-- Repair text that was decoded twice
-- Normalise Arabic letters, marks and digits and measure match rates
+- Explain from their characters why two spellings of one name are not equal in SQL or a dataframe
+- Normalise Arabic letters, marks, elongation and digits into keys kept beside the written values
+- Join on the keys in SQL, accept exactly one candidate per account and check the matches
 
-#### [day4#bytes-not-text] The same name is different bytes in each encoding
+#### [day4#recall-decoding] The files are already decoded: the problem today starts after that
 
-*A file is bytes*
+*Recall from FN-101*
 
-| Encoding | Bytes of علان |
-| --- | --- |
-| Windows-1256 (`cp1256`) | `da e1 c7 e4`: one byte per letter |
-| UTF-8 | `d8 b9 d9 84 d8 a7 d9 86`: two bytes per Arabic letter |
+| File | As it arrives | Read with (FN-101) |
+| --- | --- | --- |
+| CRM customers | UTF-8 | `encoding="utf-8"` |
+| legacy billing export | Windows-1256 | `encoding="cp1256"` |
+| partner billing file | UTF-8, decoded twice | `s.encode("cp1256").decode("utf-8")` |
 
-- The legacy billing export is in Windows-1256; read as UTF-8, it fails at the first Arabic byte
-- The encoding is not in a CSV file. Ask the producer, or test candidates on a word you know
+Lab 4.2's first cell does all three. The names are now correct Arabic text, and most still do not match.
 
-#### [day4#decoded-twice] Names that look like nonsense were read in the wrong encoding and saved again
+#### [day4#exact-text] Exact text links 630 of 1,800 billing accounts: 35.0%
 
-*Text decoded twice*
+*Measured in Lab 4.2*
 
-ط¹ظ„ط§ظ† in the partner file is علان.
+- **1,800** billing accounts, legacy and partner
+- **630** equal to a CRM name and phone, character for character
+- **1,170** fail, though the truth file puts every account's customer in the CRM
 
-1. **1 · UTF-8 bytes** `d8 b9 d9 84 …` for علان
-2. **2 · Read as cp1256** each byte becomes a letter: ط¹ ظ„ …
-3. **3 · Saved as UTF-8** valid text, wrong letters
+SQL's `=` and a pandas merge compare text character by character. One different character makes a different name.
 
-> **Takeaway.** Undo the wrong step: `s.encode("cp1256").decode("utf-8")`. Nothing raised an error at any step.
+#### [day4#code-points] Two names that look alike differ in one code point
+
+*Look at the characters*
+
+|  | Name | First character |
+| --- | --- | --- |
+| billing, account B700006 | افلان فلان الفلاني | `U+0627` ARABIC LETTER ALEF |
+| CRM, the same customer | إفلان فلان الفلاني | `U+0625` ALEF WITH HAMZA BELOW |
+
+```python
+# file: python
+[f"U+{ord(ch):04X}" for ch in name]
+```
+
+> **Method.** Print the code points of a near miss. The first difference names the rule you need.
 
 #### [day4#letter-variants] Arabic names vary in ways a computer sees as different text
 
@@ -198,6 +224,15 @@ Write the clean shipment table as CSV, JSON Lines and Parquet, measure size on d
 
 1,800 billing accounts; every match checked against the truth file.
 
+#### [day4#name-not-a-key] A name alone is not a key: 4,000 customers share 65 name keys
+
+*Day 1's keys, again*
+
+- **897,532** rows from a join on the name key alone, for 1,800 accounts
+- **1,780** accounts with exactly one candidate on name and phone
+
+> **What goes wrong.** Matching on the name only: each account fans out to hundreds of customers, as on Day 1.
+
 #### [day4#key-not-value] Normalise into a matching key; keep the name as it was written
 
 *Where the rules go*
@@ -212,6 +247,22 @@ pairs = billing.merge(crm, on=["name_key", "phone_key"])
 ```
 
 > **What goes wrong.** Writing the key over the name: a letter is lost for good, and the customer's letter arrives addressed as فلانه.
+
+#### [day4#keys-in-sql] Store the keys as columns; then SQL joins them like any other key
+
+*In SQL*
+
+```sql
+-- file: Lab 4.2 · step 5
+SELECT b.account_no
+FROM billing_k AS b
+JOIN crm_k AS c USING (name_key, phone_key)
+GROUP BY b.account_no
+HAVING count(*) = 1;      -- 1,780 accounts
+```
+
+- Normalise once, when the data is loaded, not inside every query
+- Use the same function on both sides, or the keys never compare
 
 #### [day4#checkpoint-2] A rule that raised the match rate
 
@@ -228,14 +279,15 @@ pairs = billing.merge(crm, on=["name_key", "phone_key"])
 
 Lab 4.2 · 25 min
 
-Read the legacy billing export in its Windows Arabic code page, repair a partner file that was decoded twice, normalise letter variants, diacritics, elongation and digits, and measure the match rate with the CRM before and after.
+Count the billing accounts that match the CRM on exact text, find the character behind a near miss, normalise names and phones rule by rule, measure the match rate against the truth after each rule, and join on the keys in SQL with exactly one candidate per account.
 
 [D4_2_arabic_text.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb)
 
-- [ ] Read the legacy export in its code page (4 min)
-- [ ] Repair the partner file that was decoded twice (5 min)
-- [ ] A normalisation function, rule by rule (8 min)
-- [ ] Match rates before and after (8 min)
+- [ ] Load the three files with the readers given (3 min)
+- [ ] Exact text, and the characters of a near miss (5 min)
+- [ ] A normalisation function, rule by rule (7 min)
+- [ ] Match rates after each rule, checked against the truth (6 min)
+- [ ] Keys as columns, joined in SQL (4 min)
 - [ ] ✱ Stretch: Read the records that still do not match
 
 ### Session 3: Dates and time zones
@@ -245,7 +297,7 @@ Read the legacy billing export in its Windows Arabic code page, repair a partner
 *Session 3*
 
 - Convert Umm al-Qura Hijri dates to Gregorian and catch impossible ones
-- Convert UTC timestamps to Riyadh time with a time zone database
+- Convert UTC timestamps to Saudi time with a time zone database
 - Find the records whose day changes with the conversion
 
 #### [day4#umm-al-qura] The Umm al-Qura calendar is a table, not a formula
@@ -273,7 +325,7 @@ Hijri(1448, 3, 1).month_length()
 | --- | --- | --- |
 | billing | 1448/02/18 | a Hijri date, no time |
 | tracking app | 2026-08-02T16:56:11Z | UTC: the Z says so |
-| warehouse | 2026-08-02 19:56:11 | Riyadh time, but nothing in the text says so |
+| warehouse | 2026-08-02 19:56:11 | Saudi time, but nothing in the text says so |
 
 A time without an offset is only correct inside the system that wrote it.
 
@@ -282,14 +334,14 @@ A time without an offset is only correct inside the system that wrote it.
 *The method*
 
 ```python
-# file: Lab 4.3 · to_riyadh
+# file: Lab 4.3 · to_saudi
 utc = pd.to_datetime(scans.event_time_utc,
                      format="%Y-%m-%dT%H:%M:%SZ", utc=True)
-riyadh = utc.dt.tz_convert("Asia/Riyadh")
-delivered_day = riyadh.dt.date
+saudi = utc.dt.tz_convert("Asia/Riyadh")
+delivered_day = saudi.dt.date
 ```
 
-- Riyadh is UTC+03:00 all year, but write the zone, not "+3": the zone carries its rules
+- Saudi time is UTC+03:00 all year, but write the zone (`Asia/Riyadh`), not "+3": the zone carries its rules
 - Store and send ISO 8601 with the offset: 2026-08-02T19:56:11+03:00
 
 #### [day4#day-changed] 58 deliveries land on the previous day in UTC; 13 change on-time status
@@ -300,13 +352,13 @@ delivered_day = riyadh.dt.date
 - **13** of them change on-time status
 - **0.5 pt** on-time rate overstated by the UTC day: 89.3% against 88.8%
 
-A delivery in the three hours after midnight, Riyadh time, is the evening before in UTC: the UTC report looks better than the truth.
+A delivery in the three hours after midnight, Saudi time, is the evening before in UTC: the UTC report looks better than the truth.
 
 #### [day4#checkpoint-3] Which day was it delivered?
 
 *Checkpoint*
 
-**Question:** The tracking app records a delivery scan as 2026-10-04T22:30:00Z. The promise was 4 October. For the Riyadh on-time report, when was it delivered, and was it on time?
+**Question:** The tracking app records a delivery scan as 2026-10-04T22:30:00Z. The promise was 4 October. For the on-time report, which uses Saudi time, when was it delivered, and was it on time?
 
 - A. 4 October, on time
 - B. 5 October, late
@@ -317,13 +369,13 @@ A delivery in the three hours after midnight, Riyadh time, is the evening before
 
 Lab 4.3 · 25 min
 
-Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the impossible ones, convert UTC scan times to Riyadh time, and find the shipments whose delivery day changed and what that does to on-time delivery.
+Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the impossible ones, convert UTC scan times to Saudi time, and find the shipments whose delivery day changed and what that does to on-time delivery.
 
 [D4_3_dates_time_zones.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_3_dates_time_zones.ipynb)
 
 - [ ] Convert the Hijri invoice dates (7 min)
 - [ ] Compare them with the shipment dates (4 min)
-- [ ] Convert UTC scans to Riyadh time (5 min)
+- [ ] Convert UTC scans to Saudi time (5 min)
 - [ ] Shipments whose day changed, and on-time delivery (9 min)
 - [ ] ✱ Stretch: Write every timestamp as ISO 8601 with its offset
 
@@ -440,14 +492,14 @@ Declare a schema with type, range, key and reference rules, run it on a good and
 *Day 4 · wrap-up*
 
 - **Choose a format by its reader.** Parquet for analysis, CSV with a dictionary for partners, JSON Lines for feeds; measure before you claim.
-- **Bytes, letters, calendars, clocks.** Name the encoding; match on a normalised key; convert Hijri with the official tables and UTC with the zone.
+- **Keys, calendars, clocks.** Match on normalised keys with one candidate; convert Hijri with the official tables and UTC with the zone.
 - **Stop a bad batch at the door.** Declared rules, run lazily, and a reject-or-quarantine decision written before the batch arrives.
 
 #### [day4#next] The November operations brief, and its live rerun
 
 *Capstone · the brief*
 
-- `uv run python mirsal_data.py --capstone` writes a new extract: other customers, other volumes, other defects
+- `uv run python courier_data.py --capstone` writes a new extract: other customers, other volumes, other defects
 - Ten questions for the head of network operations, a pipeline the integration engineer can rerun, a data dictionary with NDMO classification levels, a cleaning log, the validation report
 - Customer ids pseudonymised in every published table
 - Ten minutes of live rerun on a batch the assessor brings, then five minutes of questions

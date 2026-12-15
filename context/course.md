@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.1.0"
+version: "2027.2.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,18 +12,18 @@ source: "https://sdaiaacademy.github.io/fn-104/"
 
 Answer operations questions from data with tested SQL and clean dataframes, and show that every answer is right
 
-Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, legacy Arabic encodings, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.
+Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, Arabic names normalised into matching keys, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.
 
 - **Audience:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
 - **Prerequisites:** FN-101 Python for Data and AI Work; Writes Python functions that read files and loop over records; Setup: a laptop CPU with uv, or Google Colab. No model, no key, no cloud account. Run 00_setup_check before Day 1 and the pre-work notebook 00_prework; see labs/README.md.
-- **Case study:** Mirsal Express: Mirsal Express is a fictional courier company with eight hubs in six Saudi cities, delivering parcels to homes with prepaid and cash-on-delivery payment. Participants answer its operations team from six synthetic tables (hubs, routes, couriers, customers, shipments and delivery attempts, August to October 2026) and clean its raw exports: monthly dispatch files, a hand-kept hub sheet, a CRM in UTF-8 and a legacy billing file in a Windows Arabic code page, Hijri invoice dates, UTC scan times and daily batches. All data is synthetic and generated with a fixed seed, with planted problems that each lab finds.
+- **Case study:** A parcel courier company: A fictional courier company with eight hubs in six Saudi cities, delivering parcels to homes with prepaid and cash-on-delivery payment. Participants answer its operations team from six synthetic tables (hubs, routes, couriers, customers, shipments and delivery attempts, August to October 2026) and clean its raw exports: monthly dispatch files, a hand-kept hub sheet, a CRM in UTF-8 and a legacy billing file in a Windows Arabic code page, Hijri invoice dates, UTC scan times and daily batches. All data is synthetic and generated with a fixed seed, with planted problems that each lab finds.
 
 ## Outcomes
 
 - LO1 (Awareness): Identify the grain and keys of each table and predict the row count of a join before running it, given a six-table courier schema
 - LO2 (Applied): Implement SQL queries with joins, grouping, common table expressions and window functions that answer operational questions, given twenty questions from the courier's operations team
 - LO3 (Applied): Prepare an analysis-ready table from raw exports with a dataframe library, handling types, missing values, duplicates, dates and reshaping, given three months of shipment exports with seeded defects
-- LO4 (Applied): Apply Arabic text normalisation and encoding repair so that names and addresses match across sources, given customer records in UTF-8 and a legacy code page, with letter variants, diacritics and Arabic-Indic digits
+- LO4 (Applied): Apply Arabic text normalisation into matching keys, kept beside the written values, so that billing accounts and CRM customers match one to one, given names and phone numbers with letter variants, diacritics, elongation and Arabic-Indic digits
 - LO5 (Applied): Configure schema and quality checks that reject or quarantine a bad batch with a reason, given a daily file with wrong types, out-of-range timestamps and duplicate keys
 - LO6 (Awareness): Compare delimited, JSON Lines and columnar formats by size, read speed, types preserved and fitness for exchange, given the same shipment table written in three formats
 
@@ -44,7 +44,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **Day 1 · Query with care.** Grain and keys, NULL, joins that do not double count, grouping in steps.
 - **Day 2 · Windows and checks.** Ranking, change over time, sequences of events, testing queries.
 - **Day 3 · Dataframes.** Types, missing values, duplicates, reshaping, one step in two engines.
-- **Day 4 · The boundary.** File formats, Arabic text and encodings, Hijri dates and time zones, batch checks.
+- **Day 4 · The boundary.** File formats, Arabic names as matching keys, Hijri dates and time zones, batch checks.
 
 > **Day 5 · Capstone.** An analysis-ready dataset and a ten-question operations brief on a new extract, then a live rerun on a batch you have not seen.
 
@@ -58,11 +58,11 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 > **AI policy.** AI off for predictions, first attempts at the query labs and the supervised check. A tutor on Days 3 and 4. In the capstone an assistant may write queries; each one is tested against a known answer.
 
-#### [day1#mirsal-express] Mirsal Express: eight hubs, six cities, every parcel to a door
+#### [day1#courier-case] A parcel courier company: eight hubs, six cities, every parcel to a door
 
 *One case study all week*
 
-A fictional courier company (مرسال إكسبريس). Three months of synthetic data, August to October 2026: 16,987 shipments and 20,185 delivery attempts.
+The case organisation, a fictional courier company (شركة توصيل طرود). Three months of synthetic data, August to October 2026: 16,987 shipments and 20,185 delivery attempts.
 
 - **Head of network operations.** Owns the questions the team needs answered.
 - **Hub performance lead.** Keeps a hand-made sheet and a revenue query.
@@ -134,7 +134,7 @@ uv run jupyter lab
 
 *Keys*
 
-| Kind | What it is | At Mirsal |
+| Kind | What it is | At the courier company |
 | --- | --- | --- |
 | **Primary key** | unique, never NULL; one value per row | `shipment_id` in shipments |
 | **Composite key** | two or more columns that are unique together | a courier and the day a stint began |
@@ -194,7 +194,7 @@ WHERE NOT EXISTS (
 
 - An orphan drops out of an inner join **silently**
 - Check every foreign key once: five links, five counts
-- At Mirsal all five links find their parent: write that down, it is evidence
+- At the courier company all five links find their parent: write that down, it is evidence
 
 #### [day1#minimal-view] Expose only what the analysis needs, and label every table
 
@@ -404,7 +404,7 @@ DuckDB also writes the last two as `SEMI JOIN` and `ANTI JOIN`; other engines us
 
 - **204,121** The lead's total, joined to attempts
 - **168,136** the shipments alone
-- **21%** inflation, worst at Riyadh South
+- **21%** inflation, worst at City C5 South
 
 Every shipment that needed a second or third attempt paid its fee again. The more failures a hub has, the more it is inflated.
 
@@ -550,19 +550,19 @@ GROUP BY s.dest_hub;
 - So the join back to shipments is one to one: no fan-out
 - Run `SELECT count(*) FROM per_shipment` on its own: 16,519
 
-#### [day1#hub-answers] Abha delivers on the first knock three times in four; Riyadh North nearly nine in ten
+#### [day1#hub-answers] City C1 delivers on the first knock three times in four; City C5 North nearly nine in ten
 
 *Measured in Lab 1.4*
 
 | Item | Value |
 | --- | --- |
-| Riyadh North (H01) | 88.3% |
-| Riyadh South (H02) | 83.5% |
-| Jeddah South (H04) | 80.6% |
-| Tabuk (H08) | 76.9% |
-| Abha (H07) | 74.2% |
+| City C5 North (H01) | 88.3% |
+| City C5 South (H02) | 83.5% |
+| City C3 South (H04) | 80.6% |
+| City C6 (H08) | 76.9% |
+| City C1 (H07) | 74.2% |
 
-First-attempt success per hub, five of eight hubs. Abha also takes longest: 2.18 days from creation to delivery on average.
+First-attempt success per hub, five of eight hubs. City C1 also takes longest: 2.18 days from creation to delivery on average.
 
 #### [day1#checkpoint-4] Where does the condition go?
 
@@ -670,7 +670,7 @@ FROM route_hours;
 
 Without PARTITION BY the whole table is one partition; without ORDER BY a ranking has nothing to rank by.
 
-#### [day2#route-hours] Jeddah North's routes take from 33 to 43 hours on average
+#### [day2#route-hours] City C3 North's routes take from 33 to 43 hours on average
 
 *Measured in Lab 2.1*
 
@@ -787,7 +787,7 @@ FROM weekly;
 - NULL is the honest change for the first week; 0 would be a claim
 - lag(x, 4) reads four rows back: the same week a month ago
 
-#### [day2#tabuk-weeks] Tabuk's deliveries fell 27% in the week of 5 October, then rose 43%
+#### [day2#tabuk-weeks] City C6's deliveries fell 27% in the week of 5 October, then rose 43%
 
 *Measured in Lab 2.2*
 
@@ -809,7 +809,7 @@ A closed day pushes its deliveries into the next week. A week-on-week chart show
 | 2026-10-09 | 18 |
 
 - GROUP BY makes groups from rows that exist
-- Tabuk has 90 rows in the 91 days from 2 August; 7 October is missing
+- City C6 has 90 rows in the 91 days from 2 August; 7 October is missing
 - Nothing in the result says a day is missing: you must look for it
 
 #### [day2#calendar-spine] A calendar spine gives every hub a row for every day
@@ -832,12 +832,33 @@ FROM grid g LEFT JOIN daily d USING (dest_hub, day);
 
 *Frames*
 
-| Tabuk, 13 October | 7-day average | Days it covers |
+| City C6, 13 October | 7-day average | Days it covers |
 | --- | --- | --- |
 | table with the gap | 12.57 | 6 to 13 October, eight days |
 | calendar spine | 11.14 | 7 to 13 October, seven days with a 0 |
 
 > **Two fixes.** Average over the spine with a ROWS frame, or use `RANGE BETWEEN INTERVAL 6 DAY PRECEDING AND CURRENT ROW` and divide the sum by seven.
+
+#### [day2#running-total] A running total is a SUM from the first row; by default, tied rows share one value
+
+*Running totals*
+
+```sql
+-- file: sql
+sum(cod_sar) OVER (
+  PARTITION BY courier_id
+  ORDER BY day)          -- frame not written
+AS to_date
+```
+
+| day | cod_sar | default | ROWS |
+| --- | --- | --- | --- |
+| 1 Oct | 50 | 50 | 50 |
+| 2 Oct | 30 | 100 | 80 |
+| 2 Oct | 20 | 100 | 100 |
+| 3 Oct | 40 | 140 | 140 |
+
+> **Rule.** Write the frame (`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`) and order by something unique.
 
 #### [day2#checkpoint-2] What does this moving average cover?
 
@@ -854,7 +875,7 @@ FROM grid g LEFT JOIN daily d USING (dest_hub, day);
 
 Lab 2.2 · 25 min
 
-Count deliveries per hub and day, find the day Tabuk has no row, compute a seven-day moving average on a calendar spine, and compute week-on-week change with LAG.
+Count deliveries per hub and day, find the day City C6 has no row, compute a seven-day moving average on a calendar spine, and compute week-on-week change with LAG.
 
 [D2_2_week_on_week.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_2_week_on_week.ipynb)
 
@@ -903,17 +924,17 @@ FROM delivery_attempts a;
 
 A counter written by an application is a claim. A timestamp is closer to the event. Check one against the other before trusting either.
 
-#### [day2#failed-first-by-hub] Abha fails a quarter of its first attempts; Riyadh North under 12 percent
+#### [day2#failed-first-by-hub] City C1 fails a quarter of its first attempts; City C5 North under 12 percent
 
 *Measured in Lab 2.3*
 
 | Item | Value |
 | --- | --- |
-| Abha (H07) | 25.8% |
-| Tabuk (H08) | 23.1% |
-| Jeddah South (H04) | 19.5% |
-| Jeddah North (H03) | 16.9% |
-| Riyadh North (H01) | 11.7% |
+| City C1 (H07) | 25.8% |
+| City C6 (H08) | 23.1% |
+| City C3 South (H04) | 19.5% |
+| City C3 North (H03) | 16.9% |
+| City C5 North (H01) | 11.7% |
 
 2,849 failed first attempts in time order. Counted with `attempt_no = 1` the total is 2,782: every hub is undercounted.
 
@@ -1108,7 +1129,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 *Review of Day 2*
 
-**Question:** The hub performance lead's "three slowest routes per hub" shows a different third route for Jeddah North on two runs of the same query over the same data. What is the most likely cause?
+**Question:** The hub performance lead's "three slowest routes per hub" shows a different third route for City C3 North on two runs of the same query over the same data. What is the most likely cause?
 
 - A. A shipment was added between the runs
 - B. A tie ranked with row_number and no tie-breaker
@@ -1327,7 +1348,7 @@ latest = (df.sort_values(["shipment_id", "updated_at"])
 
 - A. Derive the hub from the route, and log 279 values changed
 - B. Drop the 279 rows, and log 279 dropped
-- C. Fill with the most frequent hub, Riyadh North
+- C. Fill with the most frequent hub, City C5 North
 - D. Leave them empty; analysts can skip them
 
 #### [day3#lab-3-2] Duplicates, gaps and the cleaning log
@@ -1360,8 +1381,8 @@ Resolve duplicate shipments (overlapping exports and status history), choose a t
 
 | Hub | 2026-08 volume | 2026-08 on-time % | ... |
 | --- | --- | --- | --- |
-| Riyadh North | 1119 | 93.8 | ... |
-| Riyadh-South | 912 | 91.8 | ... |
+| City C5 North | 1119 | 93.8 | ... |
+| City C5-South | 912 | 91.8 | ... |
 
 - The lead's sheet has **nine value columns**: three months times three indicators
 - Each column name holds two variables: the **month** and the **indicator**
@@ -1379,8 +1400,8 @@ long[["month", "indicator"]] = long["column"].str.split(" ", n=1, expand=True)
 
 | hub_name | month | indicator | value |
 | --- | --- | --- | --- |
-| Riyadh North | 2026-08 | volume | 1119 |
-| Riyadh-South | 2026-08 | volume | 912 |
+| City C5 North | 2026-08 | volume | 1119 |
+| City C5-South | 2026-08 | volume | 912 |
 
 8 hubs, 3 months, 3 indicators: 72 rows, one per observation.
 
@@ -1390,8 +1411,8 @@ long[["month", "indicator"]] = long["column"].str.split(" ", n=1, expand=True)
 
 | Sheet | System |
 | --- | --- |
-| Riyadh-South | Riyadh South |
-| Jeddah South | Jeddah South |
+| City C5-South | City C5 South |
+| City C3 South | City C3 South |
 
 - A join on the name silently loses both hubs
 - Build a **key**: lower case, hyphens as spaces, one space between words
@@ -1426,11 +1447,11 @@ assert len(j) == len(sheet) == len(system)
 - `indicator` marks rows found on one side only: lost rows caught
 - The row-count assertion states the grain you expect
 
-#### [day3#dammam-september] 23 of 24 volumes agree; Dammam's September is 100 too many
+#### [day3#dammam-september] 23 of 24 volumes agree; City C2's September is 100 too many
 
 *Measured in Lab 3.3*
 
-- **755** the sheet, Dammam, September
+- **755** the sheet, City C2, September
 - **655** the system
 - **23 / 24** hub-months that agree exactly
 
@@ -1576,7 +1597,7 @@ Write one cleaning step (normalise status, keep the latest row, count delivered 
 
 *Tomorrow · Day 4*
 
-The boundary of the system: three file formats measured, a legacy billing file in a Windows Arabic code page, Arabic names that must match, Hijri dates and UTC times, and checks that stop a bad daily batch. The capstone brief comes at the end of the day.
+The boundary of the system: three file formats measured, Arabic names that must match across billing and the CRM, Hijri dates and UTC times, and checks that stop a bad daily batch. The capstone brief comes at the end of the day.
 
 ## Day 4: Formats, text and validation
 
@@ -1604,7 +1625,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 *Today*
 
 - **Session 1 · Choosing a file format**: Delimited, JSON Lines and columnar files differ in size, speed, the types they keep and who can read them
-- **Session 2 · Encodings and Arabic text**: Text is bytes plus an encoding; Arabic names match only after the encoding and the spelling are repaired
+- **Session 2 · Arabic names as matching keys**: Correct text still fails an equality test: find the character that differs, build normalised keys beside the written values, and join on name and phone, accepting exactly one candidate
 - **Session 3 · Dates and time zones**: Convert every date and time to one standard: Gregorian dates and times with their offset
 - **Session 4 · Checks that stop a bad batch**: Declare what a good batch looks like, then reject the batch or quarantine rows, always with a reason
 
@@ -1665,6 +1686,18 @@ CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone
 
 Even uncompressed, Parquet is less than half the CSV's 2,017.6 KB.
 
+#### [day4#columns-read] A query that needs two columns reads two: 7% of the Parquet file
+
+*Reading part of a file*
+
+| Question: fees by hub | Bytes read |
+| --- | --- |
+| Parquet, columns `hub_id` and `fee_sar` | 42.1 KB |
+| Parquet, all 13 columns | 594.0 KB |
+| CSV, any question | 2,017.6 KB, every byte parsed |
+
+Most analysis questions touch a few columns. A columnar file lets the reader skip the rest.
+
 #### [day4#recommend] Choose by the reader, not by habit
 
 *The recommendation*
@@ -1703,39 +1736,53 @@ Write the clean shipment table as CSV, JSON Lines and Parquet, measure size on d
 - [ ] A recommended format for each use (4 min)
 - [ ] ✱ Stretch: Compression codecs of the columnar file
 
-### Session 2: Encodings and Arabic text
+### Session 2: Arabic names as matching keys
 
-#### [day4#s2] Encodings and Arabic text
+#### [day4#s2] Arabic names as matching keys
 
 *Session 2*
 
-- Decode a file with its real code page
-- Repair text that was decoded twice
-- Normalise Arabic letters, marks and digits and measure match rates
+- Explain from their characters why two spellings of one name are not equal in SQL or a dataframe
+- Normalise Arabic letters, marks, elongation and digits into keys kept beside the written values
+- Join on the keys in SQL, accept exactly one candidate per account and check the matches
 
-#### [day4#bytes-not-text] The same name is different bytes in each encoding
+#### [day4#recall-decoding] The files are already decoded: the problem today starts after that
 
-*A file is bytes*
+*Recall from FN-101*
 
-| Encoding | Bytes of علان |
-| --- | --- |
-| Windows-1256 (`cp1256`) | `da e1 c7 e4`: one byte per letter |
-| UTF-8 | `d8 b9 d9 84 d8 a7 d9 86`: two bytes per Arabic letter |
+| File | As it arrives | Read with (FN-101) |
+| --- | --- | --- |
+| CRM customers | UTF-8 | `encoding="utf-8"` |
+| legacy billing export | Windows-1256 | `encoding="cp1256"` |
+| partner billing file | UTF-8, decoded twice | `s.encode("cp1256").decode("utf-8")` |
 
-- The legacy billing export is in Windows-1256; read as UTF-8, it fails at the first Arabic byte
-- The encoding is not in a CSV file. Ask the producer, or test candidates on a word you know
+Lab 4.2's first cell does all three. The names are now correct Arabic text, and most still do not match.
 
-#### [day4#decoded-twice] Names that look like nonsense were read in the wrong encoding and saved again
+#### [day4#exact-text] Exact text links 630 of 1,800 billing accounts: 35.0%
 
-*Text decoded twice*
+*Measured in Lab 4.2*
 
-ط¹ظ„ط§ظ† in the partner file is علان.
+- **1,800** billing accounts, legacy and partner
+- **630** equal to a CRM name and phone, character for character
+- **1,170** fail, though the truth file puts every account's customer in the CRM
 
-1. **1 · UTF-8 bytes** `d8 b9 d9 84 …` for علان
-2. **2 · Read as cp1256** each byte becomes a letter: ط¹ ظ„ …
-3. **3 · Saved as UTF-8** valid text, wrong letters
+SQL's `=` and a pandas merge compare text character by character. One different character makes a different name.
 
-> **Takeaway.** Undo the wrong step: `s.encode("cp1256").decode("utf-8")`. Nothing raised an error at any step.
+#### [day4#code-points] Two names that look alike differ in one code point
+
+*Look at the characters*
+
+|  | Name | First character |
+| --- | --- | --- |
+| billing, account B700006 | افلان فلان الفلاني | `U+0627` ARABIC LETTER ALEF |
+| CRM, the same customer | إفلان فلان الفلاني | `U+0625` ALEF WITH HAMZA BELOW |
+
+```python
+# file: python
+[f"U+{ord(ch):04X}" for ch in name]
+```
+
+> **Method.** Print the code points of a near miss. The first difference names the rule you need.
 
 #### [day4#letter-variants] Arabic names vary in ways a computer sees as different text
 
@@ -1765,6 +1812,15 @@ Write the clean shipment table as CSV, JSON Lines and Parquet, measure size on d
 
 1,800 billing accounts; every match checked against the truth file.
 
+#### [day4#name-not-a-key] A name alone is not a key: 4,000 customers share 65 name keys
+
+*Day 1's keys, again*
+
+- **897,532** rows from a join on the name key alone, for 1,800 accounts
+- **1,780** accounts with exactly one candidate on name and phone
+
+> **What goes wrong.** Matching on the name only: each account fans out to hundreds of customers, as on Day 1.
+
 #### [day4#key-not-value] Normalise into a matching key; keep the name as it was written
 
 *Where the rules go*
@@ -1779,6 +1835,22 @@ pairs = billing.merge(crm, on=["name_key", "phone_key"])
 ```
 
 > **What goes wrong.** Writing the key over the name: a letter is lost for good, and the customer's letter arrives addressed as فلانه.
+
+#### [day4#keys-in-sql] Store the keys as columns; then SQL joins them like any other key
+
+*In SQL*
+
+```sql
+-- file: Lab 4.2 · step 5
+SELECT b.account_no
+FROM billing_k AS b
+JOIN crm_k AS c USING (name_key, phone_key)
+GROUP BY b.account_no
+HAVING count(*) = 1;      -- 1,780 accounts
+```
+
+- Normalise once, when the data is loaded, not inside every query
+- Use the same function on both sides, or the keys never compare
 
 #### [day4#checkpoint-2] A rule that raised the match rate
 
@@ -1795,14 +1867,15 @@ pairs = billing.merge(crm, on=["name_key", "phone_key"])
 
 Lab 4.2 · 25 min
 
-Read the legacy billing export in its Windows Arabic code page, repair a partner file that was decoded twice, normalise letter variants, diacritics, elongation and digits, and measure the match rate with the CRM before and after.
+Count the billing accounts that match the CRM on exact text, find the character behind a near miss, normalise names and phones rule by rule, measure the match rate against the truth after each rule, and join on the keys in SQL with exactly one candidate per account.
 
 [D4_2_arabic_text.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb)
 
-- [ ] Read the legacy export in its code page (4 min)
-- [ ] Repair the partner file that was decoded twice (5 min)
-- [ ] A normalisation function, rule by rule (8 min)
-- [ ] Match rates before and after (8 min)
+- [ ] Load the three files with the readers given (3 min)
+- [ ] Exact text, and the characters of a near miss (5 min)
+- [ ] A normalisation function, rule by rule (7 min)
+- [ ] Match rates after each rule, checked against the truth (6 min)
+- [ ] Keys as columns, joined in SQL (4 min)
 - [ ] ✱ Stretch: Read the records that still do not match
 
 ### Session 3: Dates and time zones
@@ -1812,7 +1885,7 @@ Read the legacy billing export in its Windows Arabic code page, repair a partner
 *Session 3*
 
 - Convert Umm al-Qura Hijri dates to Gregorian and catch impossible ones
-- Convert UTC timestamps to Riyadh time with a time zone database
+- Convert UTC timestamps to Saudi time with a time zone database
 - Find the records whose day changes with the conversion
 
 #### [day4#umm-al-qura] The Umm al-Qura calendar is a table, not a formula
@@ -1840,7 +1913,7 @@ Hijri(1448, 3, 1).month_length()
 | --- | --- | --- |
 | billing | 1448/02/18 | a Hijri date, no time |
 | tracking app | 2026-08-02T16:56:11Z | UTC: the Z says so |
-| warehouse | 2026-08-02 19:56:11 | Riyadh time, but nothing in the text says so |
+| warehouse | 2026-08-02 19:56:11 | Saudi time, but nothing in the text says so |
 
 A time without an offset is only correct inside the system that wrote it.
 
@@ -1849,14 +1922,14 @@ A time without an offset is only correct inside the system that wrote it.
 *The method*
 
 ```python
-# file: Lab 4.3 · to_riyadh
+# file: Lab 4.3 · to_saudi
 utc = pd.to_datetime(scans.event_time_utc,
                      format="%Y-%m-%dT%H:%M:%SZ", utc=True)
-riyadh = utc.dt.tz_convert("Asia/Riyadh")
-delivered_day = riyadh.dt.date
+saudi = utc.dt.tz_convert("Asia/Riyadh")
+delivered_day = saudi.dt.date
 ```
 
-- Riyadh is UTC+03:00 all year, but write the zone, not "+3": the zone carries its rules
+- Saudi time is UTC+03:00 all year, but write the zone (`Asia/Riyadh`), not "+3": the zone carries its rules
 - Store and send ISO 8601 with the offset: 2026-08-02T19:56:11+03:00
 
 #### [day4#day-changed] 58 deliveries land on the previous day in UTC; 13 change on-time status
@@ -1867,13 +1940,13 @@ delivered_day = riyadh.dt.date
 - **13** of them change on-time status
 - **0.5 pt** on-time rate overstated by the UTC day: 89.3% against 88.8%
 
-A delivery in the three hours after midnight, Riyadh time, is the evening before in UTC: the UTC report looks better than the truth.
+A delivery in the three hours after midnight, Saudi time, is the evening before in UTC: the UTC report looks better than the truth.
 
 #### [day4#checkpoint-3] Which day was it delivered?
 
 *Checkpoint*
 
-**Question:** The tracking app records a delivery scan as 2026-10-04T22:30:00Z. The promise was 4 October. For the Riyadh on-time report, when was it delivered, and was it on time?
+**Question:** The tracking app records a delivery scan as 2026-10-04T22:30:00Z. The promise was 4 October. For the on-time report, which uses Saudi time, when was it delivered, and was it on time?
 
 - A. 4 October, on time
 - B. 5 October, late
@@ -1884,13 +1957,13 @@ A delivery in the three hours after midnight, Riyadh time, is the evening before
 
 Lab 4.3 · 25 min
 
-Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the impossible ones, convert UTC scan times to Riyadh time, and find the shipments whose delivery day changed and what that does to on-time delivery.
+Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the impossible ones, convert UTC scan times to Saudi time, and find the shipments whose delivery day changed and what that does to on-time delivery.
 
 [D4_3_dates_time_zones.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_3_dates_time_zones.ipynb)
 
 - [ ] Convert the Hijri invoice dates (7 min)
 - [ ] Compare them with the shipment dates (4 min)
-- [ ] Convert UTC scans to Riyadh time (5 min)
+- [ ] Convert UTC scans to Saudi time (5 min)
 - [ ] Shipments whose day changed, and on-time delivery (9 min)
 - [ ] ✱ Stretch: Write every timestamp as ISO 8601 with its offset
 
@@ -2007,14 +2080,14 @@ Declare a schema with type, range, key and reference rules, run it on a good and
 *Day 4 · wrap-up*
 
 - **Choose a format by its reader.** Parquet for analysis, CSV with a dictionary for partners, JSON Lines for feeds; measure before you claim.
-- **Bytes, letters, calendars, clocks.** Name the encoding; match on a normalised key; convert Hijri with the official tables and UTC with the zone.
+- **Keys, calendars, clocks.** Match on normalised keys with one candidate; convert Hijri with the official tables and UTC with the zone.
 - **Stop a bad batch at the door.** Declared rules, run lazily, and a reject-or-quarantine decision written before the batch arrives.
 
 #### [day4#next] The November operations brief, and its live rerun
 
 *Capstone · the brief*
 
-- `uv run python mirsal_data.py --capstone` writes a new extract: other customers, other volumes, other defects
+- `uv run python courier_data.py --capstone` writes a new extract: other customers, other volumes, other defects
 - Ten questions for the head of network operations, a pipeline the integration engineer can rerun, a data dictionary with NDMO classification levels, a cleaning log, the validation report
 - Customer ids pseudonymised in every published table
 - Ten minutes of live rerun on a batch the assessor brings, then five minutes of questions

@@ -1,7 +1,7 @@
 [project]
 name = "fn-104-labs"
 version = "2027.1.0"
-description = "Lab notebooks for the SDAIA Academy course FN-104 SQL and Data Wrangling (case: Mirsal Express)"
+description = "Lab notebooks for the SDAIA Academy course FN-104 SQL and Data Wrangling (case: a parcel courier company)"
 requires-python = ">=3.11,<3.15"
 dependencies = [
     "duckdb>=1.4",

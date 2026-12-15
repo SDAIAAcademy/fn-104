@@ -1,6 +1,6 @@
-"""Shared helpers of the FN-104 labs (case: Mirsal Express).
+"""Shared helpers of the FN-104 labs (case: a parcel courier company).
 
-    import mirsal as M
+    import courier as M
     con = M.db()                 # an in-memory DuckDB database with the six operational tables
     M.check(cond, "message")     # prints a pass or a fail mark, never stops the notebook
     M.reference("name")          # a supplied reference result, for the safety-net cells
@@ -35,8 +35,8 @@ def posix(path) -> str:
 def ensure_data():
     """Write data/ with the generator if it is missing (a fresh clone has it; this is a fallback)."""
     if not (DB / "shipments.csv").exists():
-        import mirsal_data
-        mirsal_data.course(force=True)
+        import courier_data
+        courier_data.course(force=True)
 
 
 def db(root: Path | None = None):

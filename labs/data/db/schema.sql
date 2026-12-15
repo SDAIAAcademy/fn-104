@@ -1,4 +1,4 @@
--- The six tables of Mirsal Express's operations database, as exported each night.
+-- The six tables of the courier company's operations database, as exported each night.
 -- No keys are declared: the export carries none. Lab 1.1 finds the grain of each table.
 CREATE TABLE hubs (hub_id VARCHAR, name_en VARCHAR, name_ar VARCHAR, city VARCHAR, region VARCHAR);
 CREATE TABLE routes (route_id VARCHAR, hub_id VARCHAR, district_ar VARCHAR, distance_km DOUBLE);
