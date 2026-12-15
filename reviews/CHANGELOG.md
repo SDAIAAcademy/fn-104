@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.3.0 (2026-12-16)
+
+Source: the editorial pass of 15 Dec 2026 across the learning paths: each course stands alone, names each term where the room first needs it, and reveals ideas in speaking order. What the course teaches is unchanged.
+
+- Refresher: new slide `course-assumes` (day 1, session 1) recalls the three ideas the pre-work practises: SQL's SELECT, FROM and WHERE; NULL; aggregates with GROUP BY. Recap callouts where a later slide assumes an idea: CSV (day 3 `raw-export`), JSON Lines (day 4 `three-formats`), text encodings (day 4 `recall-decoding`, which no longer sends the room to FN-101).
+- Terms: 47 terms carry one `<dfn>` each, on the slide where the room first meets them, and are listed in course.json `terms`. Headings and kickers that used a term before its definition were rewritten, and kickers that named a lab step ("Measured in Lab 2.1") now name the idea.
+- Reveals: 100 of 137 content slides now reveal in steps (1 before), and no slide with three or more points shows them all at once. Where the notes ask the room to predict, the result stays off screen until the press (for example day 3 `day-first`, day 4 `exact-text`, `name-not-a-key`, `reject-or-quarantine`).
+- Course map: new slide `course-map` after the day 1 agenda.
+- Order: day 4 `key-not-value` now comes before `name-not-a-key`, so the matching key is named before the name-only join.
+- Labs: Lab 4.2's introduction and the docstring of `read_billing` no longer refer to FN-101; exercise 5 of the pre-work says what a DataFrame is. No code, data, solution, answer key or checkpoint changed.
+
 ## 2027.2.0 (2026-12-14)
 
 Source: alignment of the learning paths (14 Dec 2026): one owner per topic, what later courses rely on, exam-style practice.

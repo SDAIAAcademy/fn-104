@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-104",
   "code": "FN-104",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "SQL and Data Wrangling",
@@ -13,6 +13,15 @@
   "description": "Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, Arabic names normalised into matching keys, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.",
   "track": "foundations",
   "level": 100,
+  "terms": [
+    "SQL", "NULL", "aggregate", "grain", "primary key", "composite key", "foreign key", "join", "cardinality",
+    "three-valued logic", "inner join", "left join", "semi join", "anti join", "fan-out",
+    "common table expression", "window function", "partition", "frame", "top-N", "calendar spine",
+    "cross join", "moving average", "running total", "invariant", "CSV", "dataframe", "nullable type",
+    "exact duplicate", "key duplicate", "normalise", "tidy data", "eager", "lazy", "JSON Lines", "columnar",
+    "codec", "data dictionary", "encoding", "code point", "matching key", "UTC", "offset", "time zone",
+    "schema", "quarantine", "pipeline"
+  ],
   "badge": {
     "name": "Foundations"
   },

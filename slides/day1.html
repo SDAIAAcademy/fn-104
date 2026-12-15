@@ -80,6 +80,10 @@ uv run jupyter lab</code></pre>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>The course map, written by the engine from the course plan: four days of four sessions, then the capstone. Walk it once, one column at a time: Day 1 tables and keys in SQL, Day 2 windows and tested queries, Day 3 raw files in dataframes, Day 4 formats, Arabic names, dates and daily checks. Each section slide shows the same map small, with where the room is.</p></aside>
+</section>
+
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
@@ -195,7 +199,7 @@ WHERE NOT EXISTS (
   <h2>Expose only what the analysis needs, and label every table</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li><b>customers</b> holds names, phone numbers and addresses, which identify a person: <dfn>personal data</dfn> under the Personal Data Protection Law (PDPL)</li>
+      <li><b>customers</b> holds names, phone numbers and addresses, which identify a person: personal data under the Personal Data Protection Law (PDPL)</li>
       <li class="frag">The PDPL limits personal data to the minimum the purpose needs</li>
       <li class="frag">A district analysis needs <code>customer_id</code>, <code>city</code>, <code>district_ar</code> and nothing else</li>
     </ul>
