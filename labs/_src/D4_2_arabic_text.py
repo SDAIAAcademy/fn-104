@@ -7,7 +7,7 @@
 #
 # Day 4 · Session 2 (Arabic names as matching keys) · 25 min. Billing wants to link each of its accounts to one CRM
 # customer by name and mobile number. The files are already read correctly: the first cell reads the legacy export
-# in its code page and undoes the partner file's double decoding, as FN-101 taught. The text is right, and still it
+# in its code page and undoes the partner file's double decoding. The text is right, and still it
 # does not match. You find out why from the characters, build normalised keys beside the written values, measure the
 # match rate rule by rule, and join on the keys in SQL, accepting an account only when exactly one customer fits.
 #
@@ -53,7 +53,7 @@ truth = pd.read_csv(M.REF / "billing_truth.csv", dtype=str)
 
 
 def read_billing() -> pd.DataFrame:
-    """Both billing files as text, read as in FN-101: the legacy export with its code page named,
+    """Both billing files as text: the legacy export with its code page named,
     and the partner file repaired by undoing the wrong decode (encode back to cp1256, decode as UTF-8)."""
     legacy = pd.read_csv(TEXT / "billing_legacy.csv", dtype=str, encoding="cp1256")
     partner = pd.read_csv(TEXT / "billing_partner.csv", dtype=str, encoding="utf-8")

@@ -129,7 +129,7 @@ except NotImplementedError:
 # %% [markdown]
 # ## 5 · Read a CSV file with pandas
 #
-# ✏️ **Exercise** · Read `data/db/hubs.csv` into a DataFrame and return the English names of the hubs in the
+# ✏️ **Exercise** · Read `data/db/hubs.csv` into a DataFrame (pandas' table in memory, one type per column) and return the English names of the hubs in the
 # Western region, as a sorted list.
 
 # %%
