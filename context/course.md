@@ -223,7 +223,7 @@ Lab 1.1 · 25 min
 
 Write the grain and the key of each of the six courier tables, prove each key by counting, find the table whose grain is not what its name says, and check five foreign keys for orphans.
 
-[D1_1_grain_sheet.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_1_grain_sheet.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_1_grain_sheet.ipynb)
 
 - [ ] Look at the six tables (4 min)
 - [ ] Write the grain and the key of each table (6 min)
@@ -342,7 +342,7 @@ Lab 1.2 · 25 min
 
 Predict, then run, ten filters on attempts and shipments where NULL changes the answer, score the predictions, and rewrite three filters so they answer the team's question.
 
-[D1_2_null_filters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_2_null_filters.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_2_null_filters.ipynb)
 
 - [ ] Read the facts and the NULL profile (4 min)
 - [ ] Predict the row count of ten filters (8 min)
@@ -464,7 +464,7 @@ Lab 1.3 · 25 min
 
 Find and fix a September revenue total inflated by a one-to-many join to delivery attempts, predict the row count of ten joins, and list the shipments no courier tried with an anti join.
 
-[D1_3_fan_out.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_3_fan_out.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_3_fan_out.ipynb)
 
 - [ ] Run the hub performance lead's query and compare it with the shipments alone (4 min)
 - [ ] Predict the row count of ten joins, then run them (8 min)
@@ -581,7 +581,7 @@ Lab 1.4 · 25 min
 
 Answer five hub-performance questions (delivered rate, first-attempt success, days to deliver, cash collected, address failures) with grouped queries built from common table expressions, checked against reference results.
 
-[D1_4_hub_ctes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_4_hub_ctes.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D1_4_hub_ctes.ipynb)
 
 - [ ] Delivered rate per hub (5 min)
 - [ ] First-attempt success per hub (5 min)
@@ -751,7 +751,7 @@ Lab 2.1 · 25 min
 
 Rank the routes of each hub by average delivery hours, take the three slowest with a ranking window, find the tie that ROW_NUMBER hides, and state the rule for ties.
 
-[D2_1_slowest_routes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_1_slowest_routes.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_1_slowest_routes.ipynb)
 
 - [ ] Average delivery hours per route (5 min)
 - [ ] The three slowest per hub with ROW_NUMBER (6 min)
@@ -877,7 +877,7 @@ Lab 2.2 · 25 min
 
 Count deliveries per hub and day, find the day City C6 has no row, compute a seven-day moving average on a calendar spine, and compute week-on-week change with LAG.
 
-[D2_2_week_on_week.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_2_week_on_week.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_2_week_on_week.ipynb)
 
 - [ ] Deliveries per hub and day (5 min)
 - [ ] Find the missing day with a calendar spine (6 min)
@@ -976,7 +976,7 @@ Lab 2.3 · 25 min
 
 Number each shipment's delivery attempts by time, find the shipments whose attempt counter disagrees, count failed first attempts by hub, and measure the wait before a second attempt.
 
-[D2_3_attempt_sequences.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_3_attempt_sequences.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_3_attempt_sequences.ipynb)
 
 - [ ] Number the attempts by time and compare with attempt_no (6 min)
 - [ ] The first attempt of each shipment (6 min)
@@ -1075,7 +1075,7 @@ Lab 2.4 · 25 min
 
 Test ten queries said to be written by a chat assistant against hand-checked answers, write a comparison that ignores row order and rounding, and record each fault with its class and fix.
 
-[D2_4_test_queries.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_4_test_queries.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D2_4_test_queries.ipynb)
 
 - [ ] Load the ten queries and the hand-checked answers (4 min)
 - [ ] Write a comparison that ignores order and rounding (7 min)
@@ -1260,7 +1260,7 @@ Lab 3.1 · 25 min
 
 Load the three monthly dispatch exports with explicit types, see what the defaults got wrong (phones, dates, fees), parse dates and numbers, and record each type decision in a type log.
 
-[D3_1_typed_loading.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_1_typed_loading.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_1_typed_loading.ipynb)
 
 - [ ] Read one export with the defaults and list what went wrong (5 min)
 - [ ] Declare the types of every column (7 min)
@@ -1357,7 +1357,7 @@ Lab 3.2 · 25 min
 
 Resolve duplicate shipments (overlapping exports and status history), choose a treatment for each missing field, and write a cleaning log in which rows in equal rows out plus rows dropped.
 
-[D3_2_duplicates_missing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_2_duplicates_missing.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_2_duplicates_missing.ipynb)
 
 - [ ] Exact duplicates from overlapping exports (5 min)
 - [ ] Key duplicates: keep the latest update (7 min)
@@ -1474,7 +1474,7 @@ Lab 3.3 · 25 min
 
 Melt the hand-kept wide hub-indicator sheet to long form, map its hub names to ids, pivot it to one row per hub and month, and join it with system volumes with validated cardinality and row-count checks.
 
-[D3_3_reshape_join.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_3_reshape_join.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_3_reshape_join.ipynb)
 
 - [ ] Melt the wide sheet to long form (6 min)
 - [ ] Map the sheet's hub names to hub ids (6 min)
@@ -1576,7 +1576,7 @@ Lab 3.4 · 25 min
 
 Write one cleaning step (normalise status, keep the latest row, count delivered per hub and month) in SQL and in pandas, compare the outputs row by row, explain each difference, and read the plan of a lazy version.
 
-[D3_4_two_engines.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_4_two_engines.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_4_two_engines.ipynb)
 
 - [ ] The step in SQL (6 min)
 - [ ] The same step in pandas (6 min)
@@ -1727,7 +1727,7 @@ Lab 4.1 · 25 min
 
 Write the clean shipment table as CSV, JSON Lines and Parquet, measure size on disk and read time, check which types survive a round trip, and recommend a format for each use.
 
-[D4_1_file_formats.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_1_file_formats.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_1_file_formats.ipynb)
 
 - [ ] Write the table three ways (5 min)
 - [ ] Size on disk (4 min)
@@ -1869,7 +1869,7 @@ Lab 4.2 · 25 min
 
 Count the billing accounts that match the CRM on exact text, find the character behind a near miss, normalise names and phones rule by rule, measure the match rate against the truth after each rule, and join on the keys in SQL with exactly one candidate per account.
 
-[D4_2_arabic_text.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb)
 
 - [ ] Load the three files with the readers given (3 min)
 - [ ] Exact text, and the characters of a near miss (5 min)
@@ -1959,7 +1959,7 @@ Lab 4.3 · 25 min
 
 Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the impossible ones, convert UTC scan times to Saudi time, and find the shipments whose delivery day changed and what that does to on-time delivery.
 
-[D4_3_dates_time_zones.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_3_dates_time_zones.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_3_dates_time_zones.ipynb)
 
 - [ ] Convert the Hijri invoice dates (7 min)
 - [ ] Compare them with the shipment dates (4 min)
@@ -2067,7 +2067,7 @@ Lab 4.4 · 25 min
 
 Declare a schema with type, range, key and reference rules, run it on a good and a defective daily file, report each failing rule, quarantine the failing rows with a reason, and reject the batch whose structure is wrong.
 
-[D4_4_batch_checks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_4_batch_checks.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_4_batch_checks.ipynb)
 
 - [ ] Declare the schema (8 min)
 - [ ] Run it on the good file (3 min)

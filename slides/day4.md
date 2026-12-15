@@ -139,7 +139,7 @@ Lab 4.1 · 25 min
 
 Write the clean shipment table as CSV, JSON Lines and Parquet, measure size on disk and read time, check which types survive a round trip, and recommend a format for each use.
 
-[D4_1_file_formats.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_1_file_formats.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_1_file_formats.ipynb)
 
 - [ ] Write the table three ways (5 min)
 - [ ] Size on disk (4 min)
@@ -281,7 +281,7 @@ Lab 4.2 · 25 min
 
 Count the billing accounts that match the CRM on exact text, find the character behind a near miss, normalise names and phones rule by rule, measure the match rate against the truth after each rule, and join on the keys in SQL with exactly one candidate per account.
 
-[D4_2_arabic_text.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_2_arabic_text.ipynb)
 
 - [ ] Load the three files with the readers given (3 min)
 - [ ] Exact text, and the characters of a near miss (5 min)
@@ -371,7 +371,7 @@ Lab 4.3 · 25 min
 
 Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the impossible ones, convert UTC scan times to Saudi time, and find the shipments whose delivery day changed and what that does to on-time delivery.
 
-[D4_3_dates_time_zones.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_3_dates_time_zones.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_3_dates_time_zones.ipynb)
 
 - [ ] Convert the Hijri invoice dates (7 min)
 - [ ] Compare them with the shipment dates (4 min)
@@ -479,7 +479,7 @@ Lab 4.4 · 25 min
 
 Declare a schema with type, range, key and reference rules, run it on a good and a defective daily file, report each failing rule, quarantine the failing rows with a reason, and reject the batch whose structure is wrong.
 
-[D4_4_batch_checks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_4_batch_checks.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D4_4_batch_checks.ipynb)
 
 - [ ] Declare the schema (8 min)
 - [ ] Run it on the good file (3 min)

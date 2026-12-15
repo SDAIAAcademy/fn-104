@@ -156,7 +156,7 @@ Lab 3.1 · 25 min
 
 Load the three monthly dispatch exports with explicit types, see what the defaults got wrong (phones, dates, fees), parse dates and numbers, and record each type decision in a type log.
 
-[D3_1_typed_loading.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_1_typed_loading.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_1_typed_loading.ipynb)
 
 - [ ] Read one export with the defaults and list what went wrong (5 min)
 - [ ] Declare the types of every column (7 min)
@@ -253,7 +253,7 @@ Lab 3.2 · 25 min
 
 Resolve duplicate shipments (overlapping exports and status history), choose a treatment for each missing field, and write a cleaning log in which rows in equal rows out plus rows dropped.
 
-[D3_2_duplicates_missing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_2_duplicates_missing.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_2_duplicates_missing.ipynb)
 
 - [ ] Exact duplicates from overlapping exports (5 min)
 - [ ] Key duplicates: keep the latest update (7 min)
@@ -370,7 +370,7 @@ Lab 3.3 · 25 min
 
 Melt the hand-kept wide hub-indicator sheet to long form, map its hub names to ids, pivot it to one row per hub and month, and join it with system volumes with validated cardinality and row-count checks.
 
-[D3_3_reshape_join.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_3_reshape_join.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_3_reshape_join.ipynb)
 
 - [ ] Melt the wide sheet to long form (6 min)
 - [ ] Map the sheet's hub names to hub ids (6 min)
@@ -472,7 +472,7 @@ Lab 3.4 · 25 min
 
 Write one cleaning step (normalise status, keep the latest row, count delivered per hub and month) in SQL and in pandas, compare the outputs row by row, explain each difference, and read the plan of a lazy version.
 
-[D3_4_two_engines.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_4_two_engines.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-104/blob/main/labs/D3_4_two_engines.ipynb)
 
 - [ ] The step in SQL (6 min)
 - [ ] The same step in pandas (6 min)
