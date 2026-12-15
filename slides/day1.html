@@ -7,13 +7,13 @@
   <div class="kicker">The course at a glance</div>
   <h2>Four days of answering from data, and proving the answer right</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Day 1 · Query with care</h4><p class="small mb0">Grain and keys, NULL, joins that do not double count, grouping in steps.</p></div>
-    <div class="card c-cyan"><h4>Day 2 · Windows and checks</h4><p class="small mb0">Ranking, change over time, sequences of events, testing queries.</p></div>
-    <div class="card c-coral"><h4>Day 3 · Dataframes</h4><p class="small mb0">Types, missing values, duplicates, reshaping, one step in two engines.</p></div>
-    <div class="card c-purple"><h4>Day 4 · The boundary</h4><p class="small mb0">File formats, Arabic names as matching keys, Hijri dates and time zones, batch checks.</p></div>
+    <div class="card c-teal"><h4 data-noterm>Day 1 · Query with care</h4><p class="small mb0">What one row means, missing values, combining tables, totals in steps.</p></div>
+    <div class="card c-cyan frag"><h4 data-noterm>Day 2 · Windows and checks</h4><p class="small mb0">Ranking, change over time, events in order, testing queries.</p></div>
+    <div class="card c-coral frag"><h4 data-noterm>Day 3 · Dataframes</h4><p class="small mb0">Raw files typed, cleaned and reshaped; one step done two ways.</p></div>
+    <div class="card c-purple frag"><h4 data-noterm>Day 4 · The boundary</h4><p class="small mb0">File formats, matching Arabic names, Hijri dates and clocks, daily checks.</p></div>
   </div>
-  <div class="callout tip mt"><b>Day 5 · Capstone.</b> An analysis-ready dataset and a ten-question operations brief on a new extract, then a live rerun on a batch you have not seen.</div>
-  <aside class="notes"><p>One sentence per day; do not teach yet. The capstone rubric has five parts (answers against hidden references, pipeline reruns, validation rules, Arabic text and dates, documentation) and each day builds one or two of them.</p></aside>
+  <div class="callout tip mt frag"><b>Day 5 · Capstone.</b> An operations brief on a new extract, then a live rerun on a batch you have not seen.</div>
+  <aside class="notes"><p>One sentence per day, one press per day, then one for the capstone; do not teach yet: the cards use plain words, and each idea gets its name on the slide where it is needed. The capstone rubric has five parts (answers against hidden references, pipeline reruns, validation rules, Arabic text and dates, documentation) and each day builds one or two of them.</p></aside>
 </section>
 
 <section class="slide" id="predict-then-run" data-label="How we work">
@@ -21,44 +21,44 @@
   <h2>Predict the result, then run the query, then explain the difference</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-navy"><h4>Predict first</h4><p class="small mb0">Write the row count or the number before you press run. A wrong prediction is where the learning is.</p></div>
-    <div class="card c-teal"><h4>Prove it</h4><p class="small mb0">Every answer is checked: against a count, a second query, or a known result.</p></div>
-    <div class="card c-coral"><h4>Log it</h4><p class="small mb0">Every dropped or changed row goes into a cleaning log that someone else can audit.</p></div>
+    <div class="card c-teal frag"><h4>Prove it</h4><p class="small mb0">Every answer is checked: against a count, a second query, or a known result.</p></div>
+    <div class="card c-coral frag"><h4>Log it</h4><p class="small mb0">Every dropped or changed row goes into a cleaning log that someone else can audit.</p></div>
   </div>
-  <div class="callout warn small mt"><b>AI policy.</b> AI off for predictions, first attempts at the query labs and the supervised check. A tutor on Days 3 and 4. In the capstone an assistant may write queries; each one is tested against a known answer.</div>
-  <aside class="notes"><p>Say the policy out loud and why: the supervised check at the end asks participants to predict results and write queries in a locked console, so the skill has to be in their hands, not in a chat window. The policy comes from the catalog entry, not from the trainer.</p></aside>
+  <div class="callout warn small mt frag"><b>AI policy.</b> AI off for predictions, first attempts at query labs and the supervised check. A tutor on Days 3 and 4. In the capstone an assistant may write queries, each tested against a known answer.</div>
+  <aside class="notes"><p>One press for each card, then one for the policy. Say the policy out loud and why: the supervised check at the end asks participants to predict results and write queries in a locked console, so the skill has to be in their hands, not in a chat window. The policy comes from the catalog entry, not from the trainer.</p></aside>
 </section>
 
 <section class="slide" id="courier-case" data-label="Case study">
   <div class="kicker">One case study all week</div>
   <h2>A parcel courier company: eight hubs, six cities, every parcel to a door</h2>
-  <p class="lead">The case organisation, a fictional courier company (<span class="ar">شركة توصيل طرود</span>). Three months of synthetic data, August to October 2026: 16,987 shipments and 20,185 delivery attempts.</p>
+  <p class="lead">The case organisation, a fictional courier company (<span class="ar">شركة توصيل طرود</span>). Three months of generated data, August to October 2026: 16,987 shipments and 20,185 delivery attempts.</p>
   <div class="cols cols-3 gap-s mt-s">
     <div class="card c-teal flat"><h4>Head of network operations</h4><p class="small mb0">Owns the questions the team needs answered.</p></div>
-    <div class="card c-cyan flat"><h4>Hub performance lead</h4><p class="small mb0">Keeps a hand-made sheet and a revenue query.</p></div>
-    <div class="card c-coral flat"><h4>Operations analyst</h4><p class="small mb0">Your role this week.</p></div>
+    <div class="card c-cyan flat frag"><h4>Hub performance lead</h4><p class="small mb0">Keeps a hand-made sheet and a revenue query.</p></div>
+    <div class="card c-coral flat frag"><h4>Operations analyst</h4><p class="small mb0">Your role this week.</p></div>
   </div>
-  <aside class="notes"><p>Two more roles appear later: the integration engineer who owns the legacy billing export (Day 4), and the data protection officer who asks for the minimal views and the classification labels. All data is synthetic, generated with a fixed seed by labs/courier_data.py; customer names are placeholder words and phone numbers are drawn at random. Planted problems wait in the data; do not reveal them.</p></aside>
+  <aside class="notes"><p>One press per role; the last one is theirs. Two more roles appear later: the integration engineer who owns the legacy billing export (Day 4), and the data protection officer who asks for the minimal views and the classification labels. All data is synthetic, generated with a fixed seed by labs/courier_data.py; customer names are placeholder words and phone numbers are drawn at random. Planted problems wait in the data; do not reveal them.</p></aside>
 </section>
 
 <section class="slide" id="six-tables" data-label="The schema">
   <div class="kicker">The operations database</div>
-  <h2>Six tables, exported every night, with no keys declared</h2>
+  <h2>Six tables, exported every night as they are</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Table</th><th class="num">Rows</th><th>What it is about</th></tr>
       <tr><td><code>hubs</code></td><td class="num">8</td><td>the hubs and their cities</td></tr>
       <tr><td><code>routes</code></td><td class="num">48</td><td>six delivery routes per hub</td></tr>
       <tr><td><code>couriers</code></td><td class="num">102</td><td>the couriers and their hubs</td></tr>
-      <tr><td><code>customers</code></td><td class="num">4,000</td><td>who receives parcels: personal data</td></tr>
-      <tr><td><code>shipments</code></td><td class="num">16,987</td><td>parcels, fees, cash on delivery</td></tr>
+      <tr><td><code>customers</code></td><td class="num">4,000</td><td>who receives parcels: names, phones</td></tr>
+      <tr><td><code>shipments</code></td><td class="num">16,987</td><td>parcels, fees, cash on delivery (COD)</td></tr>
       <tr><td><code>delivery_attempts</code></td><td class="num">20,185</td><td>each knock on a door</td></tr>
     </table>
     <div class="stack">
-      <div class="card c-teal flat"><h4>An embedded analytical database</h4><p class="small mb0">DuckDB runs inside the notebook: no server, no install beyond the package. SQLite would do the same job.</p></div>
-      <div class="card c-coral flat"><h4>A fresh copy every lab</h4><p class="small mb0"><code>M.db()</code> loads the six tables into memory. Nothing you do can break the next lab.</p></div>
+      <div class="card c-teal flat frag"><h4>An embedded analytical database</h4><p class="small mb0">DuckDB runs inside the notebook: no server to install. SQLite would do the same job.</p></div>
+      <div class="card c-coral flat frag"><h4>A fresh copy every lab</h4><p class="small mb0"><code>M.db()</code> loads the six tables into memory. Nothing you do can break the next lab.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The counts are from the generated data. "No keys declared" is deliberate: exports rarely carry constraints, so the grain has to be proved by counting, which is Session 1. Ask the room: how many rows does couriers have, compared with the number of couriers? Do not answer.</p></aside>
+  <aside class="notes"><p>The counts are from the generated data. "As they are" means no rules came with them: exports rarely declare which columns identify a row, so Session 1 proves it by counting. Ask the room: how many rows does couriers have, compared with the number of couriers? Do not answer. Then one press for each card: where the queries run, and why nothing breaks between labs.</p></aside>
 </section>
 
 <section class="slide" id="setup-check" data-label="Setup">
@@ -67,15 +67,15 @@
   <div class="cols cols-2">
     <ol class="bullets">
       <li>In <b>Google Colab</b>: open a lab from the course page; the first cell clones the course and installs what it needs.</li>
-      <li>On a laptop: install <b>uv</b>, then the commands on the right.</li>
-      <li>Run <code>00_setup_check.ipynb</code>. Every lab starts from a supplied reference state.</li>
+      <li class="frag" data-frag="laptop">On a laptop: install <b>uv</b>, then the commands on the right.</li>
+      <li class="frag">Run <code>00_setup_check.ipynb</code>. Every lab starts from a supplied reference state.</li>
     </ol>
-    <pre class="code s" data-file="terminal (local option)"><code class="language-bash">git clone https://github.com/SDAIAAcademy/fn-104
+    <pre class="code s frag" data-frag="laptop" data-file="terminal (local option)"><code class="language-bash">git clone https://github.com/SDAIAAcademy/fn-104
 cd fn-104/labs
 uv sync
 uv run jupyter lab</code></pre>
   </div>
-  <aside class="notes"><p>No model and no key in this course. Common failures: a proxy that blocks the package index (use Colab); on Windows, a path that is too long (git config core.longpaths true and a short UV_PROJECT_ENVIRONMENT, see labs/README.md); a console that cannot print Arabic in a plain terminal (run in Jupyter, or set PYTHONUTF8=1). The pre-work notebook 00_prework covers SELECT and WHERE; check who did it.</p></aside>
+  <aside class="notes"><p>Colab first; press for the laptop route and its commands, then for the setup check. No model and no key in this course. Common failures: a proxy that blocks the package index (use Colab); on Windows, a path that is too long (git config core.longpaths true and a short UV_PROJECT_ENVIRONMENT, see labs/README.md); a console that cannot print Arabic in a plain terminal (run in Jupyter, or set PYTHONUTF8=1). The pre-work notebook 00_prework covers SELECT and WHERE; check who did it.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -83,19 +83,31 @@ uv run jupyter lab</code></pre>
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
+<section class="slide" id="course-assumes" data-label="Refresher">
+  <div class="kicker">Refresher</div>
+  <h2>What this course assumes</h2>
+  <ul class="bullets">
+    <li><dfn>SQL</dfn> (Structured Query Language) asks a database for rows: SELECT names the columns, FROM the table, WHERE the rows to keep</li>
+    <li class="frag">A <dfn>NULL</dfn> marks a missing value: the cell holds nothing, which is neither 0 nor empty text</li>
+    <li class="frag">An <dfn>aggregate</dfn> such as count, sum or avg turns many rows into one value; with GROUP BY, one value per group</li>
+  </ul>
+  <p class="xsmall muted mt">All three are practised in the pre-work notebook, 00_prework.</p>
+  <aside class="notes"><p>Two minutes, a refresher and no teaching: the pre-work notebook practised all three. Before each press ask someone to say the next idea in their own words, then show the line. Where they are used: queries on every slide from here; NULL from the next slides (a column that identifies a row never holds one) and all of Session 2, which is about what NULL does to a filter; aggregates from Session 2 (an average that skips NULL) to Session 4. If several people cannot say a line back, the line is still all the room needs today; send them to the pre-work notebook tonight.</p></aside>
+</section>
+
 <section class="slide" id="grain-is-a-sentence" data-lo="LO1">
   <div class="kicker">The first question about any table</div>
-  <h2>The grain is one sentence: what one row means</h2>
+  <h2>What does one row of a table mean?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li><b>shipments</b>: one row per shipment</li>
-      <li><b>delivery_attempts</b>: one row per knock on a door</li>
-      <li><b>routes</b>: one row per route of a hub</li>
-      <li>Write the grain <b>before</b> any query that sums, counts or joins</li>
+      <li class="frag"><b>delivery_attempts</b>: one row per knock on a door</li>
+      <li class="frag"><b>routes</b>: one row per route of a hub</li>
+      <li class="frag">That sentence is the table's <dfn>grain</dfn>. Write it <b>before</b> any query that sums, counts or combines tables</li>
     </ul>
-    <div class="card c-teal"><h4>Why it comes first</h4><p class="small mb0">Every wrong total this week comes from a query that assumed a grain the table does not have.</p></div>
+    <div class="card c-teal frag"><h4>Why it comes first</h4><p class="small mb0">Every wrong total this week comes from a query that assumed a grain the table does not have.</p></div>
   </div>
-  <aside class="notes"><p>Ask for the grain of delivery_attempts. Someone will say "one row per shipment": that is the misconception the whole of Session 3 is about. Write the three sentences on the board and keep them up all day.</p></aside>
+  <aside class="notes"><p>Shipments is on screen. Before the first press ask for the sentence for delivery_attempts. Someone will say "one row per shipment": that is the misconception the whole of Session 3 is about. Press: one row per knock. Press: routes. Press: the name, grain, for that one sentence. Last press: why it comes first. Write the three sentences on the board and keep them up all day.</p></aside>
 </section>
 
 <section class="slide" id="key-names-the-grain" data-lo="LO1">
@@ -103,12 +115,12 @@ uv run jupyter lab</code></pre>
   <h2>The key is the column, or the columns, the grain names</h2>
   <table class="t">
     <tr><th>Kind</th><th>What it is</th><th>At the courier company</th></tr>
-    <tr><td><b>Primary key</b></td><td>unique, never NULL; one value per row</td><td><code>shipment_id</code> in shipments</td></tr>
-    <tr><td><b>Composite key</b></td><td>two or more columns that are unique together</td><td>a courier and the day a stint began</td></tr>
-    <tr><td><b>Foreign key</b></td><td>points at the key of another table</td><td><code>shipments.customer_id</code> to customers</td></tr>
+    <tr><td><b><dfn>Primary key</dfn></b></td><td>unique, never NULL; one value per row</td><td><code>shipment_id</code> in shipments</td></tr>
+    <tr class="frag"><td><b><dfn>Composite key</dfn></b></td><td>two or more columns that are unique together</td><td>a courier and the day a stint began</td></tr>
+    <tr class="frag"><td><b><dfn>Foreign key</dfn></b></td><td>points at the key of another table</td><td><code>shipments.customer_id</code> to customers</td></tr>
   </table>
-  <p class="small mt-s">The database here declares none of them. A key you have not counted is a belief.</p>
-  <aside class="notes"><p>Keep the words simple. The composite key row is the hint for Lab 1.1; do not say which table it belongs to.</p></aside>
+  <p class="small mt-s frag">The database here declares none of them. A key you have not counted is a belief.</p>
+  <aside class="notes"><p>Keep the words simple. The primary key is on screen; one press for the composite key, one for the foreign key, then the last line. The composite key row is the hint for Lab 1.1; do not say which table it belongs to.</p></aside>
 </section>
 
 <section class="slide" id="counting-proves-a-key" data-lo="LO1">
@@ -121,11 +133,11 @@ uv run jupyter lab</code></pre>
                                          AS null_keys
 FROM couriers;</code></pre>
     <div class="stack">
-      <div class="stat"><div class="big">102 · 96</div><div class="lbl">rows and distinct courier ids</div></div>
-      <div class="card c-coral flat"><h4>Not a key</h4><p class="small mb0">Six ids appear twice. The table is not "one row per courier".</p></div>
+      <div class="stat frag"><div class="big">102 · 96</div><div class="lbl">rows and distinct courier ids</div></div>
+      <div class="card c-coral flat frag"><h4>Not a key</h4><p class="small mb0">Six ids appear twice. The table is not "one row per courier".</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Numbers from Lab 1.1. Point at the third column: count(DISTINCT ...) ignores NULLs, so a NULL key would hide in the second number. Ask: what would you look at next? Answer: the rows that share an id.</p></aside>
+  <aside class="notes"><p>Before the first press ask whether couriers will pass: the six-tables slide gave 102 rows. Press: 102 and 96. Press: the verdict. Numbers from Lab 1.1. Point at the third column: count(DISTINCT ...) ignores NULLs, so a NULL key would hide in the second number. Ask: what would you look at next? Answer: the rows that share an id.</p></aside>
 </section>
 
 <section class="slide" id="couriers-are-stints" data-lo="LO1">
@@ -137,26 +149,27 @@ FROM couriers;</code></pre>
     <tr class="hl"><td>C004</td><td>H04</td><td><time>2026-09-15</time></td><td>NULL</td></tr>
   </table>
   <ul class="bullets small mt-s">
-    <li>Grain: <b>one row per courier per stint at a hub</b>; key: <code>(courier_id, valid_from)</code></li>
-    <li>Six couriers moved on 15 September, so 96 couriers make 102 rows</li>
+    <li class="frag">Grain: <b>one row per courier per stint at a hub</b>; key: <code>(courier_id, valid_from)</code></li>
+    <li class="frag">Six couriers moved on 15 September, so 96 couriers make 102 rows</li>
   </ul>
-  <aside class="notes"><p>The valid_from date of C004's first stint is from the generated data; run the query in Lab 1.1's step 3 cell to show the six pairs. This is a slowly changing record: the history of where each courier worked. It matters for every join to couriers: an attempt by C004 will match two rows unless the join also uses the date.</p></aside>
+  <aside class="notes"><p>Show the two rows of C004 first; press for the grain and its key, then for the count that explains 102. The valid_from date of C004's first stint is from the generated data; run the query in Lab 1.1's step 3 cell to show the six pairs. This is a slowly changing record: the history of where each courier worked. It matters for every join to couriers: an attempt by C004 will match two rows unless the join also uses the date.</p></aside>
 </section>
 
 <section class="slide" id="one-to-many" data-lo="LO1">
-  <div class="kicker">Cardinality</div>
+  <div class="kicker">How tables connect</div>
   <h2>Most links between tables are one to many</h2>
+  <p class="small">Combining two tables by matching each foreign key with the key it points at is a <dfn>join</dfn>.</p>
   <div class="flow">
     <div class="step c-teal"><b>hubs</b>1</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>routes</b>6 per hub</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>shipments</b>many per route</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>attempts</b>1 to 3 per tried shipment</div>
+    <div class="arrow frag" data-frag="r">→</div>
+    <div class="step c-cyan frag" data-frag="r"><b>routes</b>6 per hub</div>
+    <div class="arrow frag" data-frag="s">→</div>
+    <div class="step c-coral frag" data-frag="s"><b>shipments</b>many per route</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-purple frag" data-frag="a"><b>attempts</b>1 to 3 per tried shipment</div>
   </div>
-  <div class="callout tip mt"><b>Read it as a promise.</b> Joining down an arrow keeps the count of the lower table; joining a total from the upper table down an arrow repeats it.</div>
-  <aside class="notes"><p>Cardinality is the number of matches one row can have on the other side. Ask: if we join shipments to attempts, which table's row count do we get? (The attempts', 20,185.) Session 3 builds on this exact slide.</p></aside>
+  <div class="callout tip mt frag"><b>Read it as a promise.</b> How many rows one row can match on the other side is the link's <dfn>cardinality</dfn>. Joining down an arrow keeps the count of the lower table, and repeats any total from the upper one.</div>
+  <aside class="notes"><p>The first line names the join: following a foreign key to the table it points at. Then one press per link (routes, shipments, attempts), saying each count. Before the last press ask: if we join shipments to attempts, which table's row count do we get? (The attempts', 20,185.) Last press: that count of matches per row is the cardinality, and what it promises. Session 3 builds on this exact slide.</p></aside>
 </section>
 
 <section class="slide" id="orphans" data-lo="LO1">
@@ -169,12 +182,12 @@ WHERE NOT EXISTS (
   SELECT 1 FROM customers c
   WHERE c.customer_id = s.customer_id);</code></pre>
     <ul class="bullets small">
-      <li>An orphan drops out of an inner join <b>silently</b></li>
-      <li>Check every foreign key once: five links, five counts</li>
-      <li>At the courier company all five links find their parent: write that down, it is evidence</li>
+      <li class="frag">An orphan drops out of a join <b>silently</b></li>
+      <li class="frag">Check every foreign key once: five links, five counts</li>
+      <li class="frag">All five links find their parent here: write that down, it is evidence</li>
     </ul>
   </div>
-  <aside class="notes"><p>This is the first anti join of the week, written with NOT EXISTS; Session 3 adds the ANTI JOIN form. Zero orphans is a result worth recording in the grain sheet.</p></aside>
+  <aside class="notes"><p>Read the query first: shipments whose customer_id finds no customer. One press per line; before the last, ask how many orphans they expect. This is the first anti join of the week, written with NOT EXISTS; Session 3 names it and adds the ANTI JOIN form. Zero orphans is a result worth recording in the grain sheet.</p></aside>
 </section>
 
 <section class="slide" id="minimal-view" data-lo="LO1">
@@ -182,18 +195,18 @@ WHERE NOT EXISTS (
   <h2>Expose only what the analysis needs, and label every table</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li><b>customers</b> holds names, phone numbers and addresses: personal data under the PDPL</li>
-      <li>The PDPL limits personal data to the minimum the purpose needs</li>
-      <li>A district analysis needs <code>customer_id</code>, <code>city</code>, <code>district_ar</code> and nothing else</li>
+      <li><b>customers</b> holds names, phone numbers and addresses, which identify a person: <dfn>personal data</dfn> under the Personal Data Protection Law (PDPL)</li>
+      <li class="frag">The PDPL limits personal data to the minimum the purpose needs</li>
+      <li class="frag">A district analysis needs <code>customer_id</code>, <code>city</code>, <code>district_ar</code> and nothing else</li>
     </ul>
-    <div class="card c-purple"><h4>Classification label</h4><p class="small mb0">The NDMO Data Classification Policy has four levels: Top Secret, Secret, Restricted, Public. Label each table you produce with one.</p></div>
+    <div class="card c-purple frag"><h4>Classification label</h4><p class="small mb0">The Data Classification Policy of the National Data Management Office (NDMO) has four levels: Top Secret, Secret, Restricted, Public. Label each table with one.</p></div>
   </div>
-  <aside class="notes"><p>The data protection officer asks for this in the Lab 1.1 stretch. Which level a given table gets is the organisation's decision under the policy; the course labels customer data Restricted as a working example and says why. Sources: Personal Data Protection Law (minimum necessary for the purpose); NDMO Data Classification Policy (the four levels).</p></aside>
+  <aside class="notes"><p>One press per line, then the label. The data protection officer asks for this in the Lab 1.1 stretch. Which level a given table gets is the organisation's decision under the policy; the course labels customer data Restricted as a working example and says why. Sources: Personal Data Protection Law (minimum necessary for the purpose); NDMO Data Classification Policy (the four levels).</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO1">
   <div class="kicker">Checkpoint</div>
-  <h2>What is the grain of the couriers table?</h2>
+  <h2>Which grain fits the couriers table?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
     <p class="lead">couriers has 102 rows, 96 distinct <code>courier_id</code> values, no NULL ids, and columns <code>valid_from</code> and <code>valid_to</code>. What does one row mean?</p>
     <div class="opts">
@@ -225,39 +238,39 @@ WHERE service = 'express'
 ORDER BY fee_sar DESC
 LIMIT 5;</code></pre>
     <ul class="bullets small">
-      <li>SELECT names the columns, FROM the table, WHERE the rows</li>
       <li>AND, OR, NOT combine conditions; brackets make the order explicit</li>
-      <li>The pre-work covered this; today is about the rows WHERE throws away without telling you</li>
+      <li class="frag">Today: the rows WHERE throws away without telling you</li>
     </ul>
   </div>
-  <aside class="notes"><p>A recap of the pre-work (00_prework). Run it live if the room is mixed. Then ask: "which rows does WHERE drop?" and hold the answer for the next slide: not only the FALSE ones.</p></aside>
+  <aside class="notes"><p>The query is the pre-work's (00_prework); the refresher slide named its parts. Run it live if the room is mixed. Press for today's question, then ask: "which rows does WHERE drop?" and hold the answer for the next slide: not only the FALSE ones.</p></aside>
 </section>
 
 <section class="slide" id="three-valued-logic" data-lo="LO1 LO2">
-  <div class="kicker">NULL means "unknown"</div>
-  <h2>A comparison with NULL is neither true nor false: it is UNKNOWN</h2>
+  <div class="kicker">Comparing with a missing value</div>
+  <h2>What does a comparison with NULL return?</h2>
   <table class="t">
     <tr><th>Expression</th><th>Result</th></tr>
     <tr><td><code>'refused' &lt;&gt; 'refused'</code></td><td>FALSE</td></tr>
     <tr><td><code>'damaged' &lt;&gt; 'refused'</code></td><td>TRUE</td></tr>
-    <tr class="hl"><td><code>NULL &lt;&gt; 'refused'</code></td><td>UNKNOWN: the row is dropped</td></tr>
-    <tr class="hl"><td><code>NULL = NULL</code></td><td>UNKNOWN</td></tr>
-    <tr><td><code>NULL IS NULL</code></td><td>TRUE</td></tr>
+    <tr class="hl"><td><code>NULL &lt;&gt; 'refused'</code></td><td class="frag">UNKNOWN: the row is dropped</td></tr>
+    <tr class="hl"><td><code>NULL = NULL</code></td><td class="frag">UNKNOWN</td></tr>
+    <tr><td><code>NULL IS NULL</code></td><td class="frag">TRUE</td></tr>
   </table>
-  <aside class="notes"><p>Three-valued logic: TRUE, FALSE, UNKNOWN. WHERE keeps TRUE only. NOT UNKNOWN is still UNKNOWN, which is why F4 in the lab (NOT (failure_reason = 'refused')) gives the same answer as F1. Source: DuckDB documentation on NULL values.</p></aside>
+  <p class="small mt-s frag">Neither true nor false: a third value. Logic with TRUE, FALSE and UNKNOWN is <dfn>three-valued logic</dfn>; WHERE keeps TRUE only.</p>
+  <aside class="notes"><p>The first two rows are easy. Before each press ask what the next row gives: most say TRUE for NULL &lt;&gt; 'refused' and TRUE for NULL = NULL. Three presses, then the name. Three-valued logic: TRUE, FALSE, UNKNOWN. WHERE keeps TRUE only. NOT UNKNOWN is still UNKNOWN, which is why F4 in the lab (NOT (failure_reason = 'refused')) gives the same answer as F1. Source: DuckDB documentation on NULL values.</p></aside>
 </section>
 
 <section class="slide" id="not-refused-trap" data-lo="LO1 LO2">
-  <div class="kicker">Measured in Lab 1.2</div>
-  <h2>"Every attempt that was not refused" returned 3,543 of 20,185</h2>
+  <div class="kicker">A filter that loses rows</div>
+  <h2>How many of 20,185 attempts were "not refused"?</h2>
   <div class="cols cols-2">
     <div class="bars">
-      <div class="row"><span>failure_reason &lt;&gt; 'refused'</span><div class="bar c-coral" style="--w:18%"></div><span class="val">3,543</span></div>
-      <div class="row"><span>IS DISTINCT FROM 'refused'</span><div class="bar c-teal" style="--w:98%"></div><span class="val">19,773</span></div>
+      <div class="row frag"><span>failure_reason &lt;&gt; 'refused'</span><div class="bar c-coral" style="--w:18%"></div><span class="val">3,543</span></div>
+      <div class="row frag"><span>IS DISTINCT FROM 'refused'</span><div class="bar c-teal" style="--w:98%"></div><span class="val">19,773</span></div>
     </div>
-    <div class="card c-coral flat"><h4>Where 16,230 rows went</h4><p class="small mb0">A delivered attempt has no failure reason. Its NULL makes the comparison UNKNOWN, so every delivered attempt disappears.</p></div>
+    <div class="card c-coral flat frag"><h4>Where 16,230 rows went</h4><p class="small mb0">A delivered attempt has no failure reason. Its NULL makes the comparison UNKNOWN, so every delivered attempt disappears.</p></div>
   </div>
-  <aside class="notes"><p>Numbers from Lab 1.2: 20,185 attempts, 3,955 failed, 412 refused. The question meant 20,185 minus 412. Three fixes all give 19,773: IS DISTINCT FROM, coalesce(failure_reason, '') &lt;&gt; 'refused', or an explicit OR failure_reason IS NULL.</p></aside>
+  <aside class="notes"><p>Ask first: 412 attempts were refused, so how many should the filter keep? Press: what failure_reason &lt;&gt; 'refused' returned. Press: the same question asked with IS DISTINCT FROM. Press: where the 16,230 rows went. Numbers from Lab 1.2: 20,185 attempts, 3,955 failed, 412 refused. The question meant 20,185 minus 412. Three fixes all give 19,773: IS DISTINCT FROM, coalesce(failure_reason, '') &lt;&gt; 'refused', or an explicit OR failure_reason IS NULL.</p></aside>
 </section>
 
 <section class="slide" id="not-in-null" data-lo="LO1 LO2">
@@ -274,24 +287,24 @@ WHERE NOT EXISTS (SELECT 1 FROM blocked b
                   WHERE b.customer_id = s.customer_id);
 -- 16,970</code></pre>
     <ul class="bullets small">
-      <li><code>x NOT IN (a, b, NULL)</code> means <code>x &lt;&gt; a AND x &lt;&gt; b AND x &lt;&gt; NULL</code></li>
-      <li>The last part is UNKNOWN, so no row is ever TRUE</li>
-      <li><b>NOT EXISTS</b> asks a different question and has no such trap</li>
+      <li class="frag"><code>x NOT IN (a, b, NULL)</code> means <code>x &lt;&gt; a AND x &lt;&gt; b AND x &lt;&gt; NULL</code></li>
+      <li class="frag">The last part is UNKNOWN, so no row is ever TRUE</li>
+      <li class="frag"><b>NOT EXISTS</b> asks a different question and has no such trap</li>
     </ul>
   </div>
-  <aside class="notes"><p>From Lab 1.2. The block list has four customers with 17 shipments between them, so the right answer is 16,987 minus 17. Stress that the query does not fail: it returns a plausible-looking zero, which a report would show as "no shipments outside the block list".</p></aside>
+  <aside class="notes"><p>Read both queries and their results, then one press per line: what NOT IN means, why it is never TRUE, and the fix. From Lab 1.2. The block list has four customers with 17 shipments between them, so the right answer is 16,987 minus 17. Stress that the query does not fail: it returns a plausible-looking zero, which a report would show as "no shipments outside the block list".</p></aside>
 </section>
 
 <section class="slide" id="two-spellings-of-none" data-lo="LO1 LO2">
   <div class="kicker">NULL and zero are different answers</div>
-  <h2>Prepaid shipments say "no cash" in two ways, and averages notice</h2>
+  <h2>Prepaid shipments say "no cash" in two ways</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">10,052</div><div class="lbl">prepaid with NULL</div></div>
-    <div class="stat"><div class="big">199</div><div class="lbl">prepaid with 0.00</div></div>
-    <div class="stat"><div class="big">460.53 · 474.13</div><div class="lbl">avg over every row · over COD shipments</div></div>
+    <div class="stat frag"><div class="big">199</div><div class="lbl">prepaid with 0.00</div></div>
+    <div class="stat frag"><div class="big">460.53 · 474.13</div><div class="lbl">avg over every row · over COD shipments</div></div>
   </div>
-  <p class="small mt">Aggregates skip NULL but count zero. The 199 zeros pull the average of every non-NULL value below the true average cash collected per COD shipment.</p>
-  <aside class="notes"><p>Numbers from Lab 1.2. avg(cod_amount_sar) skips the 10,052 NULLs but includes the 199 zeros, giving 460.53; the question was the average over the 6,736 COD shipments, 474.13. This is a cleaning-log entry: two spellings of "none", how many of each, which one we keep.</p></aside>
+  <p class="small mt frag">Aggregates skip NULL but count zero: the 199 zeros pull the average below the true cash collected per COD shipment.</p>
+  <aside class="notes"><p>Press for the 199 zeros. Before the next press ask: does avg(cod_amount_sar) count the NULLs, the zeros, both or neither? Press: the two averages. Press: why they differ. Numbers from Lab 1.2. avg(cod_amount_sar) skips the 10,052 NULLs but includes the 199 zeros, giving 460.53; the question was the average over the 6,736 COD shipments, 474.13. This is a cleaning-log entry: two spellings of "none", how many of each, which one we keep.</p></aside>
 </section>
 
 <section class="slide" id="null-toolkit" data-lo="LO2">
@@ -343,25 +356,25 @@ WHERE NOT EXISTS (SELECT 1 FROM blocked b
       <tr><td>MX2609030009</td><td>1</td><td>delivered</td></tr>
     </table>
     <ul class="bullets small">
-      <li>Two shipments, four attempts: the join returns <b>four</b> rows</li>
-      <li>Every column of the shipment is repeated on each of its attempts, <b>fee included</b></li>
-      <li>The result has the grain of the many side</li>
+      <li class="frag">Two shipments, four attempts: the join returns <b>four</b> rows</li>
+      <li class="frag">Every column of the shipment is repeated on each of its attempts, <b>fee included</b></li>
+      <li class="frag">The result has the grain of the many side</li>
     </ul>
   </div>
-  <aside class="notes"><p>The rows are illustrative of the shape; the ids follow the data's format. Ask: if we sum fee_sar over these four rows, how many times is the first shipment's fee counted? Three.</p></aside>
+  <aside class="notes"><p>The rows are illustrative of the shape; the ids follow the data's format. Press: four rows. Before the second press ask: if we sum fee_sar over these four rows, how many times is the first shipment's fee counted? Three. Press: the repeat, fee included. Press: the grain of the result.</p></aside>
 </section>
 
 <section class="slide" id="join-kinds" data-lo="LO1 LO2">
   <div class="kicker">Four joins you will use</div>
-  <h2>Inner, left, semi and anti joins answer different questions</h2>
+  <h2>Each kind of join answers a different question</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>INNER</h4><p class="small mb0">Pairs that match. Unmatched rows on either side disappear.</p></div>
-    <div class="card c-cyan"><h4>LEFT</h4><p class="small mb0">Every left row; NULLs where nothing matched. Still repeats on many matches.</p></div>
-    <div class="card c-purple"><h4>SEMI</h4><p class="small mb0">Left rows with at least one match, each once. <code>EXISTS</code>.</p></div>
-    <div class="card c-coral"><h4>ANTI</h4><p class="small mb0">Left rows with no match. <code>NOT EXISTS</code>.</p></div>
+    <div class="card c-teal"><h4><dfn>Inner join</dfn></h4><p class="small mb0">Pairs that match. Unmatched rows on either side disappear.</p></div>
+    <div class="card c-cyan frag"><h4><dfn>Left join</dfn></h4><p class="small mb0">Every left row; NULLs where nothing matched. Still repeats on many matches.</p></div>
+    <div class="card c-purple frag"><h4><dfn>Semi join</dfn></h4><p class="small mb0">Left rows with at least one match, each once. <code>EXISTS</code>.</p></div>
+    <div class="card c-coral frag" data-frag="anti"><h4><dfn>Anti join</dfn></h4><p class="small mb0">Left rows with no match. <code>NOT EXISTS</code>.</p></div>
   </div>
-  <p class="small mt">DuckDB also writes the last two as <code>SEMI JOIN</code> and <code>ANTI JOIN</code>; other engines use <code>EXISTS</code>, which works everywhere.</p>
-  <aside class="notes"><p>Semi and anti joins never multiply rows: that makes them the right tool for "shipments that had a failed attempt" or "shipments nobody tried". Source: DuckDB documentation; SEMI and ANTI JOIN are DuckDB syntax, EXISTS is standard SQL.</p></aside>
+  <p class="small mt frag" data-frag="anti">DuckDB also writes the last two as <code>SEMI JOIN</code> and <code>ANTI JOIN</code>; other engines use <code>EXISTS</code>, which works everywhere.</p>
+  <aside class="notes"><p>One card per press, each read as its question: which pairs match (inner join); every left row, matched or not (left join); which left rows have a match (semi join); which have none (anti join, with the note on spelling). Semi and anti joins never multiply rows: that makes them the right tool for "shipments that had a failed attempt" or "shipments nobody tried". Source: DuckDB documentation; SEMI and ANTI JOIN are DuckDB syntax, EXISTS is standard SQL.</p></aside>
 </section>
 
 <section class="slide" id="predict-row-count" data-lo="LO1">
@@ -369,25 +382,25 @@ WHERE NOT EXISTS (SELECT 1 FROM blocked b
   <h2>Predict the row count of a join from the grain</h2>
   <table class="t small">
     <tr><th>Join</th><th>Cardinality</th><th class="num">Rows</th></tr>
-    <tr><td>shipments to hubs</td><td>many to one</td><td class="num">16,987</td></tr>
-    <tr><td>shipments to attempts</td><td>one to many</td><td class="num">20,185</td></tr>
-    <tr><td>shipments LEFT JOIN attempts</td><td>one to many, keep all</td><td class="num">20,653</td></tr>
-    <tr class="hl"><td>attempts to couriers on courier_id</td><td>many to many, by the stints</td><td class="num">21,519</td></tr>
-    <tr><td>shipments SEMI JOIN attempts</td><td>existence</td><td class="num">16,519</td></tr>
+    <tr><td>shipments to hubs</td><td>many to one</td><td class="num frag">16,987</td></tr>
+    <tr><td>shipments to attempts</td><td>one to many</td><td class="num frag">20,185</td></tr>
+    <tr><td>shipments LEFT JOIN attempts</td><td>one to many, keep all</td><td class="num frag">20,653</td></tr>
+    <tr class="hl"><td>attempts to couriers on courier_id</td><td>many to many, by the stints</td><td class="num frag">21,519</td></tr>
+    <tr><td>shipments SEMI JOIN attempts</td><td>existence</td><td class="num frag">16,519</td></tr>
   </table>
-  <aside class="notes"><p>All five are from Lab 1.3. The highlighted row is the trap from Session 1: the 1,334 attempts by the six couriers who moved hub each match two stints, so 20,185 plus 1,334 is 21,519. The left join adds the 468 shipments that were never tried (20,653 minus 20,185).</p></aside>
+  <aside class="notes"><p>One press per row: before each, ask the room for the row count from the grain and the cardinality. All five are from Lab 1.3. The highlighted row is the trap from Session 1: the 1,334 attempts by the six couriers who moved hub each match two stints, so 20,185 plus 1,334 is 21,519. The left join adds the 468 shipments that were never tried (20,653 minus 20,185).</p></aside>
 </section>
 
 <section class="slide" id="lead-revenue" data-lo="LO1 LO2">
-  <div class="kicker">Measured in Lab 1.3</div>
+  <div class="kicker">A revenue total after a join</div>
   <h2>A join to attempts added 35,985 riyals to September's revenue</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">204,121</div><div class="lbl">The lead's total, joined to attempts</div></div>
-    <div class="stat"><div class="big">168,136</div><div class="lbl">the shipments alone</div></div>
-    <div class="stat"><div class="big">21%</div><div class="lbl">inflation, worst at City C5 South</div></div>
+    <div class="stat frag"><div class="big">168,136</div><div class="lbl">the shipments alone</div></div>
+    <div class="stat frag"><div class="big">21%</div><div class="lbl">inflation, worst at City C5 South</div></div>
   </div>
-  <p class="small mt">Every shipment that needed a second or third attempt paid its fee again. The more failures a hub has, the more it is inflated.</p>
-  <aside class="notes"><p>Numbers from Lab 1.3: 204,121.38 against 168,136.04 in riyals, delivered shipments created in September. H02 is inflated by 8,654 riyals. The query never errors; the total looks plausible; only a reconciliation with the shipments table catches it.</p></aside>
+  <p class="small mt frag">Every shipment with a second or third attempt paid its fee again. A join that repeats rows like this is a <dfn>fan-out</dfn>: more failures, more inflation.</p>
+  <aside class="notes"><p>Press: the shipments alone. Press: the inflation. Last press: why, and its name, fan-out, used for the rest of the course. Numbers from Lab 1.3: 204,121.38 against 168,136.04 in riyals, delivered shipments created in September. H02 is inflated by 8,654 riyals. The query never errors; the total looks plausible; only a reconciliation with the shipments table catches it.</p></aside>
 </section>
 
 <section class="slide" id="aggregate-before-join" data-lo="LO2">
@@ -403,12 +416,12 @@ WHERE s.status = 'delivered'
               WHERE a.shipment_id = s.shipment_id)
 GROUP BY s.dest_hub;</code></pre>
     <ul class="bullets small">
-      <li><b>EXISTS</b>: the condition reads the attempts without multiplying shipments</li>
-      <li><b>Aggregate first</b>: one row per shipment in a CTE, then join</li>
-      <li><b>Reconcile</b>: the fixed total must equal the sum over shipments alone</li>
+      <li class="frag"><b>EXISTS</b>: the condition reads the attempts without multiplying shipments</li>
+      <li class="frag"><b>Aggregate first</b>: reduce the attempts to one row per shipment, then join</li>
+      <li class="frag"><b>Reconcile</b>: the fixed total must equal the sum over shipments alone</li>
     </ul>
   </div>
-  <aside class="notes"><p>The half-open date range (>= first day, &lt; first day of next month) is deliberate: it catches every time on the last day. Day 2 Lab 2.4 has a query that gets this wrong with BETWEEN.</p></aside>
+  <aside class="notes"><p>Read the query, then one press per way out: EXISTS (the query shown), aggregating first (Session 4 writes it as a named step), and the reconciliation that proves either. The half-open date range (>= first day, &lt; first day of next month) is deliberate: it catches every time on the last day. Day 2 Lab 2.4 has a query that gets this wrong with BETWEEN.</p></aside>
 </section>
 
 <section class="slide" id="anti-join-untried" data-lo="LO2">
@@ -419,14 +432,14 @@ GROUP BY s.dest_hub;</code></pre>
 FROM shipments s
 ANTI JOIN delivery_attempts a USING (shipment_id)
 GROUP BY ALL;</code></pre>
-    <table class="t small">
+    <table class="t small frag">
       <tr><th>status</th><th class="num">shipments</th></tr>
       <tr><td>cancelled</td><td class="num">236</td></tr>
       <tr><td>in_transit</td><td class="num">232</td></tr>
     </table>
   </div>
-  <p class="small mt">Check: 468 is exactly what the left join added. Two ways to the same number is a test.</p>
-  <aside class="notes"><p>From Lab 1.3. The in-transit ones were created in the last two days of October and not yet tried at the export. 41 more in-transit shipments do have a failed attempt; they appear in Day 2's sequences.</p></aside>
+  <p class="small mt frag">Check: 468 is exactly what the left join added. Two ways to the same number is a test.</p>
+  <aside class="notes"><p>Read the query; before the press ask which statuses the untried shipments will have. Press: the two statuses. Press: the check against the left join. From Lab 1.3. The in-transit ones were created in the last two days of October and not yet tried at the export. 41 more in-transit shipments do have a failed attempt; they appear in Day 2's sequences.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO1">
@@ -454,7 +467,7 @@ GROUP BY ALL;</code></pre>
 
 <section class="slide" id="group-by-changes-grain" data-lo="LO2">
   <div class="kicker">Grouping</div>
-  <h2>GROUP BY changes the grain to one row per group</h2>
+  <h2>Which grain comes out of a GROUP BY?</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="sql"><code class="language-sql">SELECT dest_hub,
        count(*)      AS shipments,
@@ -463,12 +476,12 @@ GROUP BY ALL;</code></pre>
 FROM shipments
 GROUP BY dest_hub;</code></pre>
     <ul class="bullets small">
-      <li>Input grain: one row per shipment. Output grain: <b>one row per hub</b></li>
-      <li>Every column in SELECT is either grouped or aggregated</li>
-      <li><code>avg</code> skips the 260 shipments with no weight: say so in the report</li>
+      <li class="frag">Input grain: one row per shipment. Output grain: <b>one row per hub</b></li>
+      <li class="frag">Every column in SELECT is either grouped or aggregated</li>
+      <li class="frag"><code>avg</code> skips the 260 shipments with no weight: say so in the report</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask: what is the grain after this query? If someone says "per shipment", rewrite the grain sentence for the output. The 260 missing weights are from the profile in Lab 1.2.</p></aside>
+  <aside class="notes"><p>Before the first press ask: what is the grain after this query? If someone says "per shipment", rewrite the grain sentence for the output. Press: the answer, one row per hub. Press: the rule for SELECT. Press: what avg leaves out. The 260 missing weights are from the profile in Lab 1.2.</p></aside>
 </section>
 
 <section class="slide" id="filter-inside-group" data-lo="LO2">
@@ -489,21 +502,21 @@ GROUP BY dest_hub;</code></pre>
   <h2>WHERE filters rows before grouping; HAVING filters groups after</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · FROM</b>the rows</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · WHERE</b>keep rows</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · GROUP BY</b>one row per group</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · HAVING</b>keep groups</div>
-    <div class="arrow">→</div>
-    <div class="step c-navy"><b>5 · SELECT</b>the columns</div>
+    <div class="arrow frag" data-frag="w">→</div>
+    <div class="step c-cyan frag" data-frag="w"><b>2 · WHERE</b>keep rows</div>
+    <div class="arrow frag" data-frag="g">→</div>
+    <div class="step c-purple frag" data-frag="g"><b>3 · GROUP BY</b>one row per group</div>
+    <div class="arrow frag" data-frag="h">→</div>
+    <div class="step c-coral frag" data-frag="h"><b>4 · HAVING</b>keep groups</div>
+    <div class="arrow frag" data-frag="s">→</div>
+    <div class="step c-navy frag" data-frag="s"><b>5 · SELECT</b>the columns</div>
   </div>
-  <div class="callout tip mt"><b>In Lab 1.4.</b> "Failed attempts only" is a WHERE; "hubs where over 25% of failures are address not found" is a HAVING.</div>
-  <aside class="notes"><p>This is the logical order, not the order you write. It explains why an alias from SELECT is not visible in WHERE in most engines (DuckDB is more lenient). Three hubs pass the HAVING in the lab: City C5 North, City C3 North and City C1.</p></aside>
+  <div class="callout tip mt frag"><b>Example.</b> "Failed attempts only" is a WHERE; "hubs where over 25% of failures are address not found" is a HAVING.</div>
+  <aside class="notes"><p>One press per step, then the example, which is Lab 1.4 q4. This is the logical order, not the order you write. It explains why an alias from SELECT is not visible in WHERE in most engines (DuckDB is more lenient). Three hubs pass the HAVING in the lab: City C5 North, City C3 North and City C1.</p></aside>
 </section>
 
 <section class="slide" id="ctes-in-steps" data-lo="LO2">
-  <div class="kicker">Common table expressions</div>
+  <div class="kicker">Named steps</div>
   <h2>Build a query from named steps, and count each step</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 1.4 · q2"><code class="language-sql">WITH per_shipment AS (     -- one row per tried shipment
@@ -517,16 +530,17 @@ SELECT s.dest_hub,
 FROM per_shipment JOIN shipments s USING (shipment_id)
 GROUP BY s.dest_hub;</code></pre>
     <ul class="bullets small">
-      <li>The CTE reduces attempts to <b>one row per shipment</b> first</li>
-      <li>So the join back to shipments is one to one: no fan-out</li>
-      <li>Run <code>SELECT count(*) FROM per_shipment</code> on its own: 16,519</li>
+      <li>A step named in WITH is a <dfn data-term="common table expression|CTE">common table expression</dfn> (CTE)</li>
+      <li class="frag">This CTE reduces attempts to <b>one row per shipment</b> first</li>
+      <li class="frag">So the join back to shipments is one to one: no fan-out</li>
+      <li class="frag">Run <code>SELECT count(*) FROM per_shipment</code> on its own: 16,519</li>
     </ul>
   </div>
-  <aside class="notes"><p>This is "aggregate before you join", the fix of Session 3, written as a step. Debugging a CTE query: replace the final SELECT with SELECT * FROM the step you doubt.</p></aside>
+  <aside class="notes"><p>Name the step first: a common table expression, CTE for short. Then one press per line; before the last, ask for the count of per_shipment: the semi join of Session 3 gave it. This is "aggregate before you join", the fix of Session 3, written as a step. Debugging a CTE query: replace the final SELECT with SELECT * FROM the step you doubt.</p></aside>
 </section>
 
 <section class="slide" id="hub-answers" data-lo="LO2">
-  <div class="kicker">Measured in Lab 1.4</div>
+  <div class="kicker">Success on the first knock</div>
   <h2>City C1 delivers on the first knock three times in four; City C5 North nearly nine in ten</h2>
   <div class="bars">
     <div class="row"><span>City C5 North (H01)</span><div class="bar c-teal" style="--w:88%"></div><span class="val">88.3%</span></div>
@@ -565,15 +579,15 @@ GROUP BY s.dest_hub;</code></pre>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Grain first</h4><p class="small mb0">Write what one row means, then prove the key by counting. couriers was stints, not couriers.</p></div>
-    <div class="card c-coral"><h4>NULL is unknown</h4><p class="small mb0">WHERE drops UNKNOWN rows silently. NOT IN over one NULL returns nothing; NOT EXISTS does not.</p></div>
-    <div class="card c-purple"><h4>Joins multiply</h4><p class="small mb0">Predict the row count. Aggregate, or use EXISTS, before a total meets a many side.</p></div>
+    <div class="card c-coral frag"><h4>NULL is unknown</h4><p class="small mb0">WHERE drops UNKNOWN rows silently. NOT IN over one NULL returns nothing; NOT EXISTS does not.</p></div>
+    <div class="card c-purple frag"><h4>Joins multiply</h4><p class="small mb0">Predict the row count. Aggregate, or use EXISTS, before a total meets a many side.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for the number from today that surprised them most. Common answers: 3,543 instead of 19,773; the 21 percent revenue inflation; 102 rows for 96 couriers.</p></aside>
+  <aside class="notes"><p>One press per card. Then ask each table for the number from today that surprised them most. Common answers: 3,543 instead of 19,773; the 21 percent revenue inflation; 102 rows for 96 couriers.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Tomorrow">
   <div class="kicker">Tomorrow · Day 2</div>
-  <h2>Windows and checks</h2>
-  <p class="lead">Rank routes without losing rows, compare each week with the last, put attempts in order, and test ten queries an assistant wrote. Finish any Day 1 lab at home; Day 2 labs start from a fresh database and need none of today's files.</p>
+  <h2 data-noterm>Windows and checks</h2>
+  <p class="lead">Rank routes without losing rows, compare each week with the last, put attempts in order, and test ten queries an assistant wrote. Day 2 labs need none of today's files.</p>
   <aside class="notes"><p>Ask participants to keep their grain sheet and the ten join predictions: they are evidence for LO1. Each Day 2 lab starts again from M.db().</p></aside>
 </section>
