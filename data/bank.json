@@ -6,7 +6,7 @@
     "code": "FN-104",
     "title": "SQL and Data Wrangling",
     "lang": "en",
-    "version": "2027.2.0"
+    "version": "2027.3.0"
   },
   "questions": [
     {
@@ -310,7 +310,7 @@
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "The export's Customer Phone column holds ten digits, always starting with 05. You will match it against the CRM on Day 4. Which type do you load it as?",
+      "prompt": "The export's Customer Phone column holds ten digits, always starting with 05. You will match it against the customer relationship management system (CRM) on Day 4. Which type do you load it as?",
       "options": [
         "A 64-bit integer, to save memory",
         "A float, to allow missing values",
@@ -445,7 +445,7 @@
         "Treats a small gap as rounding, when every row is a whole record",
         "Believes duplicates are the only way rows change, so re-running the same rule will fix it",
         "",
-        "Fixes the record instead of the pipeline"
+        "Fixes the record instead of finding the cause"
       ],
       "lo": [
         "LO3"

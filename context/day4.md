@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -51,6 +51,8 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - Measure size, read time and types kept
 - Recommend a format for a given use
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#three-uses] One table, three destinations: a partner, an archive, a feed
 
 *The integration engineer's question*
@@ -59,23 +61,25 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **The monthly archive.** Read many times, by analysts, for months. Size and speed matter; types must survive.
 - **An event feed.** Records arrive one at a time and are appended. Each must be complete on its own.
 
-The table is the 16,987 clean shipments from Lab 3.2. Lab 4.1 writes it three ways and measures.
+The table is Day 3's 16,987 clean shipments. Today's lab writes it three ways and measures.
 
 #### [day4#three-formats] Text by rows, records by lines, or typed columns
 
 *What each format stores*
 
+> **Recap.** JSON Lines is a text file with one JSON (JavaScript Object Notation) record per line, as event logs are written.
+
 | Format | Layout | Types stored | Defined by |
 | --- | --- | --- | --- |
 | CSV | rows of text fields | none | RFC 4180 |
 | JSON Lines | one JSON object per line | string, number, true/false, null | jsonlines.org |
-| Parquet | columns, in row groups, compressed | every column's type, in the file | Apache Parquet |
+| Parquet | columnar: each column's values stored together; compressed | every column's type, in the file | Apache Parquet |
 
 JSON has no date type: a timestamp travels as text, and the reader must guess or be told.
 
-#### [day4#format-measures] Parquet is a third the size of CSV and keeps all five types
+#### [day4#format-measures] The same table in three formats, measured
 
-*Measured in Lab 4.1*
+*Size, speed and types*
 
 | Format | Size | Read, best of 7 | Types kept |
 | --- | --- | --- | --- |
@@ -83,11 +87,13 @@ JSON has no date type: a timestamp travels as text, and the reader must guess or
 | JSON Lines | 4,995.1 KB | 101.8 ms | 4 of 5 |
 | Parquet | 600.6 KB | 12.3 ms | 5 of 5 |
 
-CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. CSV reads fastest here because this table is small and its reader is mature.
+Parquet is a third the size of CSV and keeps all five types. CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. CSV reads fastest here because this table is small and its reader is mature.
 
-#### [day4#codecs] Most of Parquet's saving is the column layout; the codec adds the rest
+#### [day4#codecs] One Parquet file, written four ways
 
-*The stretch: compression codecs*
+*Compression*
+
+The method a file is compressed with is its codec.
 
 | Item | Value |
 | --- | --- |
@@ -96,7 +102,7 @@ CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone
 | gzip | 478.6 KB |
 | zstd | 474.7 KB |
 
-Even uncompressed, Parquet is less than half the CSV's 2,017.6 KB.
+Most of the saving is the column layout: even uncompressed, Parquet is less than half the CSV's 2,017.6 KB.
 
 #### [day4#columns-read] A query that needs two columns reads two: 7% of the Parquet file
 
@@ -116,7 +122,7 @@ Most analysis questions touch a few columns. A columnar file lets the reader ski
 
 | Use | Format | Because |
 | --- | --- | --- |
-| a partner whose tools are unknown | CSV + a data dictionary | every tool reads it; the dictionary carries the types |
+| a partner whose tools are unknown | CSV + a data dictionary | every tool reads it; the dictionary lists each column's type and meaning |
 | the monthly archive and analysis | Parquet | smallest, fast, and the types travel in the file |
 | an event feed or API log | JSON Lines | each line is a complete record; appendable |
 
@@ -158,11 +164,15 @@ Write the clean shipment table as CSV, JSON Lines and Parquet, measure size on d
 - Normalise Arabic letters, marks, elongation and digits into keys kept beside the written values
 - Join on the keys in SQL, accept exactly one candidate per account and check the matches
 
-#### [day4#recall-decoding] The files are already decoded: the problem today starts after that
+Course map: Day 4 of 4, session 2 of 4
 
-*Recall from FN-101*
+#### [day4#recall-decoding] The files are already read correctly: the problem today starts after that
 
-| File | As it arrives | Read with (FN-101) |
+*Text that is already correct*
+
+> **Recap.** A file stores text as bytes; its encoding, such as UTF-8 or Windows-1256, says how. Decoding reads them back; the wrong encoding garbles the text.
+
+| File | As it arrives | Read with |
 | --- | --- | --- |
 | CRM customers | UTF-8 | `encoding="utf-8"` |
 | legacy billing export | Windows-1256 | `encoding="cp1256"` |
@@ -170,17 +180,17 @@ Write the clean shipment table as CSV, JSON Lines and Parquet, measure size on d
 
 Lab 4.2's first cell does all three. The names are now correct Arabic text, and most still do not match.
 
-#### [day4#exact-text] Exact text links 630 of 1,800 billing accounts: 35.0%
+#### [day4#exact-text] How many billing accounts does exact text link to the CRM?
 
-*Measured in Lab 4.2*
+*Names as they were written*
 
 - **1,800** billing accounts, legacy and partner
-- **630** equal to a CRM name and phone, character for character
+- **630** equal to a CRM name and phone, character for character: 35.0%
 - **1,170** fail, though the truth file puts every account's customer in the CRM
 
 SQL's `=` and a pandas merge compare text character by character. One different character makes a different name.
 
-#### [day4#code-points] Two names that look alike differ in one code point
+#### [day4#code-points] Two names that look alike differ in one character
 
 *Look at the characters*
 
@@ -188,6 +198,8 @@ SQL's `=` and a pandas merge compare text character by character. One different 
 | --- | --- | --- |
 | billing, account B700006 | افلان فلان الفلاني | `U+0627` ARABIC LETTER ALEF |
 | CRM, the same customer | إفلان فلان الفلاني | `U+0625` ALEF WITH HAMZA BELOW |
+
+Unicode, the standard for the characters of every script, gives each character a number: its code point, written U+ and at least four hexadecimal digits.
 
 ```python
 # file: python
@@ -209,9 +221,9 @@ SQL's `=` and a pandas merge compare text character by character. One different 
 | a split compound | عبد الفلان · عبدالفلان | join عبد to the next word |
 | digits | ٠٥٥١٢٣٤٥٦٧ · 0551234567 | Arabic-Indic to Western; +966 to 0 |
 
-#### [day4#match-rates] Seven rules took the match rate from 35.0% to 98.9%, with no wrong match
+#### [day4#match-rates] Each rule raises the match rate, and none makes a wrong match
 
-*Measured in Lab 4.2*
+*One rule at a time*
 
 | Item | Value |
 | --- | --- |
@@ -224,16 +236,7 @@ SQL's `=` and a pandas merge compare text character by character. One different 
 
 1,800 billing accounts; every match checked against the truth file.
 
-#### [day4#name-not-a-key] A name alone is not a key: 4,000 customers share 65 name keys
-
-*Day 1's keys, again*
-
-- **897,532** rows from a join on the name key alone, for 1,800 accounts
-- **1,780** accounts with exactly one candidate on name and phone
-
-> **What goes wrong.** Matching on the name only: each account fans out to hundreds of customers, as on Day 1.
-
-#### [day4#key-not-value] Normalise into a matching key; keep the name as it was written
+#### [day4#key-not-value] The rules make a matching key, a normalised copy; the name stays as written
 
 *Where the rules go*
 
@@ -247,6 +250,15 @@ pairs = billing.merge(crm, on=["name_key", "phone_key"])
 ```
 
 > **What goes wrong.** Writing the key over the name: a letter is lost for good, and the customer's letter arrives addressed as فلانه.
+
+#### [day4#name-not-a-key] A name alone is not a key: 4,000 customers share 65 name keys
+
+*Day 1's keys, again*
+
+- **897,532** rows from a join on the name key alone, for 1,800 accounts
+- **1,780** accounts with exactly one candidate on name and phone
+
+> **What goes wrong.** Matching on the name only: each account fans out to hundreds of customers, as on Day 1.
 
 #### [day4#keys-in-sql] Store the keys as columns; then SQL joins them like any other key
 
@@ -300,6 +312,8 @@ Count the billing accounts that match the CRM on exact text, find the character 
 - Convert UTC timestamps to Saudi time with a time zone database
 - Find the records whose day changes with the conversion
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#umm-al-qura] The Umm al-Qura calendar is a table, not a formula
 
 *Another calendar*
@@ -324,12 +338,12 @@ Hijri(1448, 3, 1).month_length()
 | System | Writes | Means |
 | --- | --- | --- |
 | billing | 1448/02/18 | a Hijri date, no time |
-| tracking app | 2026-08-02T16:56:11Z | UTC: the Z says so |
+| tracking app | 2026-08-02T16:56:11Z | UTC (Coordinated Universal Time), the world's reference clock: the Z says so |
 | warehouse | 2026-08-02 19:56:11 | Saudi time, but nothing in the text says so |
 
-A time without an offset is only correct inside the system that wrote it.
+A time's distance from UTC, such as plus three hours, is its offset. A time written without one is only correct inside the system that wrote it.
 
-#### [day4#tz-database] Parse as UTC, convert with the zone name, then take the day
+#### [day4#tz-database] Parse as UTC, convert to Saudi time, then take the day
 
 *The method*
 
@@ -341,18 +355,18 @@ saudi = utc.dt.tz_convert("Asia/Riyadh")
 delivered_day = saudi.dt.date
 ```
 
-- Saudi time is UTC+03:00 all year, but write the zone (`Asia/Riyadh`), not "+3": the zone carries its rules
-- Store and send ISO 8601 with the offset: 2026-08-02T19:56:11+03:00
+- A time zone is a named region and its offset rules. Saudi time is UTC+03:00 all year, but write the zone (`Asia/Riyadh`), not "+3": the zone carries its rules
+- Store and send ISO 8601, the international form for dates and times, with the offset: 2026-08-02T19:56:11+03:00
 
-#### [day4#day-changed] 58 deliveries land on the previous day in UTC; 13 change on-time status
+#### [day4#day-changed] Delivery days in UTC and in Saudi time
 
-*Measured in Lab 4.3*
+*Which day a delivery counts on*
 
 - **58** of 2,558 promised shipments change day
 - **13** of them change on-time status
 - **0.5 pt** on-time rate overstated by the UTC day: 89.3% against 88.8%
 
-A delivery in the three hours after midnight, Saudi time, is the evening before in UTC: the UTC report looks better than the truth.
+58 deliveries land on the previous day in UTC, and 13 change on-time status. A delivery in the three hours after midnight, Saudi time, is the evening before in UTC: the UTC report looks better than the truth.
 
 #### [day4#checkpoint-3] Which day was it delivered?
 
@@ -389,6 +403,8 @@ Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the imp
 - Run it lazily and report every failing rule
 - Decide between rejecting a load and quarantining rows
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#daily-batch] A daily file arrives; once loaded, a bad row is in every report
 
 *Every morning*
@@ -399,11 +415,11 @@ Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the imp
 
 Each defect is plausible in a real export. None of them makes a CSV reader fail.
 
-#### [day4#five-kinds] A schema declares five kinds of rule, each named by its failure
+#### [day4#five-kinds] A good batch passes five kinds of rule, each named by its failure
 
 *What a good batch is*
 
-| Kind | Rule in Lab 4.4 |
+| Kind | Rule for the daily file |
 | --- | --- |
 | structure | exactly the twelve columns |
 | type | weight, fee, dates and times parse |
@@ -440,9 +456,9 @@ pa.DataFrameSchema({
 
 > **Takeaway.** Each defect gets one reason: "0.54kg" is "not a number", not also "above 70".
 
-#### [day4#lazy-report] One lazy run reports all eight failing rules on 2 November
+#### [day4#lazy-report] One run reports all eight failing rules on 2 November
 
-*Measured in Lab 4.4*
+*Every failure in one report*
 
 | Rule | Rows | Rule | Rows |
 | --- | --- | --- | --- |
@@ -453,12 +469,12 @@ pa.DataFrameSchema({
 
 Without `lazy=True` the run stops at the first rule, and the producer fixes one problem a day.
 
-#### [day4#reject-or-quarantine] Reject the file when the file is wrong; quarantine rows when rows are
+#### [day4#reject-or-quarantine] Reject the file when the file is wrong; hold back rows when only rows are
 
 *The decision*
 
 - **Reject the batch.** A structure rule fails, or more than 10% of rows fail. Load nothing; tell the producer why. **3 November: no fee_sar column.**
-- **Quarantine rows.** Load the good rows; send the failing ones back with their reasons. **2 November: 18 of 184 rows held, 166 loaded.**
+- **Quarantine rows.** Load the good rows; hold the failing ones apart with their reasons, for the producer: a quarantine. **2 November: 18 of 184 rows held, 166 loaded.**
 
 > **What goes wrong.** Choosing the line after seeing the batch. 18 of 184 is 9.8%, just under 10%: write the rule first, so the same file always gets the same verdict.
 
@@ -493,13 +509,14 @@ Declare a schema with type, range, key and reference rules, run it on a good and
 
 - **Choose a format by its reader.** Parquet for analysis, CSV with a dictionary for partners, JSON Lines for feeds; measure before you claim.
 - **Keys, calendars, clocks.** Match on normalised keys with one candidate; convert Hijri with the official tables and UTC with the zone.
-- **Stop a bad batch at the door.** Declared rules, run lazily, and a reject-or-quarantine decision written before the batch arrives.
+- **Stop a bad batch at the door.** Declared rules, every failure in one report, and a reject-or-quarantine decision written before the batch arrives.
 
 #### [day4#next] The November operations brief, and its live rerun
 
 *Capstone · the brief*
 
 - `uv run python courier_data.py --capstone` writes a new extract: other customers, other volumes, other defects
-- Ten questions for the head of network operations, a pipeline the integration engineer can rerun, a data dictionary with NDMO classification levels, a cleaning log, the validation report
-- Customer ids pseudonymised in every published table
+- Scripts that rebuild every table from the raw files: a pipeline the integration engineer can rerun
+- Ten questions for the head of network operations, a data dictionary with NDMO classification levels, a cleaning log, the validation report
+- Customer ids pseudonymised, replaced by codes only the team can link back, in every published table
 - Ten minutes of live rerun on a batch the assessor brings, then five minutes of questions

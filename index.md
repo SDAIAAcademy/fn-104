@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-104/index.html"
@@ -209,4 +209,4 @@ An analysis-ready dataset and a ten-question operations brief for a new syntheti
 
 SDAIA Academy · Data & AI Foundations Track · SQL and Data Wrangling
 
-Course version 2027.2.0 · engine 1.0.5 · built 2026-12-15 · commit d664f95
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-15 · commit c702d08

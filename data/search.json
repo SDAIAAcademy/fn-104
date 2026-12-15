@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T06:29:08Z",
-    "version": "2027.2.0",
-    "commit": "d664f95"
+    "at": "2026-12-15T22:33:39Z",
+    "version": "2027.3.0",
+    "commit": "c702d08"
   },
   "lang": "en",
   "dir": "ltr",
@@ -24,7 +24,7 @@
       "n": 2,
       "session": 0,
       "title": "Four days of answering from data, and proving the answer right",
-      "text": "The course at a glance Four days of answering from data, and proving the answer right Day 1 · Query with care Grain and keys, NULL, joins that do not double count, grouping in steps. Day 2 · Windows and checks Ranking, change over time, sequences of events, testing queries. Day 3 · Dataframes Types, missing values, duplicates, reshaping, one step in two engines. Day 4 · The boundary File formats, Arabic names as matching keys, Hijri dates and time zones, batch checks. Day 5 · Capstone. An analysis-ready dataset and a ten-question operations brief on a new extract, then a live rerun on a batch you have not seen.",
+      "text": "The course at a glance Four days of answering from data, and proving the answer right Day 1 · Query with care What one row means, missing values, combining tables, totals in steps. Day 2 · Windows and checks Ranking, change over time, events in order, testing queries. Day 3 · Wrangle with dataframes Raw files typed, cleaned and reshaped; one step done two ways. Day 4 · Formats, text and validation File formats, matching Arabic names, Hijri dates and clocks, daily checks. Day 5 · Capstone. An operations brief on a new extract, then a live rerun on a batch you have not seen.",
       "href": "../slides/day1.html#four-days-one-courier"
     },
     {
@@ -33,7 +33,7 @@
       "n": 3,
       "session": 0,
       "title": "Predict the result, then run the query, then explain the difference",
-      "text": "How this course works Predict the result, then run the query, then explain the difference Predict first Write the row count or the number before you press run. A wrong prediction is where the learning is. Prove it Every answer is checked: against a count, a second query, or a known result. Log it Every dropped or changed row goes into a cleaning log that someone else can audit. AI policy. AI off for predictions, first attempts at the query labs and the supervised check. A tutor on Days 3 and 4. In the capstone an assistant may write queries; each one is tested against a known answer.",
+      "text": "How this course works Predict the result, then run the query, then explain the difference Predict first Write the row count or the number before you press run. A wrong prediction is where the learning is. Prove it Every answer is checked: against a count, a second query, or a known result. Log it Every dropped or changed row goes into a cleaning log that someone else can audit. AI policy. AI off for predictions, first attempts at query labs and the supervised check. A tutor on Days 3 and 4. In the capstone an assistant may write queries, each tested against a known answer.",
       "href": "../slides/day1.html#predict-then-run"
     },
     {
@@ -42,7 +42,7 @@
       "n": 4,
       "session": 0,
       "title": "A parcel courier company: eight hubs, six cities, every parcel to a door",
-      "text": "One case study all week A parcel courier company: eight hubs, six cities, every parcel to a door The case organisation, a fictional courier company (شركة توصيل طرود). Three months of synthetic data, August to October 2026: 16,987 shipments and 20,185 delivery attempts. Head of network operations Owns the questions the team needs answered. Hub performance lead Keeps a hand-made sheet and a revenue query. Operations analyst Your role this week.",
+      "text": "One case study all week A parcel courier company: eight hubs, six cities, every parcel to a door The case organisation, a fictional courier company (شركة توصيل طرود). Three months of generated data, August to October 2026: 16,987 shipments and 20,185 delivery attempts. Head of network operations Owns the questions the team needs answered. Hub performance lead Keeps a hand-made sheet and a revenue query. Operations analyst Your role this week.",
       "href": "../slides/day1.html#courier-case"
     },
     {
@@ -50,8 +50,8 @@
       "id": "six-tables",
       "n": 5,
       "session": 0,
-      "title": "Six tables, exported every night, with no keys declared",
-      "text": "The operations database Six tables, exported every night, with no keys declared Table Rows What it is about hubs 8 the hubs and their cities routes 48 six delivery routes per hub couriers 102 the couriers and their hubs customers 4,000 who receives parcels: personal data shipments 16,987 parcels, fees, cash on delivery delivery_attempts 20,185 each knock on a door An embedded analytical database DuckDB runs inside the notebook: no server, no install beyond the package. SQLite would do the same job. A fresh copy every lab M.db() loads the six tables into memory. Nothing you do can break the next lab.",
+      "title": "Six tables, exported every night as they are",
+      "text": "The operations database Six tables, exported every night as they are Table Rows What it is about hubs 8 the hubs and their cities routes 48 six delivery routes per hub couriers 102 the couriers and their hubs customers 4,000 who receives parcels: names, phones shipments 16,987 parcels, fees, cash on delivery (COD) delivery_attempts 20,185 each knock on a door An embedded analytical database DuckDB runs inside the notebook: no server to install. SQLite would do the same job. A fresh copy every lab M.db() loads the six tables into memory. Nothing you do can break the next lab.",
       "href": "../slides/day1.html#six-tables"
     },
     {
@@ -74,26 +74,44 @@
     },
     {
       "deck": "day1",
-      "id": "s1",
+      "id": "course-map",
       "n": 8,
+      "session": 0,
+      "title": "The course at a glance",
+      "text": "SQL and Data Wrangling The course at a glance Day 1 You are here Query with care Grain, keys and cardinality Lab 1.1 Filters and NULL Lab 1.2 Joins that do not double count Lab 1.3 Grouping and common table expressions Lab 1.4 Day 2 Windows and checks Ranking and top-N Lab 2.1 Change over time Lab 2.2 Sequences of events Lab 2.3 Testing queries Lab 2.4 Day 3 Wrangle with dataframes Loading and typing Lab 3.1 Missing values and duplicates Lab 3.2 Reshape and join Lab 3.3 Same result, two engines Lab 3.4 Day 4 Formats, text and validation Choosing a file format Lab 4.1 Arabic names as matching keys Lab 4.2 Dates and time zones Lab 4.3 Checks that stop a bad batch Lab 4.4 Capstone The operations brief and its live rerun",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "s1",
+      "n": 9,
       "session": 1,
       "title": "Grain, keys and cardinality",
-      "text": "Session 1 Grain, keys and cardinality State the grain of a table as one sentence Confirm a key by comparing rows with distinct, non-null key values Find orphan rows with an anti join 01",
+      "text": "Session 1 Grain, keys and cardinality State the grain of a table as one sentence Confirm a key by comparing rows with distinct, non-null key values Find orphan rows with an anti join 01 Day 1 Query with care You are here Day 2 Windows and checks Day 3 Wrangle with dataframes Day 4 Formats, text and validation Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
       "deck": "day1",
-      "id": "grain-is-a-sentence",
-      "n": 9,
+      "id": "course-assumes",
+      "n": 10,
       "session": 1,
-      "title": "The grain is one sentence: what one row means",
-      "text": "The first question about any table The grain is one sentence: what one row means shipments : one row per shipment delivery_attempts : one row per knock on a door routes : one row per route of a hub Write the grain before any query that sums, counts or joins Why it comes first Every wrong total this week comes from a query that assumed a grain the table does not have.",
+      "title": "What this course assumes",
+      "text": "Refresher What this course assumes SQL (Structured Query Language) asks a database for rows: SELECT names the columns, FROM the table, WHERE the rows to keep A NULL marks a missing value: the cell holds nothing, which is neither 0 nor empty text An aggregate such as count, sum or avg turns many rows into one value; with GROUP BY, one value per group All three are practised in the pre-work notebook, 00_prework.",
+      "href": "../slides/day1.html#course-assumes"
+    },
+    {
+      "deck": "day1",
+      "id": "grain-is-a-sentence",
+      "n": 11,
+      "session": 1,
+      "title": "What does one row of a table mean?",
+      "text": "The first question about any table What does one row of a table mean? shipments : one row per shipment delivery_attempts : one row per knock on a door routes : one row per route of a hub That sentence is the table's grain. Write it before any query that sums, counts or combines tables Why it comes first Every wrong total this week comes from a query that assumed a grain the table does not have.",
       "href": "../slides/day1.html#grain-is-a-sentence"
     },
     {
       "deck": "day1",
       "id": "key-names-the-grain",
-      "n": 10,
+      "n": 12,
       "session": 1,
       "title": "The key is the column, or the columns, the grain names",
       "text": "Keys The key is the column, or the columns, the grain names Kind What it is At the courier company Primary key unique, never NULL; one value per row shipment_id in shipments Composite key two or more columns that are unique together a courier and the day a stint began Foreign key points at the key of another table shipments.customer_id to customers The database here declares none of them. A key you have not counted is a belief.",
@@ -102,7 +120,7 @@
     {
       "deck": "day1",
       "id": "counting-proves-a-key",
-      "n": 11,
+      "n": 13,
       "session": 1,
       "title": "A key holds when rows equal distinct values and no value is NULL",
       "text": "How to prove a key A key holds when rows equal distinct values and no value is NULL SELECT count(*) AS rows, count(DISTINCT (courier_id)) AS keys, count(*) FILTER (WHERE courier_id IS NULL) AS null_keys FROM couriers; 102 · 96 rows and distinct courier ids Not a key Six ids appear twice. The table is not \"one row per courier\".",
@@ -111,52 +129,52 @@
     {
       "deck": "day1",
       "id": "couriers-are-stints",
-      "n": 12,
+      "n": 14,
       "session": 1,
-      "title": "A courier who moves hub gets a second row: the grain is the stint",
-      "text": "What the duplicate rows show A courier who moves hub gets a second row: the grain is the stint courier_id hub_id valid_from valid_to C004 H01 2024-06-03 2026-09-14 C004 H04 2026-09-15 NULL Grain: one row per courier per stint at a hub; key: (courier_id, valid_from) Six couriers moved on 15 September, so 96 couriers make 102 rows",
+      "title": "Two rows for one courier",
+      "text": "What the duplicate rows show Two rows for one courier courier_id hub_id valid_from valid_to C004 H01 2024-06-03 2026-09-14 C004 H04 2026-09-15 NULL Grain: one row per courier per stint at a hub; key: (courier_id, valid_from) A courier who moves hub gets a second row: six couriers moved on 15 September, so 96 couriers make 102 rows",
       "href": "../slides/day1.html#couriers-are-stints"
     },
     {
       "deck": "day1",
       "id": "one-to-many",
-      "n": 13,
+      "n": 15,
       "session": 1,
       "title": "Most links between tables are one to many",
-      "text": "Cardinality Most links between tables are one to many hubs 1 → routes 6 per hub → shipments many per route → attempts 1 to 3 per tried shipment Read it as a promise. Joining down an arrow keeps the count of the lower table; joining a total from the upper table down an arrow repeats it.",
+      "text": "How tables connect Most links between tables are one to many Combining the rows of two tables that match on some columns, most often a foreign key and the key it points at, is a join. hubs 1 → routes 6 per hub → shipments many per route → attempts 1 to 3 per tried shipment Read it as a promise. How many rows one row can match on the other side is the link's cardinality. Joining down an arrow keeps the count of the lower table, and repeats any total from the upper one.",
       "href": "../slides/day1.html#one-to-many"
     },
     {
       "deck": "day1",
       "id": "orphans",
-      "n": 14,
+      "n": 16,
       "session": 1,
       "title": "An orphan is a value that points at nothing",
-      "text": "The other side of a foreign key An orphan is a value that points at nothing SELECT count(*) FROM shipments s WHERE NOT EXISTS ( SELECT 1 FROM customers c WHERE c.customer_id = s.customer_id); An orphan drops out of an inner join silently Check every foreign key once: five links, five counts At the courier company all five links find their parent: write that down, it is evidence",
+      "text": "The other side of a foreign key An orphan is a value that points at nothing SELECT count(*) FROM shipments s WHERE NOT EXISTS ( SELECT 1 FROM customers c WHERE c.customer_id = s.customer_id); An orphan drops out of a join silently Check every foreign key once: five links, five counts All five links find their parent here: write that down, it is evidence",
       "href": "../slides/day1.html#orphans"
     },
     {
       "deck": "day1",
       "id": "minimal-view",
-      "n": 15,
+      "n": 17,
       "session": 1,
       "title": "Expose only what the analysis needs, and label every table",
-      "text": "Responsible use, from the first table Expose only what the analysis needs, and label every table customers holds names, phone numbers and addresses: personal data under the PDPL The PDPL limits personal data to the minimum the purpose needs A district analysis needs customer_id, city, district_ar and nothing else Classification label The NDMO Data Classification Policy has four levels: Top Secret, Secret, Restricted, Public. Label each table you produce with one.",
+      "text": "Responsible use, from the first table Expose only what the analysis needs, and label every table customers holds names, phone numbers and addresses, which identify a person: personal data under the Personal Data Protection Law (PDPL) The PDPL limits personal data to the minimum the purpose needs A district analysis needs customer_id, city, district_ar and nothing else Classification label The Data Classification Policy of the National Data Management Office (NDMO) has four levels: Top Secret, Secret, Restricted, Public. Label each table with one.",
       "href": "../slides/day1.html#minimal-view"
     },
     {
       "deck": "day1",
       "id": "checkpoint-1",
-      "n": 16,
+      "n": 18,
       "session": 1,
-      "title": "What is the grain of the couriers table?",
-      "text": "Checkpoint What is the grain of the couriers table? couriers has 102 rows, 96 distinct courier_id values, no NULL ids, and columns valid_from and valid_to. What does one row mean? One row per courier One row per courier per stint at a hub One row per courier, plus six duplicates to drop One row per hub and its couriers",
+      "title": "Which grain fits the couriers table?",
+      "text": "Checkpoint Which grain fits the couriers table? couriers has 102 rows, 96 distinct courier_id values, no NULL ids, and columns valid_from and valid_to. What does one row mean? One row per courier One row per courier per stint at a hub One row per courier, plus six duplicates to drop One row per hub and its couriers",
       "href": "../slides/day1.html#checkpoint-1"
     },
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 17,
+      "n": 19,
       "session": 1,
       "title": "The grain sheet",
       "text": "Lab 1.1 · 25 min The grain sheet Write the grain and the key of each of the six courier tables, prove each key by counting, find the table whose grain is not what its name says, and check five foreign keys for orphans. Open in Colab Look at the six tables 4 min Write the grain and the key of each table 6 min Confirm each key by counting 8 min Check the foreign keys for orphans 7 min ✱ Stretch: A minimal customer view for analysts, labelled with its classification",
@@ -165,43 +183,43 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 18,
+      "n": 20,
       "session": 2,
       "title": "Filters and NULL",
-      "text": "Session 2 Filters and NULL Predict the result of a filter on a column with NULLs Explain three-valued logic, NOT IN over a NULL and = NULL Rewrite a filter with IS NULL, IS DISTINCT FROM, COALESCE or NOT EXISTS 02",
+      "text": "Session 2 Filters and NULL Predict the result of a filter on a column with NULLs Explain three-valued logic, NOT IN over a NULL and = NULL Rewrite a filter with IS NULL, IS DISTINCT FROM, COALESCE or NOT EXISTS 02 Day 1 Query with care You are here Day 2 Windows and checks Day 3 Wrangle with dataframes Day 4 Formats, text and validation Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
       "deck": "day1",
       "id": "where-keeps-true",
-      "n": 19,
+      "n": 21,
       "session": 2,
       "title": "WHERE keeps the rows for which the condition is TRUE, and only those",
-      "text": "What a filter does WHERE keeps the rows for which the condition is TRUE, and only those SELECT shipment_id, fee_sar FROM shipments WHERE service = 'express' AND fee_sar > 30 ORDER BY fee_sar DESC LIMIT 5; SELECT names the columns, FROM the table, WHERE the rows AND, OR, NOT combine conditions; brackets make the order explicit The pre-work covered this; today is about the rows WHERE throws away without telling you",
+      "text": "What a filter does WHERE keeps the rows for which the condition is TRUE, and only those SELECT shipment_id, fee_sar FROM shipments WHERE service = 'express' AND fee_sar > 30 ORDER BY fee_sar DESC LIMIT 5; AND, OR, NOT combine conditions; brackets make the order explicit Today: the rows WHERE throws away without telling you",
       "href": "../slides/day1.html#where-keeps-true"
     },
     {
       "deck": "day1",
       "id": "three-valued-logic",
-      "n": 20,
+      "n": 22,
       "session": 2,
-      "title": "A comparison with NULL is neither true nor false: it is UNKNOWN",
-      "text": "NULL means \"unknown\" A comparison with NULL is neither true nor false: it is UNKNOWN Expression Result 'refused' <> 'refused' FALSE 'damaged' <> 'refused' TRUE NULL <> 'refused' UNKNOWN: the row is dropped NULL = NULL UNKNOWN NULL IS NULL TRUE",
+      "title": "What does a comparison with NULL return?",
+      "text": "Comparing with a missing value What does a comparison with NULL return? Expression Result 'refused' <> 'refused' FALSE 'damaged' <> 'refused' TRUE NULL <> 'refused' UNKNOWN: the row is dropped NULL = NULL UNKNOWN NULL IS NULL TRUE Neither true nor false: a third value. Logic with TRUE, FALSE and UNKNOWN is three-valued logic; WHERE keeps TRUE only.",
       "href": "../slides/day1.html#three-valued-logic"
     },
     {
       "deck": "day1",
       "id": "not-refused-trap",
-      "n": 21,
+      "n": 23,
       "session": 2,
-      "title": "\"Every attempt that was not refused\" returned 3,543 of 20,185",
-      "text": "Measured in Lab 1.2 \"Every attempt that was not refused\" returned 3,543 of 20,185 failure_reason <> 'refused' 3,543 IS DISTINCT FROM 'refused' 19,773 Where 16,230 rows went A delivered attempt has no failure reason. Its NULL makes the comparison UNKNOWN, so every delivered attempt disappears.",
+      "title": "How many of 20,185 attempts were \"not refused\"?",
+      "text": "A filter that loses rows How many of 20,185 attempts were \"not refused\"? failure_reason <> 'refused' 3,543 IS DISTINCT FROM 'refused' 19,773 Where 16,230 rows went A delivered attempt has no failure reason. Its NULL makes the comparison UNKNOWN, so every delivered attempt disappears.",
       "href": "../slides/day1.html#not-refused-trap"
     },
     {
       "deck": "day1",
       "id": "not-in-null",
-      "n": 22,
+      "n": 24,
       "session": 2,
       "title": "One empty line in a list makes NOT IN return nothing",
       "text": "The most expensive NULL One empty line in a list makes NOT IN return nothing -- billing's block list: four ids and one NULL SELECT count(*) FROM shipments WHERE customer_id NOT IN (SELECT customer_id FROM blocked); -- 0 SELECT count(*) FROM shipments s WHERE NOT EXISTS (SELECT 1 FROM blocked b WHERE b.customer_id = s.customer_id); -- 16,970 x NOT IN (a, b, NULL) means x <> a AND x <> b AND x <> NULL The last part is UNKNOWN, so no row is ever TRUE NOT EXISTS asks a different question and has no such trap",
@@ -210,16 +228,16 @@
     {
       "deck": "day1",
       "id": "two-spellings-of-none",
-      "n": 23,
+      "n": 25,
       "session": 2,
-      "title": "Prepaid shipments say \"no cash\" in two ways, and averages notice",
-      "text": "NULL and zero are different answers Prepaid shipments say \"no cash\" in two ways, and averages notice 10,052 prepaid with NULL 199 prepaid with 0.00 460.53 · 474.13 avg over every row · over COD shipments Aggregates skip NULL but count zero. The 199 zeros pull the average of every non-NULL value below the true average cash collected per COD shipment.",
+      "title": "Prepaid shipments say \"no cash\" in two ways",
+      "text": "What an average counts Prepaid shipments say \"no cash\" in two ways 10,052 prepaid with NULL 199 prepaid with 0.00 460.53 · 474.13 avg over every row · over COD shipments Aggregates skip NULL but count zero: the 199 zeros pull the average below the true cash collected per COD shipment.",
       "href": "../slides/day1.html#two-spellings-of-none"
     },
     {
       "deck": "day1",
       "id": "null-toolkit",
-      "n": 24,
+      "n": 26,
       "session": 2,
       "title": "Five tools that make NULL explicit",
       "text": "Say what you mean Five tools that make NULL explicit Tool Use it for IS NULL, IS NOT NULL testing for a missing value; never = NULL IS DISTINCT FROM \"different, counting NULL as a value\" coalesce(x, default) a stated replacement for a missing value NOT EXISTS \"has no match\", in place of NOT IN count(*) vs count(x) all rows vs rows where x is known",
@@ -228,7 +246,7 @@
     {
       "deck": "day1",
       "id": "checkpoint-2",
-      "n": 25,
+      "n": 27,
       "session": 2,
       "title": "How many attempts are \"not damaged\"?",
       "text": "Checkpoint How many attempts are \"not damaged\"? 20,185 attempts; 3,955 failed, 326 of them as damaged; delivered attempts have a NULL reason. What does WHERE failure_reason <> 'damaged' count? 19,859 3,303 An error: the column has NULLs 3,629",
@@ -237,7 +255,7 @@
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 26,
+      "n": 28,
       "session": 2,
       "title": "Ten filters where NULL decides",
       "text": "Lab 1.2 · 25 min Ten filters where NULL decides Predict, then run, ten filters on attempts and shipments where NULL changes the answer, score the predictions, and rewrite three filters so they answer the team's question. Open in Colab Read the facts and the NULL profile 4 min Predict the row count of ten filters 8 min Run them and score your predictions 5 min Rewrite three filters so they answer the question 8 min ✱ Stretch: count(*), count(col) and count(DISTINCT col) on one column",
@@ -246,16 +264,16 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 27,
+      "n": 29,
       "session": 3,
       "title": "Joins that do not double count",
-      "text": "Session 3 Joins that do not double count Predict the row count of a join before running it Recognise a fan-out in an inflated total Use semi and anti joins for existence questions 03",
+      "text": "Session 3 Joins that do not double count Predict the row count of a join before running it Recognise a fan-out in an inflated total Use semi and anti joins for existence questions 03 Day 1 Query with care You are here Day 2 Windows and checks Day 3 Wrangle with dataframes Day 4 Formats, text and validation Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
       "deck": "day1",
       "id": "join-matches-rows",
-      "n": 28,
+      "n": 30,
       "session": 3,
       "title": "A join returns one row for every pair of rows that match",
       "text": "What a join returns A join returns one row for every pair of rows that match shipment attempt outcome MX2609030008 1 failed MX2609030008 2 failed MX2609030008 3 delivered MX2609030009 1 delivered Two shipments, four attempts: the join returns four rows Every column of the shipment is repeated on each of its attempts, fee included The result has the grain of the many side",
@@ -264,16 +282,16 @@
     {
       "deck": "day1",
       "id": "join-kinds",
-      "n": 29,
+      "n": 31,
       "session": 3,
-      "title": "Inner, left, semi and anti joins answer different questions",
-      "text": "Four joins you will use Inner, left, semi and anti joins answer different questions INNER Pairs that match. Unmatched rows on either side disappear. LEFT Every left row; NULLs where nothing matched. Still repeats on many matches. SEMI Left rows with at least one match, each once. EXISTS. ANTI Left rows with no match. NOT EXISTS. DuckDB also writes the last two as SEMI JOIN and ANTI JOIN; other engines use EXISTS, which works everywhere.",
+      "title": "Each kind of join answers a different question",
+      "text": "Four joins you will use Each kind of join answers a different question Inner join Pairs that match. Unmatched rows on either side disappear. Left join Every left row; NULLs where nothing matched. Still repeats on many matches. Semi join Left rows with at least one match, each once. EXISTS. Anti join Left rows with no match. NOT EXISTS. DuckDB also writes the last two as SEMI JOIN and ANTI JOIN; other engines use EXISTS, which works everywhere.",
       "href": "../slides/day1.html#join-kinds"
     },
     {
       "deck": "day1",
       "id": "predict-row-count",
-      "n": 30,
+      "n": 32,
       "session": 3,
       "title": "Predict the row count of a join from the grain",
       "text": "Before you run it Predict the row count of a join from the grain Join Cardinality Rows shipments to hubs many to one 16,987 shipments to attempts one to many 20,185 shipments LEFT JOIN attempts one to many, keep all 20,653 attempts to couriers on courier_id many to many, by the stints 21,519 shipments SEMI JOIN attempts existence 16,519",
@@ -282,25 +300,25 @@
     {
       "deck": "day1",
       "id": "lead-revenue",
-      "n": 31,
+      "n": 33,
       "session": 3,
-      "title": "A join to attempts added 35,985 riyals to September's revenue",
-      "text": "Measured in Lab 1.3 A join to attempts added 35,985 riyals to September's revenue 204,121 The lead's total, joined to attempts 168,136 the shipments alone 21% inflation, worst at City C5 South Every shipment that needed a second or third attempt paid its fee again. The more failures a hub has, the more it is inflated.",
+      "title": "September's revenue, with and without the join to attempts",
+      "text": "A revenue total after a join September's revenue, with and without the join to attempts 204,121 The lead's total, joined to attempts 168,136 the shipments alone 21% inflation, worst at City C5 South The join added 35,985 riyals: every shipment with a second or third attempt paid its fee again. A join that repeats rows like this is a fan-out: more failures, more inflation.",
       "href": "../slides/day1.html#lead-revenue"
     },
     {
       "deck": "day1",
       "id": "aggregate-before-join",
-      "n": 32,
+      "n": 34,
       "session": 3,
       "title": "Keep one row per shipment: drop the join, use EXISTS, or aggregate first",
-      "text": "The fix Keep one row per shipment: drop the join, use EXISTS, or aggregate first SELECT s.dest_hub, sum(s.fee_sar) AS revenue FROM shipments s WHERE s.status = 'delivered' AND s.created_at >= DATE '2026-09-01' AND s.created_at < DATE '2026-10-01' AND EXISTS (SELECT 1 FROM delivery_attempts a WHERE a.shipment_id = s.shipment_id) GROUP BY s.dest_hub; EXISTS : the condition reads the attempts without multiplying shipments Aggregate first : one row per shipment in a CTE, then join Reconcile : the fixed total must equal the sum over shipments alone",
+      "text": "The fix Keep one row per shipment: drop the join, use EXISTS, or aggregate first SELECT s.dest_hub, sum(s.fee_sar) AS revenue FROM shipments s WHERE s.status = 'delivered' AND s.created_at >= DATE '2026-09-01' AND s.created_at < DATE '2026-10-01' AND EXISTS (SELECT 1 FROM delivery_attempts a WHERE a.shipment_id = s.shipment_id) GROUP BY s.dest_hub; EXISTS : the condition reads the attempts without multiplying shipments Aggregate first : reduce the attempts to one row per shipment, then join Reconcile : the fixed total must equal the sum over shipments alone",
       "href": "../slides/day1.html#aggregate-before-join"
     },
     {
       "deck": "day1",
       "id": "anti-join-untried",
-      "n": 33,
+      "n": 35,
       "session": 3,
       "title": "An anti join finds the 468 shipments no courier tried",
       "text": "Questions about what is missing An anti join finds the 468 shipments no courier tried SELECT s.status, count(*) AS shipments FROM shipments s ANTI JOIN delivery_attempts a USING (shipment_id) GROUP BY ALL; status shipments cancelled 236 in_transit 232 Check: 468 is exactly what the left join added. Two ways to the same number is a test.",
@@ -309,7 +327,7 @@
     {
       "deck": "day1",
       "id": "checkpoint-3",
-      "n": 34,
+      "n": 36,
       "session": 3,
       "title": "How many rows will this join return?",
       "text": "Checkpoint How many rows will this join return? A hub has 6 routes and 14 courier stints. You join that hub to its routes and to its couriers, both on hub_id. How many rows for this hub? 84 20 14 1",
@@ -318,7 +336,7 @@
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 35,
+      "n": 37,
       "session": 3,
       "title": "The revenue that counted twice",
       "text": "Lab 1.3 · 25 min The revenue that counted twice Find and fix a September revenue total inflated by a one-to-many join to delivery attempts, predict the row count of ten joins, and list the shipments no courier tried with an anti join. Open in Colab Run the hub performance lead's query and compare it with the shipments alone 4 min Predict the row count of ten joins, then run them 8 min Fix the revenue query 7 min Shipments that no courier tried: an anti join 6 min ✱ Stretch: Join attempts to the courier stint valid on the attempt's day",
@@ -327,61 +345,61 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 36,
+      "n": 38,
       "session": 4,
       "title": "Grouping and common table expressions",
-      "text": "Session 4 Grouping and common table expressions Group rows and filter groups with HAVING Count subsets inside a group with FILTER Build a query from named steps whose grain you check 04",
+      "text": "Session 4 Grouping and common table expressions Group rows and filter groups with HAVING Count subsets inside a group with FILTER Build a query from named steps whose grain you check 04 Day 1 Query with care You are here Day 2 Windows and checks Day 3 Wrangle with dataframes Day 4 Formats, text and validation Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
       "deck": "day1",
       "id": "group-by-changes-grain",
-      "n": 37,
+      "n": 39,
       "session": 4,
-      "title": "GROUP BY changes the grain to one row per group",
-      "text": "Grouping GROUP BY changes the grain to one row per group SELECT dest_hub, count(*) AS shipments, sum(fee_sar) AS fees, avg(weight_kg) AS avg_kg FROM shipments GROUP BY dest_hub; Input grain: one row per shipment. Output grain: one row per hub Every column in SELECT is either grouped or aggregated avg skips the 260 shipments with no weight: say so in the report",
+      "title": "Which grain comes out of a GROUP BY?",
+      "text": "Grouping Which grain comes out of a GROUP BY? SELECT dest_hub, count(*) AS shipments, sum(fee_sar) AS fees, avg(weight_kg) AS avg_kg FROM shipments GROUP BY dest_hub; Input grain: one row per shipment. Output grain: one row per hub Every column in SELECT is either grouped or aggregated avg skips the 260 shipments with no weight: say so in the report",
       "href": "../slides/day1.html#group-by-changes-grain"
     },
     {
       "deck": "day1",
       "id": "filter-inside-group",
-      "n": 38,
+      "n": 40,
       "session": 4,
       "title": "FILTER counts a subset inside each group without a second query",
-      "text": "Counting a part of each group FILTER counts a subset inside each group without a second query WITH live AS (SELECT * FROM shipments WHERE status <> 'cancelled') SELECT dest_hub, round(100.0 * count(*) FILTER (WHERE status = 'delivered') / count(*), 1) AS delivered_pct FROM live GROUP BY dest_hub; Standard SQL writes the same as sum(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END); both work in DuckDB.",
+      "text": "Counting a part of each group FILTER counts a subset inside each group without a second query -- a named first step: shipments not cancelled WITH live AS (SELECT * FROM shipments WHERE status <> 'cancelled') SELECT dest_hub, round(100.0 * count(*) FILTER (WHERE status = 'delivered') / count(*), 1) AS delivered_pct FROM live GROUP BY dest_hub; Standard SQL writes the same as sum(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END); both work in DuckDB.",
       "href": "../slides/day1.html#filter-inside-group"
     },
     {
       "deck": "day1",
       "id": "where-vs-having",
-      "n": 39,
+      "n": 41,
       "session": 4,
       "title": "WHERE filters rows before grouping; HAVING filters groups after",
-      "text": "Two filters, two moments WHERE filters rows before grouping; HAVING filters groups after 1 · FROM the rows → 2 · WHERE keep rows → 3 · GROUP BY one row per group → 4 · HAVING keep groups → 5 · SELECT the columns In Lab 1.4. \"Failed attempts only\" is a WHERE; \"hubs where over 25% of failures are address not found\" is a HAVING.",
+      "text": "Two filters, two moments WHERE filters rows before grouping; HAVING filters groups after 1 · FROM the rows → 2 · WHERE keep rows → 3 · GROUP BY one row per group → 4 · HAVING keep groups → 5 · SELECT the columns Example. \"Failed attempts only\" is a WHERE; \"hubs where over 25% of failures are address not found\" is a HAVING.",
       "href": "../slides/day1.html#where-vs-having"
     },
     {
       "deck": "day1",
       "id": "ctes-in-steps",
-      "n": 40,
+      "n": 42,
       "session": 4,
       "title": "Build a query from named steps, and count each step",
-      "text": "Common table expressions Build a query from named steps, and count each step WITH per_shipment AS ( -- one row per tried shipment SELECT shipment_id, count(*) AS attempts, bool_or(outcome = 'delivered') AS delivered FROM delivery_attempts GROUP BY shipment_id) SELECT s.dest_hub, round(100.0 * count(*) FILTER (WHERE attempts = 1 AND delivered) / count(*), 1) AS first_attempt_pct FROM per_shipment JOIN shipments s USING (shipment_id) GROUP BY s.dest_hub; The CTE reduces attempts to one row per shipment first So the join back to shipments is one to one: no fan-out Run SELECT count(*) FROM per_shipment on its own: 16,519",
+      "text": "Named steps Build a query from named steps, and count each step WITH per_shipment AS ( -- one row per tried shipment SELECT shipment_id, count(*) AS attempts, bool_or(outcome = 'delivered') AS delivered FROM delivery_attempts GROUP BY shipment_id) SELECT s.dest_hub, round(100.0 * count(*) FILTER (WHERE attempts = 1 AND delivered) / count(*), 1) AS first_attempt_pct FROM per_shipment JOIN shipments s USING (shipment_id) GROUP BY s.dest_hub; A step named in WITH is a common table expression (CTE) This CTE reduces attempts to one row per shipment first So the join back to shipments is one to one: no fan-out Run SELECT count(*) FROM per_shipment on its own: 16,519",
       "href": "../slides/day1.html#ctes-in-steps"
     },
     {
       "deck": "day1",
       "id": "hub-answers",
-      "n": 41,
+      "n": 43,
       "session": 4,
       "title": "City C1 delivers on the first knock three times in four; City C5 North nearly nine in ten",
-      "text": "Measured in Lab 1.4 City C1 delivers on the first knock three times in four; City C5 North nearly nine in ten City C5 North (H01) 88.3% City C5 South (H02) 83.5% City C3 South (H04) 80.6% City C6 (H08) 76.9% City C1 (H07) 74.2% First-attempt success per hub, five of eight hubs. City C1 also takes longest: 2.18 days from creation to delivery on average.",
+      "text": "Success on the first knock City C1 delivers on the first knock three times in four; City C5 North nearly nine in ten City C5 North (H01) 88.3% City C5 South (H02) 83.5% City C3 South (H04) 80.6% City C6 (H08) 76.9% City C1 (H07) 74.2% First-attempt success per hub, five of eight hubs. City C1 also takes longest: 2.18 days from creation to delivery on average.",
       "href": "../slides/day1.html#hub-answers"
     },
     {
       "deck": "day1",
       "id": "checkpoint-4",
-      "n": 42,
+      "n": 44,
       "session": 4,
       "title": "Where does the condition go?",
       "text": "Checkpoint Where does the condition go? You want the hubs that had more than 600 failed attempts. Which query is right? WHERE outcome = 'failed' AND count(*) > 600, then GROUP BY GROUP BY, then HAVING count(*) > 600 WHERE outcome = 'failed', GROUP BY, then HAVING count(*) > 600 GROUP BY, then HAVING outcome = 'failed' AND count(*) > 600",
@@ -390,7 +408,7 @@
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 43,
+      "n": 45,
       "session": 4,
       "title": "Five hub questions, built in steps",
       "text": "Lab 1.4 · 25 min Five hub questions, built in steps Answer five hub-performance questions (delivered rate, first-attempt success, days to deliver, cash collected, address failures) with grouped queries built from common table expressions, checked against reference results. Open in Colab Delivered rate per hub 5 min First-attempt success per hub 5 min Days from creation to delivery per hub 5 min Cash collected per hub in October 5 min Hubs where address not found is over a quarter of failures 5 min ✱ Stretch: All five answers in one table, one row per hub",
@@ -399,7 +417,7 @@
     {
       "deck": "day1",
       "id": "wrap-up",
-      "n": 44,
+      "n": 46,
       "session": 4,
       "title": "Three things to keep",
       "text": "Day 1 · wrap-up Three things to keep Grain first Write what one row means, then prove the key by counting. couriers was stints, not couriers. NULL is unknown WHERE drops UNKNOWN rows silently. NOT IN over one NULL returns nothing; NOT EXISTS does not. Joins multiply Predict the row count. Aggregate, or use EXISTS, before a total meets a many side.",
@@ -408,10 +426,10 @@
     {
       "deck": "day1",
       "id": "next",
-      "n": 45,
+      "n": 47,
       "session": 4,
       "title": "Windows and checks",
-      "text": "Tomorrow · Day 2 Windows and checks Rank routes without losing rows, compare each week with the last, put attempts in order, and test ten queries an assistant wrote. Finish any Day 1 lab at home; Day 2 labs start from a fresh database and need none of today's files.",
+      "text": "Tomorrow · Day 2 Windows and checks Rank routes without losing rows, compare each week with the last, put attempts in order, and test ten queries an assistant wrote. Day 2 labs need none of today's files.",
       "href": "../slides/day1.html#next"
     },
     {
@@ -447,7 +465,7 @@
       "n": 4,
       "session": 1,
       "title": "Ranking and top-N",
-      "text": "Session 1 Ranking and top-N Write a window with PARTITION BY and ORDER BY Choose ROW_NUMBER, RANK or DENSE_RANK for a top-N with ties Filter on a window result with a subquery or QUALIFY 01",
+      "text": "Session 1 Ranking and top-N Write a window with PARTITION BY and ORDER BY Choose ROW_NUMBER, RANK or DENSE_RANK for a top-N with ties Filter on a window result with a subquery or QUALIFY 01 Day 1 Query with care Day 2 Windows and checks You are here Day 3 Wrangle with dataframes Day 4 Formats, text and validation Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -455,8 +473,8 @@
       "id": "window-keeps-rows",
       "n": 5,
       "session": 1,
-      "title": "A window computes over related rows and keeps every row",
-      "text": "Window functions A window computes over related rows and keeps every row GROUP BY 48 routes become 8 rows, one per hub. The routes are gone. OVER (PARTITION BY ...) 48 routes stay 48 rows. Each gets a value computed over its hub: a rank, a total, a previous value. SELECT dest_hub, route_id, hours, avg(hours) OVER (PARTITION BY dest_hub) AS hub_avg FROM route_hours;",
+      "title": "Compute over related rows, and keep every row",
+      "text": "Values beside every row Compute over related rows, and keep every row GROUP BY 48 routes become 8 rows, one per hub. The routes are gone. OVER (PARTITION BY ...) 48 routes stay 48 rows. Each gets a value computed over its hub: a rank, a total, a previous value. This is a window function. SELECT dest_hub, route_id, hours, avg(hours) OVER (PARTITION BY dest_hub) AS hub_avg FROM route_hours;",
       "href": "../slides/day2.html#window-keeps-rows"
     },
     {
@@ -465,7 +483,7 @@
       "n": 6,
       "session": 1,
       "title": "PARTITION BY says which rows belong together; ORDER BY says in which order",
-      "text": "The parts of a window PARTITION BY says which rows belong together; ORDER BY says in which order Part Question it answers In Lab 2.1 PARTITION BY which rows are compared with each other the routes of one hub ORDER BY in which order the function walks them slowest first: hours DESC frame which rows around the current one count Session 2 Without PARTITION BY the whole table is one partition; without ORDER BY a ranking has nothing to rank by.",
+      "text": "The parts of a window PARTITION BY says which rows belong together; ORDER BY says in which order Part Question it answers In the case PARTITION BY which rows are compared with each other: each group is a partition the routes of one hub ORDER BY in which order the function walks them slowest first: hours DESC frame which rows around the current one count Session 2 Without PARTITION BY the whole table is one partition; without ORDER BY a ranking has nothing to rank by.",
       "href": "../slides/day2.html#partition-and-order"
     },
     {
@@ -474,7 +492,7 @@
       "n": 7,
       "session": 1,
       "title": "City C3 North's routes take from 33 to 43 hours on average",
-      "text": "Measured in Lab 2.1 City C3 North's routes take from 33 to 43 hours on average H03-R3 42.9 h H03-R2 39.1 h H03-R4 36.8 h H03-R6 36.8 h H03-R5 34.6 h H03-R1 33.0 h Average hours from creation to the delivered attempt, rounded to one decimal as the lead's screen shows them.",
+      "text": "The routes of one hub City C3 North's routes take from 33 to 43 hours on average H03-R3 42.9 h H03-R2 39.1 h H03-R4 36.8 h H03-R6 36.8 h H03-R5 34.6 h H03-R1 33.0 h Average hours from creation to the delivered attempt, rounded to one decimal as the lead's screen shows them.",
       "href": "../slides/day2.html#route-hours"
     },
     {
@@ -492,7 +510,7 @@
       "n": 9,
       "session": 1,
       "title": "Filter on a window in an outer query, or with QUALIFY",
-      "text": "Top-N Filter on a window in an outer query, or with QUALIFY WITH ranked AS ( SELECT *, rank() OVER ( PARTITION BY dest_hub ORDER BY hours DESC) AS rnk FROM route_hours) SELECT * FROM ranked WHERE rnk <= 3; SELECT *, rank() OVER ( PARTITION BY dest_hub ORDER BY hours DESC) AS rnk FROM route_hours QUALIFY rnk <= 3; A window is computed after WHERE, so WHERE cannot see it. QUALIFY is to windows what HAVING is to groups.",
+      "text": "Keeping the first few of each hub Filter on a window in an outer query, or with QUALIFY WITH ranked AS ( SELECT *, rank() OVER ( PARTITION BY dest_hub ORDER BY hours DESC) AS rnk FROM route_hours) SELECT * FROM ranked WHERE rnk <= 3; SELECT *, rank() OVER ( PARTITION BY dest_hub ORDER BY hours DESC) AS rnk FROM route_hours QUALIFY rnk <= 3; The first N rows of each partition make a top-N list. A window is computed after WHERE, so WHERE cannot see it; QUALIFY is to windows what HAVING is to groups.",
       "href": "../slides/day2.html#filter-on-window"
     },
     {
@@ -528,7 +546,7 @@
       "n": 13,
       "session": 2,
       "title": "Change over time",
-      "text": "Session 2 Change over time Compute change from the previous period with LAG Build a calendar spine so every day has a row Choose a ROWS or RANGE frame for a moving average 02",
+      "text": "Session 2 Change over time Compute change from the previous period with LAG Build a calendar spine so every day has a row Choose a ROWS or RANGE frame for a moving average 02 Day 1 Query with care Day 2 Windows and checks You are here Day 3 Wrangle with dataframes Day 4 Formats, text and validation Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -545,8 +563,8 @@
       "id": "tabuk-weeks",
       "n": 15,
       "session": 2,
-      "title": "City C6's deliveries fell 27% in the week of 5 October, then rose 43%",
-      "text": "Measured in Lab 2.2 City C6's deliveries fell 27% in the week of 5 October, then rose 43% 96 week of 28 September 70 week of 5 October 100 week of 12 October A closed day pushes its deliveries into the next week. A week-on-week chart shows a fall and a rebound that are one event.",
+      "title": "City C6, three weeks of deliveries",
+      "text": "A change from one week to the next City C6, three weeks of deliveries 96 week of 28 September 70 week of 5 October 100 week of 12 October Down 27%, then up 43%: a closed day pushed its deliveries into the next week. A week-on-week chart shows a fall and a rebound that are one event.",
       "href": "../slides/day2.html#tabuk-weeks"
     },
     {
@@ -564,7 +582,7 @@
       "n": 17,
       "session": 2,
       "title": "A calendar spine gives every hub a row for every day",
-      "text": "The fix A calendar spine gives every hub a row for every day WITH days AS ( SELECT CAST(d AS DATE) AS day FROM generate_series(DATE '2026-08-03', DATE '2026-10-31', INTERVAL 1 DAY) t(d)), grid AS (SELECT h.hub_id AS dest_hub, days.day FROM hubs h CROSS JOIN days) SELECT g.dest_hub, g.day, coalesce(d.delivered, 0) AS delivered FROM grid g LEFT JOIN daily d USING (dest_hub, day); 8 hubs times 90 days is 720 rows. The cross join is the one many-to-many join you want: every hub with every day.",
+      "text": "The fix A calendar spine gives every hub a row for every day WITH days AS ( SELECT CAST(d AS DATE) AS day FROM generate_series(DATE '2026-08-03', DATE '2026-10-31', INTERVAL 1 DAY) t(d)), grid AS (SELECT h.hub_id AS dest_hub, days.day FROM hubs h CROSS JOIN days) SELECT g.dest_hub, g.day, coalesce(d.delivered, 0) AS delivered FROM grid g LEFT JOIN daily d USING (dest_hub, day); 8 hubs times 90 days is 720 rows. A cross join pairs every row of one table with every row of the other: here every hub with every day, the one many-to-many join you want.",
       "href": "../slides/day2.html#calendar-spine"
     },
     {
@@ -573,7 +591,7 @@
       "n": 18,
       "session": 2,
       "title": "ROWS BETWEEN 6 PRECEDING counts rows, not days",
-      "text": "Frames ROWS BETWEEN 6 PRECEDING counts rows, not days City C6, 13 October 7-day average Days it covers table with the gap 12.57 6 to 13 October, eight days calendar spine 11.14 7 to 13 October, seven days with a 0 Two fixes. Average over the spine with a ROWS frame, or use RANGE BETWEEN INTERVAL 6 DAY PRECEDING AND CURRENT ROW and divide the sum by seven.",
+      "text": "Frames ROWS BETWEEN 6 PRECEDING counts rows, not days A 7-day moving average averages each day with the six before it. City C6, 13 October 7-day average Days it covers table with the gap 12.57 6 to 13 October, eight days calendar spine 11.14 7 to 13 October, seven days with a 0 Two fixes. Average over the spine with a ROWS frame, or use RANGE BETWEEN INTERVAL 6 DAY PRECEDING AND CURRENT ROW and divide the sum by seven.",
       "href": "../slides/day2.html#rows-frame"
     },
     {
@@ -581,8 +599,8 @@
       "id": "running-total",
       "n": 19,
       "session": 2,
-      "title": "A running total is a SUM from the first row; by default, tied rows share one value",
-      "text": "Running totals A running total is a SUM from the first row; by default, tied rows share one value sum(cod_sar) OVER ( PARTITION BY courier_id ORDER BY day) -- frame not written AS to_date day cod_sar default ROWS 1 Oct 50 50 50 2 Oct 30 100 80 2 Oct 20 100 100 3 Oct 40 140 140 Rule. Write the frame (ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) and order by something unique.",
+      "title": "A running total sums from the first row to the current one",
+      "text": "Totals to date A running total sums from the first row to the current one sum(cod_sar) OVER ( PARTITION BY courier_id ORDER BY day) -- frame not written AS to_date day cod_sar default ROWS 1 Oct 50 50 50 2 Oct 30 100 80 2 Oct 20 100 100 3 Oct 40 140 140 Rule. By default, tied rows share one value. Write the frame (ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) and order by something unique.",
       "href": "../slides/day2.html#running-total"
     },
     {
@@ -609,7 +627,7 @@
       "n": 22,
       "session": 3,
       "title": "Sequences of events",
-      "text": "Session 3 Sequences of events Number events within a group by time Take the first and last event of each sequence Measure the gap between consecutive events with LEAD 03",
+      "text": "Session 3 Sequences of events Number events within a group by time Take the first and last event of each sequence Measure the gap between consecutive events with LEAD 03 Day 1 Query with care Day 2 Windows and checks You are here Day 3 Wrangle with dataframes Day 4 Formats, text and validation Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -627,7 +645,7 @@
       "n": 24,
       "session": 3,
       "title": "For 93 shipments the attempt counter disagrees with the clock",
-      "text": "Measured in Lab 2.3 For 93 shipments the attempt counter disagrees with the clock attempt_no seq outcome 2 1 failed 1 2 delivered What happened The scanner app restarted its counter for a few shipments. attempt_no = 1 then points at the second knock. A counter written by an application is a claim. A timestamp is closer to the event. Check one against the other before trusting either.",
+      "text": "A counter against the clock For 93 shipments the attempt counter disagrees with the clock attempt_no seq outcome 2 1 failed 1 2 delivered What happened The scanner app restarted its counter for a few shipments. attempt_no = 1 then points at the second knock. A counter written by an application is a claim. A timestamp is closer to the event. Check one against the other before trusting either.",
       "href": "../slides/day2.html#counter-disagrees"
     },
     {
@@ -636,7 +654,7 @@
       "n": 25,
       "session": 3,
       "title": "City C1 fails a quarter of its first attempts; City C5 North under 12 percent",
-      "text": "Measured in Lab 2.3 City C1 fails a quarter of its first attempts; City C5 North under 12 percent City C1 (H07) 25.8% City C6 (H08) 23.1% City C3 South (H04) 19.5% City C3 North (H03) 16.9% City C5 North (H01) 11.7% 2,849 failed first attempts in time order. Counted with attempt_no = 1 the total is 2,782: every hub is undercounted.",
+      "text": "First attempts that failed City C1 fails a quarter of its first attempts; City C5 North under 12 percent City C1 (H07) 25.8% City C6 (H08) 23.1% City C3 South (H04) 19.5% City C3 North (H03) 16.9% City C5 North (H01) 11.7% 2,849 failed first attempts in time order. Counted with attempt_no = 1 the total is 2,782: every hub is undercounted.",
       "href": "../slides/day2.html#failed-first-by-hub"
     },
     {
@@ -653,8 +671,8 @@
       "id": "retry-wait",
       "n": 27,
       "session": 3,
-      "title": "A courier tries again about 26 hours after a failed first knock",
-      "text": "Measured in Lab 2.3 A courier tries again about 26 hours after a failed first knock 2,849 failed first attempts 2,816 had a second attempt 26 h average wait, every hub within an hour of it The 33 without a second attempt were still in transit at the export: lead() returns NULL for them, and they stay out of the average.",
+      "title": "The wait between a failed first knock and the second",
+      "text": "The next event in a sequence The wait between a failed first knock and the second 2,849 failed first attempts 2,816 had a second attempt 26 h average wait, every hub within an hour of it The 33 without a second attempt were still in transit at the export: lead() returns NULL for them, and they stay out of the average.",
       "href": "../slides/day2.html#retry-wait"
     },
     {
@@ -681,7 +699,7 @@
       "n": 30,
       "session": 4,
       "title": "Testing queries",
-      "text": "Session 4 Testing queries Compare a query result with a known answer, ignoring row order Classify a faulty query by the kind of fault Record each fault and its fix in a log 04",
+      "text": "Session 4 Testing queries Compare a query result with a known answer, ignoring row order Classify a faulty query by the kind of fault Record each fault and its fix in a log 04 Day 1 Query with care Day 2 Windows and checks You are here Day 3 Wrangle with dataframes Day 4 Formats, text and validation Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -698,8 +716,8 @@
       "id": "assistant-queries",
       "n": 32,
       "session": 4,
-      "title": "Ten queries from a chat assistant: all ran, six were wrong",
-      "text": "The case for Lab 2.4 Ten queries from a chat assistant: all ran, six were wrong ColleagueFee revenue per hub from shipments delivered in September? AssistantHere is a query that joins shipments to their delivery attempts and sums the fee for delivered ones. 6 of 10 failed against the hand-checked answers Plausible, every one No error, believable numbers, tidy SQL.",
+      "title": "Ten queries from a chat assistant, tested",
+      "text": "Queries an assistant wrote Ten queries from a chat assistant, tested ColleagueFee revenue per hub from shipments delivered in September? AssistantHere is a query that joins shipments to their delivery attempts and sums the fee for delivered ones. 6 of 10 failed against the hand-checked answers Plausible, every one All ten ran: no error, believable numbers, tidy SQL.",
       "href": "../slides/day2.html#assistant-queries"
     },
     {
@@ -708,7 +726,7 @@
       "n": 33,
       "session": 4,
       "title": "Compare as sets: same columns, same rows in any order, numbers to two decimals",
-      "text": "Comparing two results Compare as sets: same columns, same rows in any order, numbers to two decimals def same(got, exp): if list(got.columns) != list(exp.columns): return False, \"columns differ\" if len(got) != len(exp): return False, f\"{len(got)} rows instead of {len(exp)}\" g, e = normalise(got), normalise(exp) # sort rows, round numbers diff = (g != e).any(axis=1) return (not diff.any(), \"\" if not diff.any() else f\"row {diff.idxmax()} differs\") Row order is not part of a result unless the query says ORDER BY; rounding noise is not a fault.",
+      "text": "Comparing two results Compare as sets: same columns, same rows in any order, numbers to two decimals Recap. A Python function (def) takes inputs and returns a value; here, whether two results match and, if not, why. def same(got, exp): if list(got.columns) != list(exp.columns): return False, \"columns differ\" if len(got) != len(exp): return False, f\"{len(got)} rows instead of {len(exp)}\" g, e = normalise(got), normalise(exp) # sort rows, round numbers diff = (g != e).any(axis=1) return (not diff.any(), \"\" if not diff.any() else f\"row {diff.idxmax()} differs\") Row order is not part of a result unless the query says ORDER BY; rounding noise is not a fault.",
       "href": "../slides/day2.html#compare-results"
     },
     {
@@ -716,8 +734,8 @@
       "id": "fault-classes",
       "n": 34,
       "session": 4,
-      "title": "Six faults, six classes you met in two days",
-      "text": "Measured in Lab 2.4 Six faults, six classes you met in two days Query Class Got Hand-checked q02 revenue fan-out 39,450.24 33,411.96 (H01) q03 not refused NULL comparison 3,543 19,773 q04 one day date range 0 206 q06 couriers wrong grain 13 12 (H01) q08 moving average missing rows in a window 12.57 11.14 q09 first attempts untrusted column 369 379 (H01)",
+      "title": "Six faults, six classes from these two days",
+      "text": "Six kinds of fault Six faults, six classes from these two days Query Class Got Hand-checked q02 revenue fan-out 39,450.24 33,411.96 (H01) q03 not refused NULL comparison 3,543 19,773 q04 one day date range 0 206 q06 couriers wrong grain 13 12 (H01) q08 moving average missing rows in a window 12.57 11.14 q09 first attempts untrusted column 369 379 (H01)",
       "href": "../slides/day2.html#fault-classes"
     },
     {
@@ -771,7 +789,7 @@
       "n": 40,
       "session": 4,
       "title": "Wrangle with dataframes",
-      "text": "Tomorrow · Day 3 Wrangle with dataframes From tidy tables to raw exports: monthly files with day-first dates, lost leading zeros, duplicates and gaps. You load them with explicit types, clean them with a log, reshape a hand-kept sheet, and write one step in SQL and in pandas. An assistant may tutor from tomorrow.",
+      "text": "Tomorrow · Day 3 Wrangle with dataframes From clean database tables to raw exports: monthly files with day-first dates, lost leading zeros, duplicates and gaps. You load them with explicit types, clean them with a log, reshape a hand-kept sheet, and write one step in SQL and in pandas. An assistant may tutor from tomorrow.",
       "href": "../slides/day2.html#next"
     },
     {
@@ -807,7 +825,7 @@
       "n": 4,
       "session": 1,
       "title": "Loading and typing",
-      "text": "Session 1 Loading and typing Load a file with explicit, nullable types Parse day-first dates and formatted numbers Record each type decision with its reason 01",
+      "text": "Session 1 Loading and typing Load a file with explicit, nullable types Parse day-first dates and formatted numbers Record each type decision with its reason 01 Day 1 Query with care Day 2 Windows and checks Day 3 Wrangle with dataframes You are here Day 4 Formats, text and validation Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -815,8 +833,8 @@
       "id": "raw-export",
       "n": 5,
       "session": 1,
-      "title": "The dispatch export is text, and every column is a guess until you say otherwise",
-      "text": "What arrives The dispatch export is text, and every column is a guess until you say otherwise Shipment No,Created,Customer ID,Customer Phone,Hub,Route,Service,Weight (kg),Fee (SAR),COD (SAR),Status,Updated At MX2608010001,01/08/2026 12:56,K01392,0598234327,H01,H01-R3,standard,n/a,19.05,,delivered,2026-08-02 20:52:31 MX2608010002,01/08/2026 14:22,K03115,0583621593,H04,H04-R1,economy,4.46,18.69,748.02,Delivered ,2026-08-02 22:00:22 MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,\"1,548.07\",,Delivered,2026-08-03 11:06:54 Three monthly files, 17,615 data rows, for 16,987 shipments A CSV file has no types: only fields, separators and quotes",
+      "title": "The dispatch export, as it arrives",
+      "text": "Raw exports The dispatch export, as it arrives Recap. A CSV (comma-separated values) file holds a table as lines of text: one record per line, fields split by commas. Shipment No,Created,Customer ID,Customer Phone,Hub,Route,Service,Weight (kg),Fee (SAR),COD (SAR),Status,Updated At MX2608010001,01/08/2026 12:56,K01392,0598234327,H01,H01-R3,standard,n/a,19.05,,delivered,2026-08-02 20:52:31 MX2608010002,01/08/2026 14:22,K03115,0583621593,H04,H04-R1,economy,4.46,18.69,748.02,Delivered ,2026-08-02 22:00:22 MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,\"1,548.07\",,Delivered,2026-08-03 11:06:54 Three monthly files, 17,615 data rows, for 16,987 shipments pandas loads it as a dataframe: a table in memory, with one type per column A CSV file has no types: only fields, separators and quotes. Every column is a guess until you say otherwise",
       "href": "../slides/day3.html#raw-export"
     },
     {
@@ -824,8 +842,8 @@
       "id": "defaults-guess",
       "n": 6,
       "session": 1,
-      "title": "The defaults lost every phone number's leading zero",
-      "text": "Measured in Lab 3.1 The defaults lost every phone number's leading zero Column Default type What went wrong Customer Phone whole number 0598234327 became 598234327 Created text a date left as text; parsed without a format, month first Weight (kg) text a few n/a turned the column into text; -1 looks like a weight Fee (SAR) text large fees carry a thousands separator: \"1,548.07\" Nothing failed. Every problem is silent.",
+      "title": "Read with no options, four columns came out wrong",
+      "text": "What the defaults guessed Read with no options, four columns came out wrong Column Default type What went wrong Customer Phone whole number 0598234327 became 598234327 Created text a date left as text Weight (kg) text a few n/a turned the column into text; -1 looks like a weight Fee (SAR) text large fees carry a thousands separator: \"1,548.07\" Nothing failed. Every problem is silent.",
       "href": "../slides/day3.html#defaults-guess"
     },
     {
@@ -833,8 +851,8 @@
       "id": "day-first",
       "n": 7,
       "session": 1,
-      "title": "A date read without a format is read month first: 3 August becomes 8 March",
-      "text": "Dates A date read without a format is read month first: 3 August becomes 8 March pd.to_datetime(\"03/08/2026\") # Timestamp('2026-03-08 00:00:00') pd.to_datetime(\"03/08/2026\", format=\"%d/%m/%Y\") # Timestamp('2026-08-03 00:00:00') Days 1 to 12 parse either way, so the error passes most checks Day 13 and later fail month-first, or move to another month Always give a format. A format never guesses",
+      "title": "What does pandas make of 03/08/2026, the third of August?",
+      "text": "Dates What does pandas make of 03/08/2026, the third of August? pd.to_datetime(\"03/08/2026\") # Timestamp('2026-03-08 00:00:00'): 8 March pd.to_datetime(\"03/08/2026\", format=\"%d/%m/%Y\") # Timestamp('2026-08-03 00:00:00') Days 1 to 12 parse either way, so the error passes most checks Day 13 and later fail month-first, or move to another month Always give a format. A format never guesses",
       "href": "../slides/day3.html#day-first"
     },
     {
@@ -870,7 +888,7 @@
       "n": 11,
       "session": 1,
       "title": "Which type for the customer's phone?",
-      "text": "Checkpoint Which type for the customer's phone? The export's Customer Phone column holds ten digits, always starting with 05. You will match it against the CRM on Day 4. Which type do you load it as? A 64-bit integer, to save memory A float, to allow missing values A category Text (string)",
+      "text": "Checkpoint Which type for the customer's phone? The export's Customer Phone column holds ten digits, always starting with 05. You will match it against the customer relationship management system (CRM) on Day 4. Which type do you load it as? A 64-bit integer, to save memory A float, to allow missing values A category Text (string)",
       "href": "../slides/day3.html#checkpoint-1"
     },
     {
@@ -888,7 +906,7 @@
       "n": 13,
       "session": 2,
       "title": "Missing values and duplicates",
-      "text": "Session 2 Missing values and duplicates Tell exact duplicates from key duplicates Keep the latest row per key with a stated rule Write a cleaning log that accounts for every dropped or changed row 02",
+      "text": "Session 2 Missing values and duplicates Tell exact duplicates from key duplicates Keep the latest row per key with a stated rule Write a cleaning log that accounts for every dropped or changed row 02 Day 1 Query with care Day 2 Windows and checks Day 3 Wrangle with dataframes You are here Day 4 Formats, text and validation Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -905,8 +923,8 @@
       "id": "keep-latest",
       "n": 15,
       "session": 2,
-      "title": "Normalise the key columns, then keep the latest row per key",
-      "text": "The rule for key duplicates Normalise the key columns, then keep the latest row per key df[\"status\"] = (df.status_raw.str.strip() .str.lower() .str.replace(\" \", \"_\")) latest = (df.sort_values([\"shipment_id\", \"updated_at\"]) .drop_duplicates(\"shipment_id\", keep=\"last\")) \"Delivered \", \"DELIVERED\" and \"delivered\" are one status after normalising The grain after this step: one row per shipment, its latest state Check it: 16,987 rows, the same as the operations database",
+      "title": "One spelling per status, then the latest row per shipment",
+      "text": "The rule for key duplicates One spelling per status, then the latest row per shipment df[\"status\"] = (df.status_raw.str.strip() .str.lower() .str.replace(\" \", \"_\")) latest = (df.sort_values([\"shipment_id\", \"updated_at\"]) .drop_duplicates(\"shipment_id\", keep=\"last\")) \"Delivered \", \"DELIVERED\" and \"delivered\" must count as one status: bringing them to one spelling is normalising The grain after this step: one row per shipment, its latest state Check it: 16,987 rows, the same as the operations database",
       "href": "../slides/day3.html#keep-latest"
     },
     {
@@ -915,7 +933,7 @@
       "n": 16,
       "session": 2,
       "title": "\"Keep the last\" got 14 statuses wrong where two rows tie on update time",
-      "text": "Measured in Lab 3.2 \"Keep the last\" got 14 statuses wrong where two rows tie on update time updated_at status same moment delivered same moment in_transit, written after it Order is not a rule With equal times, \"last\" means last in the file. A stated rule (a final status beats in transit) gives 0 disagreements with the database.",
+      "text": "When two updates tie \"Keep the last\" got 14 statuses wrong where two rows tie on update time updated_at status same moment delivered same moment in_transit, written after it Order is not a rule With equal times, \"last\" means last in the file. A stated rule (a final status beats in transit) gives 0 disagreements with the database.",
       "href": "../slides/day3.html#tie-keeps-wrong"
     },
     {
@@ -960,7 +978,7 @@
       "n": 21,
       "session": 3,
       "title": "Reshape and join",
-      "text": "Session 3 Reshape and join Melt a wide sheet into long form Pivot long data into one row per entity and period Join with validated cardinality and an indicator 03",
+      "text": "Session 3 Reshape and join Melt a wide sheet into long form Pivot long data into one row per entity and period Join with validated cardinality and an indicator 03 Day 1 Query with care Day 2 Windows and checks Day 3 Wrangle with dataframes You are here Day 4 Formats, text and validation Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -969,7 +987,7 @@
       "n": 22,
       "session": 3,
       "title": "One variable per column, one observation per row, one kind of unit per table",
-      "text": "Tidy data One variable per column, one observation per row, one kind of unit per table Hub 2026-08 volume 2026-08 on-time % ... City C5 North 1119 93.8 ... City C5-South 912 91.8 ... The lead's sheet has nine value columns: three months times three indicators Each column name holds two variables: the month and the indicator Easy to read by eye; hard to join, filter or chart",
+      "text": "The shape of a table One variable per column, one observation per row, one kind of unit per table Hub 2026-08 volume 2026-08 on-time % ... City C5 North 1119 93.8 ... City C5-South 912 91.8 ... The lead's sheet has nine value columns: three months times three indicators Each column name holds two variables: the month and the indicator Easy to read by eye; hard to join, filter or chart A table that keeps the three rules is tidy data; this sheet breaks the first",
       "href": "../slides/day3.html#tidy-data"
     },
     {
@@ -1005,7 +1023,7 @@
       "n": 26,
       "session": 3,
       "title": "validate and indicator turn a silent join into a checked one",
-      "text": "A join that checks itself validate and indicator turn a silent join into a checked one j = sheet.merge(system, on=[\"hub_id\", \"month\"], how=\"outer\", validate=\"one_to_one\", indicator=True) assert (j[\"_merge\"] == \"both\").all() assert len(j) == len(sheet) == len(system) validate raises if a key repeats on a side that should be unique: fan-out caught indicator marks rows found on one side only: lost rows caught The row-count assertion states the grain you expect",
+      "text": "A join that checks itself validate and indicator turn a silent join into a checked one j = sheet.merge(system, on=[\"hub_id\", \"month\"], how=\"outer\", validate=\"one_to_one\", indicator=True) assert (j[\"_merge\"] == \"both\").all() assert len(j) == len(sheet) == len(system) To see rows lost on either side, keep every row of both, matched or not: how=\"outer\", an outer join validate raises if a key repeats on a side that should be unique: fan-out caught indicator marks rows found on one side only: lost rows caught The row-count assertion states the grain you expect",
       "href": "../slides/day3.html#validated-join"
     },
     {
@@ -1013,8 +1031,8 @@
       "id": "dammam-september",
       "n": 27,
       "session": 3,
-      "title": "23 of 24 volumes agree; City C2's September is 100 too many",
-      "text": "Measured in Lab 3.3 23 of 24 volumes agree; City C2's September is 100 too many 755 the sheet, City C2, September 655 the system 23 / 24 hub-months that agree exactly A hand-typed number. The checked join found it because every other row matched exactly.",
+      "title": "Hub volumes from the sheet and from the system, month by month",
+      "text": "The sheet against the system Hub volumes from the sheet and from the system, month by month 755 the sheet, City C2, September 655 the system 23 / 24 hub-months that agree exactly City C2's September is 100 too many: a hand-typed number. The checked join found it because every other row matched exactly.",
       "href": "../slides/day3.html#dammam-september"
     },
     {
@@ -1041,7 +1059,7 @@
       "n": 30,
       "session": 4,
       "title": "Same result, two engines",
-      "text": "Session 4 Same result, two engines Translate one cleaning step between SQL and a dataframe Compare two results row by row with an outer join Explain eager and lazy evaluation 04",
+      "text": "Session 4 Same result, two engines Translate one cleaning step between SQL and a dataframe Compare two results row by row with an outer join Explain eager and lazy evaluation 04 Day 1 Query with care Day 2 Windows and checks Day 3 Wrangle with dataframes You are here Day 4 Formats, text and validation Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1059,7 +1077,7 @@
       "n": 32,
       "session": 4,
       "title": "SQL counted 16,230 delivered, pandas 15,960",
-      "text": "Measured in Lab 3.4 SQL counted 16,230 delivered, pandas 15,960 hub_id month SQL pandas cause NULL 2026-08 to 10 87, 89, 90 no row pandas groupby drops a missing key H01 2026-09 1,027 1,026 a tie on updated_at H06 2026-10 465 464 a tie on updated_at Seven rows differ. Three are the missing hub; four are ties, broken differently by each engine.",
+      "text": "Two counts of one thing SQL counted 16,230 delivered, pandas 15,960 hub_id month SQL pandas cause NULL 2026-08 to 10 87, 89, 90 no row pandas groupby drops a missing key H01 2026-09 1,027 1,026 a tie on updated_at H06 2026-10 465 464 a tie on updated_at Seven rows differ. Three are the missing hub; four are ties, broken differently by each engine.",
       "href": "../slides/day3.html#engines-disagree"
     },
     {
@@ -1086,7 +1104,7 @@
       "n": 35,
       "session": 4,
       "title": "An eager engine runs each line; a lazy one plans the whole step first",
-      "text": "Eager and lazy An eager engine runs each line; a lazy one plans the whole step first Eager: pandas Every method call runs at once and returns a full frame. Easy to inspect, step by step. Lazy: Polars scan, DuckDB The steps build a plan. At collect() the optimiser reads only the needed columns and filters early. In Lab 3.4 the lazy plan reads 6 of the file's 13 columns. On this laptop, one run each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.",
+      "text": "When the work happens An eager engine runs each line; a lazy one plans the whole step first Eager: pandas Every method call runs at once and returns a full dataframe. Easy to inspect, step by step. Lazy: Polars scan, DuckDB The steps build a plan. At collect() the optimiser reads only the needed columns and filters early. Here the lazy plan reads 6 of the file's 13 columns. On this laptop, one run each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.",
       "href": "../slides/day3.html#eager-and-lazy"
     },
     {
@@ -1122,7 +1140,7 @@
       "n": 39,
       "session": 4,
       "title": "Formats, text and validation",
-      "text": "Tomorrow · Day 4 Formats, text and validation The boundary of the system: three file formats measured, Arabic names that must match across billing and the CRM, Hijri dates and UTC times, and checks that stop a bad daily batch. The capstone brief comes at the end of the day.",
+      "text": "Tomorrow · Day 4 Formats, text and validation The boundary of the system: three file formats measured, Arabic names that must match across billing and the CRM, Hijri dates, times from three clocks, and checks that stop a bad daily batch. The capstone brief comes at the end of the day.",
       "href": "../slides/day3.html#next"
     },
     {
@@ -1158,7 +1176,7 @@
       "n": 4,
       "session": 1,
       "title": "Choosing a file format",
-      "text": "Session 1 Choosing a file format Write one table in three formats Measure size, read time and types kept Recommend a format for a given use 01",
+      "text": "Session 1 Choosing a file format Write one table in three formats Measure size, read time and types kept Recommend a format for a given use 01 Day 1 Query with care Day 2 Windows and checks Day 3 Wrangle with dataframes Day 4 Formats, text and validation You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1167,7 +1185,7 @@
       "n": 5,
       "session": 1,
       "title": "One table, three destinations: a partner, an archive, a feed",
-      "text": "The integration engineer's question One table, three destinations: a partner, an archive, a feed A partner Tools unknown. Must open the file without asking which library it needs. The monthly archive Read many times, by analysts, for months. Size and speed matter; types must survive. An event feed Records arrive one at a time and are appended. Each must be complete on its own. The table is the 16,987 clean shipments from Lab 3.2. Lab 4.1 writes it three ways and measures.",
+      "text": "The integration engineer's question One table, three destinations: a partner, an archive, a feed A partner Tools unknown. Must open the file without asking which library it needs. The monthly archive Read many times, by analysts, for months. Size and speed matter; types must survive. An event feed Records arrive one at a time and are appended. Each must be complete on its own. The table is Day 3's 16,987 clean shipments. Today's lab writes it three ways and measures.",
       "href": "../slides/day4.html#three-uses"
     },
     {
@@ -1176,7 +1194,7 @@
       "n": 6,
       "session": 1,
       "title": "Text by rows, records by lines, or typed columns",
-      "text": "What each format stores Text by rows, records by lines, or typed columns Format Layout Types stored Defined by CSV rows of text fields none RFC 4180 JSON Lines one JSON object per line string, number, true/false, null jsonlines.org Parquet columns, in row groups, compressed every column's type, in the file Apache Parquet JSON has no date type: a timestamp travels as text, and the reader must guess or be told.",
+      "text": "What each format stores Text by rows, records by lines, or typed columns Recap. JSON Lines is a text file with one JSON (JavaScript Object Notation) record per line, as event logs are written. Format Layout Types stored Defined by CSV rows of text fields none RFC 4180 JSON Lines one JSON object per line string, number, true/false, null jsonlines.org Parquet columnar: each column's values stored together; compressed every column's type, in the file Apache Parquet JSON has no date type: a timestamp travels as text, and the reader must guess or be told.",
       "href": "../slides/day4.html#three-formats"
     },
     {
@@ -1184,8 +1202,8 @@
       "id": "format-measures",
       "n": 7,
       "session": 1,
-      "title": "Parquet is a third the size of CSV and keeps all five types",
-      "text": "Measured in Lab 4.1 Parquet is a third the size of CSV and keeps all five types Format Size Read, best of 7 Types kept CSV 2,017.6 KB 7.6 ms 3 of 5 JSON Lines 4,995.1 KB 101.8 ms 4 of 5 Parquet 600.6 KB 12.3 ms 5 of 5 CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. CSV reads fastest here because this table is small and its reader is mature.",
+      "title": "The same table in three formats, measured",
+      "text": "Size, speed and types The same table in three formats, measured Format Size Read, best of 7 Types kept CSV 2,017.6 KB 7.6 ms 3 of 5 JSON Lines 4,995.1 KB 101.8 ms 4 of 5 Parquet 600.6 KB 12.3 ms 5 of 5 Parquet is a third the size of CSV and keeps all five types. CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. CSV reads fastest here because this table is small and its reader is mature.",
       "href": "../slides/day4.html#format-measures"
     },
     {
@@ -1193,8 +1211,8 @@
       "id": "codecs",
       "n": 8,
       "session": 1,
-      "title": "Most of Parquet's saving is the column layout; the codec adds the rest",
-      "text": "The stretch: compression codecs Most of Parquet's saving is the column layout; the codec adds the rest no compression 926.7 KB snappy (the default) 600.6 KB gzip 478.6 KB zstd 474.7 KB Even uncompressed, Parquet is less than half the CSV's 2,017.6 KB.",
+      "title": "One Parquet file, written four ways",
+      "text": "Compression One Parquet file, written four ways The method a file is compressed with is its codec. no compression 926.7 KB snappy (the default) 600.6 KB gzip 478.6 KB zstd 474.7 KB Most of the saving is the column layout: even uncompressed, Parquet is less than half the CSV's 2,017.6 KB.",
       "href": "../slides/day4.html#codecs"
     },
     {
@@ -1212,7 +1230,7 @@
       "n": 10,
       "session": 1,
       "title": "Choose by the reader, not by habit",
-      "text": "The recommendation Choose by the reader, not by habit Use Format Because a partner whose tools are unknown CSV + a data dictionary every tool reads it; the dictionary carries the types the monthly archive and analysis Parquet smallest, fast, and the types travel in the file an event feed or API log JSON Lines each line is a complete record; appendable What goes wrong. A CSV sent without a dictionary: the partner reads phones as numbers, and the leading 0 is gone before anyone notices.",
+      "text": "The recommendation Choose by the reader, not by habit Use Format Because a partner whose tools are unknown CSV + a data dictionary every tool reads it; the dictionary lists each column's type and meaning the monthly archive and analysis Parquet smallest, fast, and the types travel in the file an event feed or API log JSON Lines each line is a complete record; appendable What goes wrong. A CSV sent without a dictionary: the partner reads phones as numbers, and the leading 0 is gone before anyone notices.",
       "href": "../slides/day4.html#recommend"
     },
     {
@@ -1239,7 +1257,7 @@
       "n": 13,
       "session": 2,
       "title": "Arabic names as matching keys",
-      "text": "Session 2 Arabic names as matching keys Explain from their characters why two spellings of one name are not equal in SQL or a dataframe Normalise Arabic letters, marks, elongation and digits into keys kept beside the written values Join on the keys in SQL, accept exactly one candidate per account and check the matches 02",
+      "text": "Session 2 Arabic names as matching keys Explain from their characters why two spellings of one name are not equal in SQL or a dataframe Normalise Arabic letters, marks, elongation and digits into keys kept beside the written values Join on the keys in SQL, accept exactly one candidate per account and check the matches 02 Day 1 Query with care Day 2 Windows and checks Day 3 Wrangle with dataframes Day 4 Formats, text and validation You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1247,8 +1265,8 @@
       "id": "recall-decoding",
       "n": 14,
       "session": 2,
-      "title": "The files are already decoded: the problem today starts after that",
-      "text": "Recall from FN-101 The files are already decoded: the problem today starts after that File As it arrives Read with (FN-101) CRM customers UTF-8 encoding=\"utf-8\" legacy billing export Windows-1256 encoding=\"cp1256\" partner billing file UTF-8, decoded twice s.encode(\"cp1256\").decode(\"utf-8\") Lab 4.2's first cell does all three. The names are now correct Arabic text, and most still do not match.",
+      "title": "The files are already read correctly: the problem today starts after that",
+      "text": "Text that is already correct The files are already read correctly: the problem today starts after that Recap. A file stores text as bytes; its encoding, such as UTF-8 or Windows-1256, says how. Decoding reads them back; the wrong encoding garbles the text. File As it arrives Read with CRM customers UTF-8 encoding=\"utf-8\" legacy billing export Windows-1256 encoding=\"cp1256\" partner billing file UTF-8, decoded twice s.encode(\"cp1256\").decode(\"utf-8\") Lab 4.2's first cell does all three. The names are now correct Arabic text, and most still do not match.",
       "href": "../slides/day4.html#recall-decoding"
     },
     {
@@ -1256,8 +1274,8 @@
       "id": "exact-text",
       "n": 15,
       "session": 2,
-      "title": "Exact text links 630 of 1,800 billing accounts: 35.0%",
-      "text": "Measured in Lab 4.2 Exact text links 630 of 1,800 billing accounts: 35.0% 1,800 billing accounts, legacy and partner 630 equal to a CRM name and phone, character for character 1,170 fail, though the truth file puts every account's customer in the CRM SQL's = and a pandas merge compare text character by character. One different character makes a different name.",
+      "title": "How many billing accounts does exact text link to the CRM?",
+      "text": "Names as they were written How many billing accounts does exact text link to the CRM? 1,800 billing accounts, legacy and partner 630 equal to a CRM name and phone, character for character: 35.0% 1,170 fail, though the truth file puts every account's customer in the CRM SQL's = and a pandas merge compare text character by character. One different character makes a different name.",
       "href": "../slides/day4.html#exact-text"
     },
     {
@@ -1265,8 +1283,8 @@
       "id": "code-points",
       "n": 16,
       "session": 2,
-      "title": "Two names that look alike differ in one code point",
-      "text": "Look at the characters Two names that look alike differ in one code point Name First character billing, account B700006 افلان فلان الفلاني U+0627 ARABIC LETTER ALEF CRM, the same customer إفلان فلان الفلاني U+0625 ALEF WITH HAMZA BELOW [f\"U+{ord(ch):04X}\" for ch in name] Method. Print the code points of a near miss. The first difference names the rule you need.",
+      "title": "Two names that look alike differ in one character",
+      "text": "Look at the characters Two names that look alike differ in one character Name First character billing, account B700006 افلان فلان الفلاني U+0627 ARABIC LETTER ALEF CRM, the same customer إفلان فلان الفلاني U+0625 ALEF WITH HAMZA BELOW Unicode, the standard for the characters of every script, gives each character a number: its code point, written U+ and at least four hexadecimal digits. [f\"U+{ord(ch):04X}\" for ch in name] Method. Print the code points of a near miss. The first difference names the rule you need.",
       "href": "../slides/day4.html#code-points"
     },
     {
@@ -1283,27 +1301,27 @@
       "id": "match-rates",
       "n": 18,
       "session": 2,
-      "title": "Seven rules took the match rate from 35.0% to 98.9%, with no wrong match",
-      "text": "Measured in Lab 4.2 Seven rules took the match rate from 35.0% to 98.9%, with no wrong match no rule 35.0% + phone 61.9% + spaces, diacritics 71.2% + tatweel 81.8% + alef 91.8% + ya_ta, abd 98.9% 1,800 billing accounts; every match checked against the truth file.",
+      "title": "Each rule raises the match rate, and none makes a wrong match",
+      "text": "One rule at a time Each rule raises the match rate, and none makes a wrong match no rule 35.0% + phone 61.9% + spaces, diacritics 71.2% + tatweel 81.8% + alef 91.8% + ya_ta, abd 98.9% 1,800 billing accounts; every match checked against the truth file.",
       "href": "../slides/day4.html#match-rates"
     },
     {
       "deck": "day4",
-      "id": "name-not-a-key",
+      "id": "key-not-value",
       "n": 19,
+      "session": 2,
+      "title": "The rules make a matching key, a normalised copy; the name stays as written",
+      "text": "Where the rules go The rules make a matching key, a normalised copy; the name stays as written billing[\"name_key\"] = billing.customer_name.map(norm_name) billing[\"phone_key\"] = billing.mobile.map(norm_phone) crm[\"name_key\"] = crm.name_ar.map(norm_name) crm[\"phone_key\"] = crm.phone.map(norm_phone) pairs = billing.merge(crm, on=[\"name_key\", \"phone_key\"]) What goes wrong. Writing the key over the name: a letter is lost for good, and the customer's letter arrives addressed as فلانه.",
+      "href": "../slides/day4.html#key-not-value"
+    },
+    {
+      "deck": "day4",
+      "id": "name-not-a-key",
+      "n": 20,
       "session": 2,
       "title": "A name alone is not a key: 4,000 customers share 65 name keys",
       "text": "Day 1's keys, again A name alone is not a key: 4,000 customers share 65 name keys 897,532 rows from a join on the name key alone, for 1,800 accounts 1,780 accounts with exactly one candidate on name and phone What goes wrong. Matching on the name only: each account fans out to hundreds of customers, as on Day 1.",
       "href": "../slides/day4.html#name-not-a-key"
-    },
-    {
-      "deck": "day4",
-      "id": "key-not-value",
-      "n": 20,
-      "session": 2,
-      "title": "Normalise into a matching key; keep the name as it was written",
-      "text": "Where the rules go Normalise into a matching key; keep the name as it was written billing[\"name_key\"] = billing.customer_name.map(norm_name) billing[\"phone_key\"] = billing.mobile.map(norm_phone) crm[\"name_key\"] = crm.name_ar.map(norm_name) crm[\"phone_key\"] = crm.phone.map(norm_phone) pairs = billing.merge(crm, on=[\"name_key\", \"phone_key\"]) What goes wrong. Writing the key over the name: a letter is lost for good, and the customer's letter arrives addressed as فلانه.",
-      "href": "../slides/day4.html#key-not-value"
     },
     {
       "deck": "day4",
@@ -1338,7 +1356,7 @@
       "n": 24,
       "session": 3,
       "title": "Dates and time zones",
-      "text": "Session 3 Dates and time zones Convert Umm al-Qura Hijri dates to Gregorian and catch impossible ones Convert UTC timestamps to Saudi time with a time zone database Find the records whose day changes with the conversion 03",
+      "text": "Session 3 Dates and time zones Convert Umm al-Qura Hijri dates to Gregorian and catch impossible ones Convert UTC timestamps to Saudi time with a time zone database Find the records whose day changes with the conversion 03 Day 1 Query with care Day 2 Windows and checks Day 3 Wrangle with dataframes Day 4 Formats, text and validation You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1356,7 +1374,7 @@
       "n": 26,
       "session": 3,
       "title": "Three systems, three ways of writing the same moment",
-      "text": "Another clock Three systems, three ways of writing the same moment System Writes Means billing 1448/02/18 a Hijri date, no time tracking app 2026-08-02T16:56:11Z UTC: the Z says so warehouse 2026-08-02 19:56:11 Saudi time, but nothing in the text says so A time without an offset is only correct inside the system that wrote it.",
+      "text": "Another clock Three systems, three ways of writing the same moment System Writes Means billing 1448/02/18 a Hijri date, no time tracking app 2026-08-02T16:56:11Z UTC (Coordinated Universal Time), the world's reference clock: the Z says so warehouse 2026-08-02 19:56:11 Saudi time, but nothing in the text says so A time's distance from UTC, such as plus three hours, is its offset. A time written without one is only correct inside the system that wrote it.",
       "href": "../slides/day4.html#three-clocks"
     },
     {
@@ -1364,8 +1382,8 @@
       "id": "tz-database",
       "n": 27,
       "session": 3,
-      "title": "Parse as UTC, convert with the zone name, then take the day",
-      "text": "The method Parse as UTC, convert with the zone name, then take the day utc = pd.to_datetime(scans.event_time_utc, format=\"%Y-%m-%dT%H:%M:%SZ\", utc=True) saudi = utc.dt.tz_convert(\"Asia/Riyadh\") delivered_day = saudi.dt.date Saudi time is UTC+03:00 all year, but write the zone (Asia/Riyadh), not \"+3\": the zone carries its rules Store and send ISO 8601 with the offset: 2026-08-02T19:56:11+03:00",
+      "title": "Parse as UTC, convert to Saudi time, then take the day",
+      "text": "The method Parse as UTC, convert to Saudi time, then take the day utc = pd.to_datetime(scans.event_time_utc, format=\"%Y-%m-%dT%H:%M:%SZ\", utc=True) saudi = utc.dt.tz_convert(\"Asia/Riyadh\") delivered_day = saudi.dt.date A time zone is a named region and its offset rules. Saudi time is UTC+03:00 all year, but write the zone (Asia/Riyadh), not \"+3\": the zone carries its rules Store and send ISO 8601, the international form for dates and times, with the offset: 2026-08-02T19:56:11+03:00",
       "href": "../slides/day4.html#tz-database"
     },
     {
@@ -1373,8 +1391,8 @@
       "id": "day-changed",
       "n": 28,
       "session": 3,
-      "title": "58 deliveries land on the previous day in UTC; 13 change on-time status",
-      "text": "Measured in Lab 4.3 58 deliveries land on the previous day in UTC; 13 change on-time status 58 of 2,558 promised shipments change day 13 of them change on-time status 0.5 pt on-time rate overstated by the UTC day: 89.3% against 88.8% A delivery in the three hours after midnight, Saudi time, is the evening before in UTC: the UTC report looks better than the truth.",
+      "title": "Delivery days in UTC and in Saudi time",
+      "text": "Which day a delivery counts on Delivery days in UTC and in Saudi time 58 of 2,558 promised shipments change day 13 of them change on-time status 0.5 pt on-time rate overstated by the UTC day: 89.3% against 88.8% 58 deliveries land on the previous day in UTC, and 13 change on-time status. A delivery in the three hours after midnight, Saudi time, is the evening before in UTC: the UTC report looks better than the truth.",
       "href": "../slides/day4.html#day-changed"
     },
     {
@@ -1401,7 +1419,7 @@
       "n": 31,
       "session": 4,
       "title": "Checks that stop a bad batch",
-      "text": "Session 4 Checks that stop a bad batch Declare a schema with type, range, set, key and reference rules Run it lazily and report every failing rule Decide between rejecting a load and quarantining rows 04",
+      "text": "Session 4 Checks that stop a bad batch Declare a schema with type, range, set, key and reference rules Run it lazily and report every failing rule Decide between rejecting a load and quarantining rows 04 Day 1 Query with care Day 2 Windows and checks Day 3 Wrangle with dataframes Day 4 Formats, text and validation You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {
@@ -1418,8 +1436,8 @@
       "id": "five-kinds",
       "n": 33,
       "session": 4,
-      "title": "A schema declares five kinds of rule, each named by its failure",
-      "text": "What a good batch is A schema declares five kinds of rule, each named by its failure Kind Rule in Lab 4.4 structure exactly the twelve columns type weight, fee, dates and times parse range weight above 0, at most 70 kg; created within the batch day; promised not before created set service, payment and status from fixed lists; hub a known hub key shipment_id in the MX form and not repeated",
+      "title": "A good batch passes five kinds of rule, each named by its failure",
+      "text": "What a good batch is A good batch passes five kinds of rule, each named by its failure Kind Rule for the daily file structure exactly the twelve columns type weight, fee, dates and times parse range weight above 0, at most 70 kg; created within the batch day; promised not before created set service, payment and status from fixed lists; hub a known hub key shipment_id in the MX form and not repeated",
       "href": "../slides/day4.html#five-kinds"
     },
     {
@@ -1445,8 +1463,8 @@
       "id": "lazy-report",
       "n": 36,
       "session": 4,
-      "title": "One lazy run reports all eight failing rules on 2 November",
-      "text": "Measured in Lab 4.4 One lazy run reports all eight failing rules on 2 November Rule Rows Rule Rows shipment_id repeated 8 dest_hub not a known hub 1 weight_kg not a number 3 fee_sar not a number 1 created_at outside the batch day 2 status not in the allowed set 1 promised_date before created_at 2 weight_kg above 70 1 Without lazy=True the run stops at the first rule, and the producer fixes one problem a day.",
+      "title": "One run reports all eight failing rules on 2 November",
+      "text": "Every failure in one report One run reports all eight failing rules on 2 November Rule Rows Rule Rows shipment_id repeated 8 dest_hub not a known hub 1 weight_kg not a number 3 fee_sar not a number 1 created_at outside the batch day 2 status not in the allowed set 1 promised_date before created_at 2 weight_kg above 70 1 Without lazy=True the run stops at the first rule, and the producer fixes one problem a day.",
       "href": "../slides/day4.html#lazy-report"
     },
     {
@@ -1454,8 +1472,8 @@
       "id": "reject-or-quarantine",
       "n": 37,
       "session": 4,
-      "title": "Reject the file when the file is wrong; quarantine rows when rows are",
-      "text": "The decision Reject the file when the file is wrong; quarantine rows when rows are Reject the batch A structure rule fails, or more than 10% of rows fail. Load nothing; tell the producer why. 3 November: no fee_sar column. Quarantine rows Load the good rows; send the failing ones back with their reasons. 2 November: 18 of 184 rows held, 166 loaded. What goes wrong. Choosing the line after seeing the batch. 18 of 184 is 9.8%, just under 10%: write the rule first, so the same file always gets the same verdict.",
+      "title": "Reject the file when the file is wrong; hold back rows when only rows are",
+      "text": "The decision Reject the file when the file is wrong; hold back rows when only rows are Reject the batch A structure rule fails, or more than 10% of rows fail. Load nothing; tell the producer why. 3 November: no fee_sar column. Quarantine rows Load the good rows; hold the failing ones apart with their reasons, for the producer: a quarantine. 2 November: 18 of 184 rows held, 166 loaded. What goes wrong. Choosing the line after seeing the batch. 18 of 184 is 9.8%, just under 10%: write the rule first, so the same file always gets the same verdict.",
       "href": "../slides/day4.html#reject-or-quarantine"
     },
     {
@@ -1482,7 +1500,7 @@
       "n": 40,
       "session": 4,
       "title": "Three things to keep",
-      "text": "Day 4 · wrap-up Three things to keep Choose a format by its reader Parquet for analysis, CSV with a dictionary for partners, JSON Lines for feeds; measure before you claim. Keys, calendars, clocks Match on normalised keys with one candidate; convert Hijri with the official tables and UTC with the zone. Stop a bad batch at the door Declared rules, run lazily, and a reject-or-quarantine decision written before the batch arrives.",
+      "text": "Day 4 · wrap-up Three things to keep Choose a format by its reader Parquet for analysis, CSV with a dictionary for partners, JSON Lines for feeds; measure before you claim. Keys, calendars, clocks Match on normalised keys with one candidate; convert Hijri with the official tables and UTC with the zone. Stop a bad batch at the door Declared rules, every failure in one report, and a reject-or-quarantine decision written before the batch arrives.",
       "href": "../slides/day4.html#wrap-up"
     },
     {
@@ -1491,7 +1509,7 @@
       "n": 41,
       "session": 4,
       "title": "The November operations brief, and its live rerun",
-      "text": "Capstone · the brief The November operations brief, and its live rerun uv run python courier_data.py --capstone writes a new extract: other customers, other volumes, other defects Ten questions for the head of network operations, a pipeline the integration engineer can rerun, a data dictionary with NDMO classification levels, a cleaning log, the validation report Customer ids pseudonymised in every published table Ten minutes of live rerun on a batch the assessor brings, then five minutes of questions",
+      "text": "Capstone · the brief The November operations brief, and its live rerun uv run python courier_data.py --capstone writes a new extract: other customers, other volumes, other defects Scripts that rebuild every table from the raw files: a pipeline the integration engineer can rerun Ten questions for the head of network operations, a data dictionary with NDMO classification levels, a cleaning log, the validation report Customer ids pseudonymised, replaced by codes only the team can link back, in every published table Ten minutes of live rerun on a batch the assessor brings, then five minutes of questions",
       "href": "../slides/day4.html#next"
     },
     {

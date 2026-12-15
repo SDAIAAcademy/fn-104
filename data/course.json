@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T06:29:08Z",
-    "version": "2027.2.0",
-    "commit": "d664f95"
+    "at": "2026-12-15T22:33:39Z",
+    "version": "2027.3.0",
+    "commit": "c702d08"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "fn-104",
     "code": "FN-104",
-    "version": "2027.2.0",
+    "version": "2027.3.0",
     "title": "SQL and Data Wrangling",
     "tagline": "Answer operations questions from data with tested SQL and clean dataframes, and show that every answer is right",
     "description": "Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, Arabic names normalised into matching keys, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.",

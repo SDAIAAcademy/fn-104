@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -51,12 +51,14 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - Choose ROW_NUMBER, RANK or DENSE_RANK for a top-N with ties
 - Filter on a window result with a subquery or QUALIFY
 
-#### [day2#window-keeps-rows] A window computes over related rows and keeps every row
+Course map: Day 2 of 4, session 1 of 4
 
-*Window functions*
+#### [day2#window-keeps-rows] Compute over related rows, and keep every row
+
+*Values beside every row*
 
 - **GROUP BY.** 48 routes become 8 rows, one per hub. The routes are gone.
-- **OVER (PARTITION BY ...).** 48 routes stay 48 rows. Each gets a value computed over its hub: a rank, a total, a previous value.
+- **`OVER (PARTITION BY ...)`.** 48 routes stay 48 rows. Each gets a value computed over its hub: a rank, a total, a previous value. This is a window function.
 
 ```sql
 -- file: sql
@@ -69,17 +71,17 @@ FROM route_hours;
 
 *The parts of a window*
 
-| Part | Question it answers | In Lab 2.1 |
+| Part | Question it answers | In the case |
 | --- | --- | --- |
-| `PARTITION BY` | which rows are compared with each other | the routes of one hub |
+| `PARTITION BY` | which rows are compared with each other: each group is a partition | the routes of one hub |
 | `ORDER BY` | in which order the function walks them | slowest first: `hours DESC` |
 | frame | which rows around the current one count | Session 2 |
 
-Without PARTITION BY the whole table is one partition; without ORDER BY a ranking has nothing to rank by.
+Without `PARTITION BY` the whole table is one partition; without `ORDER BY` a ranking has nothing to rank by.
 
 #### [day2#route-hours] City C3 North's routes take from 33 to 43 hours on average
 
-*Measured in Lab 2.1*
+*The routes of one hub*
 
 | Item | Value |
 | --- | --- |
@@ -107,7 +109,7 @@ Average hours from creation to the delivered attempt, rounded to one decimal as 
 
 #### [day2#filter-on-window] Filter on a window in an outer query, or with QUALIFY
 
-*Top-N*
+*Keeping the first few of each hub*
 
 ```sql
 -- file: standard SQL
@@ -130,7 +132,7 @@ FROM route_hours
 QUALIFY rnk <= 3;
 ```
 
-A window is computed after WHERE, so WHERE cannot see it. QUALIFY is to windows what HAVING is to groups.
+The first N rows of each partition make a top-N list. A window is computed after WHERE, so WHERE cannot see it; QUALIFY is to windows what HAVING is to groups.
 
 #### [day2#tie-rule] Write the tie rule down: keep both, or break the tie on purpose
 
@@ -176,6 +178,8 @@ Rank the routes of each hub by average delivery hours, take the three slowest wi
 - Build a calendar spine so every day has a row
 - Choose a ROWS or RANGE frame for a moving average
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#lag-and-lead] LAG reads the previous row of the partition; LEAD reads the next
 
 *Looking back and ahead*
@@ -194,15 +198,15 @@ FROM weekly;
 - NULL is the honest change for the first week; 0 would be a claim
 - lag(x, 4) reads four rows back: the same week a month ago
 
-#### [day2#tabuk-weeks] City C6's deliveries fell 27% in the week of 5 October, then rose 43%
+#### [day2#tabuk-weeks] City C6, three weeks of deliveries
 
-*Measured in Lab 2.2*
+*A change from one week to the next*
 
 - **96** week of 28 September
 - **70** week of 5 October
 - **100** week of 12 October
 
-A closed day pushes its deliveries into the next week. A week-on-week chart shows a fall and a rebound that are one event.
+Down 27%, then up 43%: a closed day pushed its deliveries into the next week. A week-on-week chart shows a fall and a rebound that are one event.
 
 #### [day2#missing-day-no-row] A day with no deliveries has no row, so it cannot be seen or averaged
 
@@ -233,11 +237,13 @@ SELECT g.dest_hub, g.day, coalesce(d.delivered, 0) AS delivered
 FROM grid g LEFT JOIN daily d USING (dest_hub, day);
 ```
 
-8 hubs times 90 days is 720 rows. The cross join is the one many-to-many join you want: every hub with every day.
+8 hubs times 90 days is 720 rows. A cross join pairs every row of one table with every row of the other: here every hub with every day, the one many-to-many join you want.
 
 #### [day2#rows-frame] ROWS BETWEEN 6 PRECEDING counts rows, not days
 
 *Frames*
+
+A 7-day moving average averages each day with the six before it.
 
 | City C6, 13 October | 7-day average | Days it covers |
 | --- | --- | --- |
@@ -246,9 +252,9 @@ FROM grid g LEFT JOIN daily d USING (dest_hub, day);
 
 > **Two fixes.** Average over the spine with a ROWS frame, or use `RANGE BETWEEN INTERVAL 6 DAY PRECEDING AND CURRENT ROW` and divide the sum by seven.
 
-#### [day2#running-total] A running total is a SUM from the first row; by default, tied rows share one value
+#### [day2#running-total] A running total sums from the first row to the current one
 
-*Running totals*
+*Totals to date*
 
 ```sql
 -- file: sql
@@ -265,7 +271,7 @@ AS to_date
 | 2 Oct | 20 | 100 | 100 |
 | 3 Oct | 40 | 140 | 140 |
 
-> **Rule.** Write the frame (`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`) and order by something unique.
+> **Rule.** By default, tied rows share one value. Write the frame (`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`) and order by something unique.
 
 #### [day2#checkpoint-2] What does this moving average cover?
 
@@ -302,6 +308,8 @@ Count deliveries per hub and day, find the day City C6 has no row, compute a sev
 - Take the first and last event of each sequence
 - Measure the gap between consecutive events with LEAD
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#events-in-order] Number events by when they happened, inside each shipment
 
 *Sequences*
@@ -320,7 +328,7 @@ FROM delivery_attempts a;
 
 #### [day2#counter-disagrees] For 93 shipments the attempt counter disagrees with the clock
 
-*Measured in Lab 2.3*
+*A counter against the clock*
 
 | attempt_no | seq | outcome |
 | --- | --- | --- |
@@ -333,7 +341,7 @@ A counter written by an application is a claim. A timestamp is closer to the eve
 
 #### [day2#failed-first-by-hub] City C1 fails a quarter of its first attempts; City C5 North under 12 percent
 
-*Measured in Lab 2.3*
+*First attempts that failed*
 
 | Item | Value |
 | --- | --- |
@@ -356,9 +364,9 @@ A counter written by an application is a claim. A timestamp is closer to the eve
 | the time of the next attempt | `lead(attempted_at) OVER (PARTITION BY shipment_id ORDER BY attempted_at, attempt_id)` |
 | the outcome of the first | `first_value(outcome) OVER (...)` |
 
-#### [day2#retry-wait] A courier tries again about 26 hours after a failed first knock
+#### [day2#retry-wait] The wait between a failed first knock and the second
 
-*Measured in Lab 2.3*
+*The next event in a sequence*
 
 - **2,849** failed first attempts
 - **2,816** had a second attempt
@@ -401,6 +409,8 @@ Number each shipment's delivery attempts by time, find the shipments whose attem
 - Classify a faulty query by the kind of fault
 - Record each fault and its fix in a log
 
+Course map: Day 2 of 4, session 4 of 4
+
 #### [day2#runs-is-not-right] A query that runs is not a query that is right
 
 *Testing queries*
@@ -409,9 +419,9 @@ Number each shipment's delivery attempts by time, find the shipments whose attem
 - **A tiny case.** Five rows you made yourself, where you know the answer before you run it.
 - **An invariant.** Something that must hold: the left join adds exactly the untried shipments; the total equals the shipments' sum.
 
-#### [day2#assistant-queries] Ten queries from a chat assistant: all ran, six were wrong
+#### [day2#assistant-queries] Ten queries from a chat assistant, tested
 
-*The case for Lab 2.4*
+*Queries an assistant wrote*
 
 **Colleague:** Fee revenue per hub from shipments delivered in September?
 
@@ -419,11 +429,13 @@ Number each shipment's delivery attempts by time, find the shipments whose attem
 
 **6 of 10** failed against the hand-checked answers
 
-- **Plausible, every one.** No error, believable numbers, tidy SQL.
+- **Plausible, every one.** All ten ran: no error, believable numbers, tidy SQL.
 
 #### [day2#compare-results] Compare as sets: same columns, same rows in any order, numbers to two decimals
 
 *Comparing two results*
+
+> **Recap.** A Python function (`def`) takes inputs and returns a value; here, whether two results match and, if not, why.
 
 ```python
 # file: Lab 2.4 · same
@@ -439,9 +451,9 @@ def same(got, exp):
 
 Row order is not part of a result unless the query says ORDER BY; rounding noise is not a fault.
 
-#### [day2#fault-classes] Six faults, six classes you met in two days
+#### [day2#fault-classes] Six faults, six classes from these two days
 
-*Measured in Lab 2.4*
+*Six kinds of fault*
 
 | Query | Class | Got | Hand-checked |
 | --- | --- | --- | --- |
@@ -520,4 +532,4 @@ uv run python _tools/check_twenty.py
 
 *Tomorrow · Day 3*
 
-From tidy tables to raw exports: monthly files with day-first dates, lost leading zeros, duplicates and gaps. You load them with explicit types, clean them with a log, reshape a hand-kept sheet, and write one step in SQL and in pandas. An assistant may tutor from tomorrow.
+From clean database tables to raw exports: monthly files with day-first dates, lost leading zeros, duplicates and gaps. You load them with explicit types, clean them with a log, reshape a hand-kept sheet, and write one step in SQL and in pandas. An assistant may tutor from tomorrow.

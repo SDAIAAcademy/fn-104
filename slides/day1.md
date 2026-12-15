@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -25,12 +25,12 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 *The course at a glance*
 
-- **Day 1 · Query with care.** Grain and keys, NULL, joins that do not double count, grouping in steps.
-- **Day 2 · Windows and checks.** Ranking, change over time, sequences of events, testing queries.
-- **Day 3 · Dataframes.** Types, missing values, duplicates, reshaping, one step in two engines.
-- **Day 4 · The boundary.** File formats, Arabic names as matching keys, Hijri dates and time zones, batch checks.
+- **Day 1 · Query with care.** What one row means, missing values, combining tables, totals in steps.
+- **Day 2 · Windows and checks.** Ranking, change over time, events in order, testing queries.
+- **Day 3 · Wrangle with dataframes.** Raw files typed, cleaned and reshaped; one step done two ways.
+- **Day 4 · Formats, text and validation.** File formats, matching Arabic names, Hijri dates and clocks, daily checks.
 
-> **Day 5 · Capstone.** An analysis-ready dataset and a ten-question operations brief on a new extract, then a live rerun on a batch you have not seen.
+> **Day 5 · Capstone.** An operations brief on a new extract, then a live rerun on a batch you have not seen.
 
 #### [day1#predict-then-run] Predict the result, then run the query, then explain the difference
 
@@ -40,19 +40,19 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **Prove it.** Every answer is checked: against a count, a second query, or a known result.
 - **Log it.** Every dropped or changed row goes into a cleaning log that someone else can audit.
 
-> **AI policy.** AI off for predictions, first attempts at the query labs and the supervised check. A tutor on Days 3 and 4. In the capstone an assistant may write queries; each one is tested against a known answer.
+> **AI policy.** AI off for predictions, first attempts at query labs and the supervised check. A tutor on Days 3 and 4. In the capstone an assistant may write queries, each tested against a known answer.
 
 #### [day1#courier-case] A parcel courier company: eight hubs, six cities, every parcel to a door
 
 *One case study all week*
 
-The case organisation, a fictional courier company (شركة توصيل طرود). Three months of synthetic data, August to October 2026: 16,987 shipments and 20,185 delivery attempts.
+The case organisation, a fictional courier company (شركة توصيل طرود). Three months of generated data, August to October 2026: 16,987 shipments and 20,185 delivery attempts.
 
 - **Head of network operations.** Owns the questions the team needs answered.
 - **Hub performance lead.** Keeps a hand-made sheet and a revenue query.
 - **Operations analyst.** Your role this week.
 
-#### [day1#six-tables] Six tables, exported every night, with no keys declared
+#### [day1#six-tables] Six tables, exported every night as they are
 
 *The operations database*
 
@@ -61,11 +61,11 @@ The case organisation, a fictional courier company (شركة توصيل طرود
 | `hubs` | 8 | the hubs and their cities |
 | `routes` | 48 | six delivery routes per hub |
 | `couriers` | 102 | the couriers and their hubs |
-| `customers` | 4,000 | who receives parcels: personal data |
-| `shipments` | 16,987 | parcels, fees, cash on delivery |
+| `customers` | 4,000 | who receives parcels: names, phones |
+| `shipments` | 16,987 | parcels, fees, cash on delivery (COD) |
 | `delivery_attempts` | 20,185 | each knock on a door |
 
-- **An embedded analytical database.** DuckDB runs inside the notebook: no server, no install beyond the package. SQLite would do the same job.
+- **An embedded analytical database.** DuckDB runs inside the notebook: no server to install. SQLite would do the same job.
 - **A fresh copy every lab.** `M.db()` loads the six tables into memory. Nothing you do can break the next lab.
 
 #### [day1#setup-check] Run the setup check before the first lab
@@ -93,6 +93,10 @@ uv run jupyter lab
 - **Session 3 · Joins that do not double count**: Predict the row count of a join from the grain, and stop one-to-many joins from counting twice
 - **Session 4 · Grouping and common table expressions**: GROUP BY, HAVING, conditional counts and common table expressions, one named step at a time
 
+#### [day1#course-map] The course at a glance
+
+*SQL and Data Wrangling*
+
 ### Session 1: Grain, keys and cardinality
 
 #### [day1#s1] Grain, keys and cardinality
@@ -103,14 +107,26 @@ uv run jupyter lab
 - Confirm a key by comparing rows with distinct, non-null key values
 - Find orphan rows with an anti join
 
-#### [day1#grain-is-a-sentence] The grain is one sentence: what one row means
+Course map: Day 1 of 4, session 1 of 4
+
+#### [day1#course-assumes] What this course assumes
+
+*Refresher*
+
+- SQL (Structured Query Language) asks a database for rows: SELECT names the columns, FROM the table, WHERE the rows to keep
+- A NULL marks a missing value: the cell holds nothing, which is neither 0 nor empty text
+- An aggregate such as count, sum or avg turns many rows into one value; with GROUP BY, one value per group
+
+All three are practised in the pre-work notebook, 00_prework.
+
+#### [day1#grain-is-a-sentence] What does one row of a table mean?
 
 *The first question about any table*
 
 - **shipments**: one row per shipment
 - **delivery_attempts**: one row per knock on a door
 - **routes**: one row per route of a hub
-- Write the grain **before** any query that sums, counts or joins
+- That sentence is the table's grain. Write it **before** any query that sums, counts or combines tables
 
 - **Why it comes first.** Every wrong total this week comes from a query that assumed a grain the table does not have.
 
@@ -143,7 +159,7 @@ FROM couriers;
 
 - **Not a key.** Six ids appear twice. The table is not "one row per courier".
 
-#### [day1#couriers-are-stints] A courier who moves hub gets a second row: the grain is the stint
+#### [day1#couriers-are-stints] Two rows for one courier
 
 *What the duplicate rows show*
 
@@ -153,15 +169,17 @@ FROM couriers;
 | C004 | H04 | 2026-09-15 | NULL |
 
 - Grain: **one row per courier per stint at a hub**; key: `(courier_id, valid_from)`
-- Six couriers moved on 15 September, so 96 couriers make 102 rows
+- A courier who moves hub gets a second row: six couriers moved on 15 September, so 96 couriers make 102 rows
 
 #### [day1#one-to-many] Most links between tables are one to many
 
-*Cardinality*
+*How tables connect*
+
+Combining the rows of two tables that match on some columns, most often a foreign key and the key it points at, is a join.
 
 **hubs** 1 → **routes** 6 per hub → **shipments** many per route → **attempts** 1 to 3 per tried shipment
 
-> **Read it as a promise.** Joining down an arrow keeps the count of the lower table; joining a total from the upper table down an arrow repeats it.
+> **Read it as a promise.** How many rows one row can match on the other side is the link's cardinality. Joining down an arrow keeps the count of the lower table, and repeats any total from the upper one.
 
 #### [day1#orphans] An orphan is a value that points at nothing
 
@@ -176,21 +194,21 @@ WHERE NOT EXISTS (
   WHERE c.customer_id = s.customer_id);
 ```
 
-- An orphan drops out of an inner join **silently**
+- An orphan drops out of a join **silently**
 - Check every foreign key once: five links, five counts
-- At the courier company all five links find their parent: write that down, it is evidence
+- All five links find their parent here: write that down, it is evidence
 
 #### [day1#minimal-view] Expose only what the analysis needs, and label every table
 
 *Responsible use, from the first table*
 
-- **customers** holds names, phone numbers and addresses: personal data under the PDPL
+- **customers** holds names, phone numbers and addresses, which identify a person: personal data under the Personal Data Protection Law (PDPL)
 - The PDPL limits personal data to the minimum the purpose needs
 - A district analysis needs `customer_id`, `city`, `district_ar` and nothing else
 
-- **Classification label.** The NDMO Data Classification Policy has four levels: Top Secret, Secret, Restricted, Public. Label each table you produce with one.
+- **Classification label.** The Data Classification Policy of the National Data Management Office (NDMO) has four levels: Top Secret, Secret, Restricted, Public. Label each table with one.
 
-#### [day1#checkpoint-1] What is the grain of the couriers table?
+#### [day1#checkpoint-1] Which grain fits the couriers table?
 
 *Checkpoint*
 
@@ -225,6 +243,8 @@ Write the grain and the key of each of the six courier tables, prove each key by
 - Explain three-valued logic, NOT IN over a NULL and = NULL
 - Rewrite a filter with IS NULL, IS DISTINCT FROM, COALESCE or NOT EXISTS
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#where-keeps-true] WHERE keeps the rows for which the condition is TRUE, and only those
 
 *What a filter does*
@@ -239,13 +259,12 @@ ORDER BY fee_sar DESC
 LIMIT 5;
 ```
 
-- SELECT names the columns, FROM the table, WHERE the rows
 - AND, OR, NOT combine conditions; brackets make the order explicit
-- The pre-work covered this; today is about the rows WHERE throws away without telling you
+- Today: the rows WHERE throws away without telling you
 
-#### [day1#three-valued-logic] A comparison with NULL is neither true nor false: it is UNKNOWN
+#### [day1#three-valued-logic] What does a comparison with NULL return?
 
-*NULL means "unknown"*
+*Comparing with a missing value*
 
 | Expression | Result |
 | --- | --- |
@@ -255,9 +274,11 @@ LIMIT 5;
 | `NULL = NULL` | UNKNOWN |
 | `NULL IS NULL` | TRUE |
 
-#### [day1#not-refused-trap] "Every attempt that was not refused" returned 3,543 of 20,185
+Neither true nor false: a third value. Logic with TRUE, FALSE and UNKNOWN is three-valued logic; WHERE keeps TRUE only.
 
-*Measured in Lab 1.2*
+#### [day1#not-refused-trap] How many of 20,185 attempts were "not refused"?
+
+*A filter that loses rows*
 
 | Item | Value |
 | --- | --- |
@@ -287,15 +308,15 @@ WHERE NOT EXISTS (SELECT 1 FROM blocked b
 - The last part is UNKNOWN, so no row is ever TRUE
 - **NOT EXISTS** asks a different question and has no such trap
 
-#### [day1#two-spellings-of-none] Prepaid shipments say "no cash" in two ways, and averages notice
+#### [day1#two-spellings-of-none] Prepaid shipments say "no cash" in two ways
 
-*NULL and zero are different answers*
+*What an average counts*
 
 - **10,052** prepaid with NULL
 - **199** prepaid with 0.00
 - **460.53 · 474.13** avg over every row · over COD shipments
 
-Aggregates skip NULL but count zero. The 199 zeros pull the average of every non-NULL value below the true average cash collected per COD shipment.
+Aggregates skip NULL but count zero: the 199 zeros pull the average below the true cash collected per COD shipment.
 
 #### [day1#null-toolkit] Five tools that make NULL explicit
 
@@ -344,6 +365,8 @@ Predict, then run, ten filters on attempts and shipments where NULL changes the 
 - Recognise a fan-out in an inflated total
 - Use semi and anti joins for existence questions
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#join-matches-rows] A join returns one row for every pair of rows that match
 
 *What a join returns*
@@ -359,14 +382,14 @@ Predict, then run, ten filters on attempts and shipments where NULL changes the 
 - Every column of the shipment is repeated on each of its attempts, **fee included**
 - The result has the grain of the many side
 
-#### [day1#join-kinds] Inner, left, semi and anti joins answer different questions
+#### [day1#join-kinds] Each kind of join answers a different question
 
 *Four joins you will use*
 
-- **INNER.** Pairs that match. Unmatched rows on either side disappear.
-- **LEFT.** Every left row; NULLs where nothing matched. Still repeats on many matches.
-- **SEMI.** Left rows with at least one match, each once. `EXISTS`.
-- **ANTI.** Left rows with no match. `NOT EXISTS`.
+- **Inner join.** Pairs that match. Unmatched rows on either side disappear.
+- **Left join.** Every left row; NULLs where nothing matched. Still repeats on many matches.
+- **Semi join.** Left rows with at least one match, each once. `EXISTS`.
+- **Anti join.** Left rows with no match. `NOT EXISTS`.
 
 DuckDB also writes the last two as `SEMI JOIN` and `ANTI JOIN`; other engines use `EXISTS`, which works everywhere.
 
@@ -382,15 +405,15 @@ DuckDB also writes the last two as `SEMI JOIN` and `ANTI JOIN`; other engines us
 | attempts to couriers on courier_id | many to many, by the stints | 21,519 |
 | shipments SEMI JOIN attempts | existence | 16,519 |
 
-#### [day1#lead-revenue] A join to attempts added 35,985 riyals to September's revenue
+#### [day1#lead-revenue] September's revenue, with and without the join to attempts
 
-*Measured in Lab 1.3*
+*A revenue total after a join*
 
 - **204,121** The lead's total, joined to attempts
 - **168,136** the shipments alone
 - **21%** inflation, worst at City C5 South
 
-Every shipment that needed a second or third attempt paid its fee again. The more failures a hub has, the more it is inflated.
+The join added 35,985 riyals: every shipment with a second or third attempt paid its fee again. A join that repeats rows like this is a fan-out: more failures, more inflation.
 
 #### [day1#aggregate-before-join] Keep one row per shipment: drop the join, use EXISTS, or aggregate first
 
@@ -409,7 +432,7 @@ GROUP BY s.dest_hub;
 ```
 
 - **EXISTS**: the condition reads the attempts without multiplying shipments
-- **Aggregate first**: one row per shipment in a CTE, then join
+- **Aggregate first**: reduce the attempts to one row per shipment, then join
 - **Reconcile**: the fixed total must equal the sum over shipments alone
 
 #### [day1#anti-join-untried] An anti join finds the 468 shipments no courier tried
@@ -466,7 +489,9 @@ Find and fix a September revenue total inflated by a one-to-many join to deliver
 - Count subsets inside a group with FILTER
 - Build a query from named steps whose grain you check
 
-#### [day1#group-by-changes-grain] GROUP BY changes the grain to one row per group
+Course map: Day 1 of 4, session 4 of 4
+
+#### [day1#group-by-changes-grain] Which grain comes out of a GROUP BY?
 
 *Grouping*
 
@@ -490,6 +515,7 @@ GROUP BY dest_hub;
 
 ```sql
 -- file: Lab 1.4 · q1
+-- a named first step: shipments not cancelled
 WITH live AS (SELECT * FROM shipments WHERE status <> 'cancelled')
 SELECT dest_hub,
        round(100.0 * count(*) FILTER (WHERE status = 'delivered')
@@ -510,11 +536,11 @@ Standard SQL writes the same as `sum(CASE WHEN status = 'delivered' THEN 1 ELSE 
 4. **4 · HAVING** keep groups
 5. **5 · SELECT** the columns
 
-> **In Lab 1.4.** "Failed attempts only" is a WHERE; "hubs where over 25% of failures are address not found" is a HAVING.
+> **Example.** "Failed attempts only" is a WHERE; "hubs where over 25% of failures are address not found" is a HAVING.
 
 #### [day1#ctes-in-steps] Build a query from named steps, and count each step
 
-*Common table expressions*
+*Named steps*
 
 ```sql
 -- file: Lab 1.4 · q2
@@ -530,13 +556,14 @@ FROM per_shipment JOIN shipments s USING (shipment_id)
 GROUP BY s.dest_hub;
 ```
 
-- The CTE reduces attempts to **one row per shipment** first
+- A step named in WITH is a common table expression (CTE)
+- This CTE reduces attempts to **one row per shipment** first
 - So the join back to shipments is one to one: no fan-out
 - Run `SELECT count(*) FROM per_shipment` on its own: 16,519
 
 #### [day1#hub-answers] City C1 delivers on the first knock three times in four; City C5 North nearly nine in ten
 
-*Measured in Lab 1.4*
+*Success on the first knock*
 
 | Item | Value |
 | --- | --- |
@@ -586,4 +613,4 @@ Answer five hub-performance questions (delivered rate, first-attempt success, da
 
 *Tomorrow · Day 2*
 
-Rank routes without losing rows, compare each week with the last, put attempts in order, and test ten queries an assistant wrote. Finish any Day 1 lab at home; Day 2 labs start from a fresh database and need none of today's files.
+Rank routes without losing rows, compare each week with the last, put attempts in order, and test ten queries an assistant wrote. Day 2 labs need none of today's files.

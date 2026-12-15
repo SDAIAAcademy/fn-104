@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -41,12 +41,12 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 *The course at a glance*
 
-- **Day 1 · Query with care.** Grain and keys, NULL, joins that do not double count, grouping in steps.
-- **Day 2 · Windows and checks.** Ranking, change over time, sequences of events, testing queries.
-- **Day 3 · Dataframes.** Types, missing values, duplicates, reshaping, one step in two engines.
-- **Day 4 · The boundary.** File formats, Arabic names as matching keys, Hijri dates and time zones, batch checks.
+- **Day 1 · Query with care.** What one row means, missing values, combining tables, totals in steps.
+- **Day 2 · Windows and checks.** Ranking, change over time, events in order, testing queries.
+- **Day 3 · Wrangle with dataframes.** Raw files typed, cleaned and reshaped; one step done two ways.
+- **Day 4 · Formats, text and validation.** File formats, matching Arabic names, Hijri dates and clocks, daily checks.
 
-> **Day 5 · Capstone.** An analysis-ready dataset and a ten-question operations brief on a new extract, then a live rerun on a batch you have not seen.
+> **Day 5 · Capstone.** An operations brief on a new extract, then a live rerun on a batch you have not seen.
 
 #### [day1#predict-then-run] Predict the result, then run the query, then explain the difference
 
@@ -56,19 +56,19 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **Prove it.** Every answer is checked: against a count, a second query, or a known result.
 - **Log it.** Every dropped or changed row goes into a cleaning log that someone else can audit.
 
-> **AI policy.** AI off for predictions, first attempts at the query labs and the supervised check. A tutor on Days 3 and 4. In the capstone an assistant may write queries; each one is tested against a known answer.
+> **AI policy.** AI off for predictions, first attempts at query labs and the supervised check. A tutor on Days 3 and 4. In the capstone an assistant may write queries, each tested against a known answer.
 
 #### [day1#courier-case] A parcel courier company: eight hubs, six cities, every parcel to a door
 
 *One case study all week*
 
-The case organisation, a fictional courier company (شركة توصيل طرود). Three months of synthetic data, August to October 2026: 16,987 shipments and 20,185 delivery attempts.
+The case organisation, a fictional courier company (شركة توصيل طرود). Three months of generated data, August to October 2026: 16,987 shipments and 20,185 delivery attempts.
 
 - **Head of network operations.** Owns the questions the team needs answered.
 - **Hub performance lead.** Keeps a hand-made sheet and a revenue query.
 - **Operations analyst.** Your role this week.
 
-#### [day1#six-tables] Six tables, exported every night, with no keys declared
+#### [day1#six-tables] Six tables, exported every night as they are
 
 *The operations database*
 
@@ -77,11 +77,11 @@ The case organisation, a fictional courier company (شركة توصيل طرود
 | `hubs` | 8 | the hubs and their cities |
 | `routes` | 48 | six delivery routes per hub |
 | `couriers` | 102 | the couriers and their hubs |
-| `customers` | 4,000 | who receives parcels: personal data |
-| `shipments` | 16,987 | parcels, fees, cash on delivery |
+| `customers` | 4,000 | who receives parcels: names, phones |
+| `shipments` | 16,987 | parcels, fees, cash on delivery (COD) |
 | `delivery_attempts` | 20,185 | each knock on a door |
 
-- **An embedded analytical database.** DuckDB runs inside the notebook: no server, no install beyond the package. SQLite would do the same job.
+- **An embedded analytical database.** DuckDB runs inside the notebook: no server to install. SQLite would do the same job.
 - **A fresh copy every lab.** `M.db()` loads the six tables into memory. Nothing you do can break the next lab.
 
 #### [day1#setup-check] Run the setup check before the first lab
@@ -109,6 +109,10 @@ uv run jupyter lab
 - **Session 3 · Joins that do not double count**: Predict the row count of a join from the grain, and stop one-to-many joins from counting twice
 - **Session 4 · Grouping and common table expressions**: GROUP BY, HAVING, conditional counts and common table expressions, one named step at a time
 
+#### [day1#course-map] The course at a glance
+
+*SQL and Data Wrangling*
+
 ### Session 1: Grain, keys and cardinality
 
 #### [day1#s1] Grain, keys and cardinality
@@ -119,14 +123,26 @@ uv run jupyter lab
 - Confirm a key by comparing rows with distinct, non-null key values
 - Find orphan rows with an anti join
 
-#### [day1#grain-is-a-sentence] The grain is one sentence: what one row means
+Course map: Day 1 of 4, session 1 of 4
+
+#### [day1#course-assumes] What this course assumes
+
+*Refresher*
+
+- SQL (Structured Query Language) asks a database for rows: SELECT names the columns, FROM the table, WHERE the rows to keep
+- A NULL marks a missing value: the cell holds nothing, which is neither 0 nor empty text
+- An aggregate such as count, sum or avg turns many rows into one value; with GROUP BY, one value per group
+
+All three are practised in the pre-work notebook, 00_prework.
+
+#### [day1#grain-is-a-sentence] What does one row of a table mean?
 
 *The first question about any table*
 
 - **shipments**: one row per shipment
 - **delivery_attempts**: one row per knock on a door
 - **routes**: one row per route of a hub
-- Write the grain **before** any query that sums, counts or joins
+- That sentence is the table's grain. Write it **before** any query that sums, counts or combines tables
 
 - **Why it comes first.** Every wrong total this week comes from a query that assumed a grain the table does not have.
 
@@ -159,7 +175,7 @@ FROM couriers;
 
 - **Not a key.** Six ids appear twice. The table is not "one row per courier".
 
-#### [day1#couriers-are-stints] A courier who moves hub gets a second row: the grain is the stint
+#### [day1#couriers-are-stints] Two rows for one courier
 
 *What the duplicate rows show*
 
@@ -169,15 +185,17 @@ FROM couriers;
 | C004 | H04 | 2026-09-15 | NULL |
 
 - Grain: **one row per courier per stint at a hub**; key: `(courier_id, valid_from)`
-- Six couriers moved on 15 September, so 96 couriers make 102 rows
+- A courier who moves hub gets a second row: six couriers moved on 15 September, so 96 couriers make 102 rows
 
 #### [day1#one-to-many] Most links between tables are one to many
 
-*Cardinality*
+*How tables connect*
+
+Combining the rows of two tables that match on some columns, most often a foreign key and the key it points at, is a join.
 
 **hubs** 1 → **routes** 6 per hub → **shipments** many per route → **attempts** 1 to 3 per tried shipment
 
-> **Read it as a promise.** Joining down an arrow keeps the count of the lower table; joining a total from the upper table down an arrow repeats it.
+> **Read it as a promise.** How many rows one row can match on the other side is the link's cardinality. Joining down an arrow keeps the count of the lower table, and repeats any total from the upper one.
 
 #### [day1#orphans] An orphan is a value that points at nothing
 
@@ -192,21 +210,21 @@ WHERE NOT EXISTS (
   WHERE c.customer_id = s.customer_id);
 ```
 
-- An orphan drops out of an inner join **silently**
+- An orphan drops out of a join **silently**
 - Check every foreign key once: five links, five counts
-- At the courier company all five links find their parent: write that down, it is evidence
+- All five links find their parent here: write that down, it is evidence
 
 #### [day1#minimal-view] Expose only what the analysis needs, and label every table
 
 *Responsible use, from the first table*
 
-- **customers** holds names, phone numbers and addresses: personal data under the PDPL
+- **customers** holds names, phone numbers and addresses, which identify a person: personal data under the Personal Data Protection Law (PDPL)
 - The PDPL limits personal data to the minimum the purpose needs
 - A district analysis needs `customer_id`, `city`, `district_ar` and nothing else
 
-- **Classification label.** The NDMO Data Classification Policy has four levels: Top Secret, Secret, Restricted, Public. Label each table you produce with one.
+- **Classification label.** The Data Classification Policy of the National Data Management Office (NDMO) has four levels: Top Secret, Secret, Restricted, Public. Label each table with one.
 
-#### [day1#checkpoint-1] What is the grain of the couriers table?
+#### [day1#checkpoint-1] Which grain fits the couriers table?
 
 *Checkpoint*
 
@@ -241,6 +259,8 @@ Write the grain and the key of each of the six courier tables, prove each key by
 - Explain three-valued logic, NOT IN over a NULL and = NULL
 - Rewrite a filter with IS NULL, IS DISTINCT FROM, COALESCE or NOT EXISTS
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#where-keeps-true] WHERE keeps the rows for which the condition is TRUE, and only those
 
 *What a filter does*
@@ -255,13 +275,12 @@ ORDER BY fee_sar DESC
 LIMIT 5;
 ```
 
-- SELECT names the columns, FROM the table, WHERE the rows
 - AND, OR, NOT combine conditions; brackets make the order explicit
-- The pre-work covered this; today is about the rows WHERE throws away without telling you
+- Today: the rows WHERE throws away without telling you
 
-#### [day1#three-valued-logic] A comparison with NULL is neither true nor false: it is UNKNOWN
+#### [day1#three-valued-logic] What does a comparison with NULL return?
 
-*NULL means "unknown"*
+*Comparing with a missing value*
 
 | Expression | Result |
 | --- | --- |
@@ -271,9 +290,11 @@ LIMIT 5;
 | `NULL = NULL` | UNKNOWN |
 | `NULL IS NULL` | TRUE |
 
-#### [day1#not-refused-trap] "Every attempt that was not refused" returned 3,543 of 20,185
+Neither true nor false: a third value. Logic with TRUE, FALSE and UNKNOWN is three-valued logic; WHERE keeps TRUE only.
 
-*Measured in Lab 1.2*
+#### [day1#not-refused-trap] How many of 20,185 attempts were "not refused"?
+
+*A filter that loses rows*
 
 | Item | Value |
 | --- | --- |
@@ -303,15 +324,15 @@ WHERE NOT EXISTS (SELECT 1 FROM blocked b
 - The last part is UNKNOWN, so no row is ever TRUE
 - **NOT EXISTS** asks a different question and has no such trap
 
-#### [day1#two-spellings-of-none] Prepaid shipments say "no cash" in two ways, and averages notice
+#### [day1#two-spellings-of-none] Prepaid shipments say "no cash" in two ways
 
-*NULL and zero are different answers*
+*What an average counts*
 
 - **10,052** prepaid with NULL
 - **199** prepaid with 0.00
 - **460.53 · 474.13** avg over every row · over COD shipments
 
-Aggregates skip NULL but count zero. The 199 zeros pull the average of every non-NULL value below the true average cash collected per COD shipment.
+Aggregates skip NULL but count zero: the 199 zeros pull the average below the true cash collected per COD shipment.
 
 #### [day1#null-toolkit] Five tools that make NULL explicit
 
@@ -360,6 +381,8 @@ Predict, then run, ten filters on attempts and shipments where NULL changes the 
 - Recognise a fan-out in an inflated total
 - Use semi and anti joins for existence questions
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#join-matches-rows] A join returns one row for every pair of rows that match
 
 *What a join returns*
@@ -375,14 +398,14 @@ Predict, then run, ten filters on attempts and shipments where NULL changes the 
 - Every column of the shipment is repeated on each of its attempts, **fee included**
 - The result has the grain of the many side
 
-#### [day1#join-kinds] Inner, left, semi and anti joins answer different questions
+#### [day1#join-kinds] Each kind of join answers a different question
 
 *Four joins you will use*
 
-- **INNER.** Pairs that match. Unmatched rows on either side disappear.
-- **LEFT.** Every left row; NULLs where nothing matched. Still repeats on many matches.
-- **SEMI.** Left rows with at least one match, each once. `EXISTS`.
-- **ANTI.** Left rows with no match. `NOT EXISTS`.
+- **Inner join.** Pairs that match. Unmatched rows on either side disappear.
+- **Left join.** Every left row; NULLs where nothing matched. Still repeats on many matches.
+- **Semi join.** Left rows with at least one match, each once. `EXISTS`.
+- **Anti join.** Left rows with no match. `NOT EXISTS`.
 
 DuckDB also writes the last two as `SEMI JOIN` and `ANTI JOIN`; other engines use `EXISTS`, which works everywhere.
 
@@ -398,15 +421,15 @@ DuckDB also writes the last two as `SEMI JOIN` and `ANTI JOIN`; other engines us
 | attempts to couriers on courier_id | many to many, by the stints | 21,519 |
 | shipments SEMI JOIN attempts | existence | 16,519 |
 
-#### [day1#lead-revenue] A join to attempts added 35,985 riyals to September's revenue
+#### [day1#lead-revenue] September's revenue, with and without the join to attempts
 
-*Measured in Lab 1.3*
+*A revenue total after a join*
 
 - **204,121** The lead's total, joined to attempts
 - **168,136** the shipments alone
 - **21%** inflation, worst at City C5 South
 
-Every shipment that needed a second or third attempt paid its fee again. The more failures a hub has, the more it is inflated.
+The join added 35,985 riyals: every shipment with a second or third attempt paid its fee again. A join that repeats rows like this is a fan-out: more failures, more inflation.
 
 #### [day1#aggregate-before-join] Keep one row per shipment: drop the join, use EXISTS, or aggregate first
 
@@ -425,7 +448,7 @@ GROUP BY s.dest_hub;
 ```
 
 - **EXISTS**: the condition reads the attempts without multiplying shipments
-- **Aggregate first**: one row per shipment in a CTE, then join
+- **Aggregate first**: reduce the attempts to one row per shipment, then join
 - **Reconcile**: the fixed total must equal the sum over shipments alone
 
 #### [day1#anti-join-untried] An anti join finds the 468 shipments no courier tried
@@ -482,7 +505,9 @@ Find and fix a September revenue total inflated by a one-to-many join to deliver
 - Count subsets inside a group with FILTER
 - Build a query from named steps whose grain you check
 
-#### [day1#group-by-changes-grain] GROUP BY changes the grain to one row per group
+Course map: Day 1 of 4, session 4 of 4
+
+#### [day1#group-by-changes-grain] Which grain comes out of a GROUP BY?
 
 *Grouping*
 
@@ -506,6 +531,7 @@ GROUP BY dest_hub;
 
 ```sql
 -- file: Lab 1.4 · q1
+-- a named first step: shipments not cancelled
 WITH live AS (SELECT * FROM shipments WHERE status <> 'cancelled')
 SELECT dest_hub,
        round(100.0 * count(*) FILTER (WHERE status = 'delivered')
@@ -526,11 +552,11 @@ Standard SQL writes the same as `sum(CASE WHEN status = 'delivered' THEN 1 ELSE 
 4. **4 · HAVING** keep groups
 5. **5 · SELECT** the columns
 
-> **In Lab 1.4.** "Failed attempts only" is a WHERE; "hubs where over 25% of failures are address not found" is a HAVING.
+> **Example.** "Failed attempts only" is a WHERE; "hubs where over 25% of failures are address not found" is a HAVING.
 
 #### [day1#ctes-in-steps] Build a query from named steps, and count each step
 
-*Common table expressions*
+*Named steps*
 
 ```sql
 -- file: Lab 1.4 · q2
@@ -546,13 +572,14 @@ FROM per_shipment JOIN shipments s USING (shipment_id)
 GROUP BY s.dest_hub;
 ```
 
-- The CTE reduces attempts to **one row per shipment** first
+- A step named in WITH is a common table expression (CTE)
+- This CTE reduces attempts to **one row per shipment** first
 - So the join back to shipments is one to one: no fan-out
 - Run `SELECT count(*) FROM per_shipment` on its own: 16,519
 
 #### [day1#hub-answers] City C1 delivers on the first knock three times in four; City C5 North nearly nine in ten
 
-*Measured in Lab 1.4*
+*Success on the first knock*
 
 | Item | Value |
 | --- | --- |
@@ -602,7 +629,7 @@ Answer five hub-performance questions (delivered rate, first-attempt success, da
 
 *Tomorrow · Day 2*
 
-Rank routes without losing rows, compare each week with the last, put attempts in order, and test ten queries an assistant wrote. Finish any Day 1 lab at home; Day 2 labs start from a fresh database and need none of today's files.
+Rank routes without losing rows, compare each week with the last, put attempts in order, and test ten queries an assistant wrote. Day 2 labs need none of today's files.
 
 ## Day 2: Windows and checks
 
@@ -644,12 +671,14 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - Choose ROW_NUMBER, RANK or DENSE_RANK for a top-N with ties
 - Filter on a window result with a subquery or QUALIFY
 
-#### [day2#window-keeps-rows] A window computes over related rows and keeps every row
+Course map: Day 2 of 4, session 1 of 4
 
-*Window functions*
+#### [day2#window-keeps-rows] Compute over related rows, and keep every row
+
+*Values beside every row*
 
 - **GROUP BY.** 48 routes become 8 rows, one per hub. The routes are gone.
-- **OVER (PARTITION BY ...).** 48 routes stay 48 rows. Each gets a value computed over its hub: a rank, a total, a previous value.
+- **`OVER (PARTITION BY ...)`.** 48 routes stay 48 rows. Each gets a value computed over its hub: a rank, a total, a previous value. This is a window function.
 
 ```sql
 -- file: sql
@@ -662,17 +691,17 @@ FROM route_hours;
 
 *The parts of a window*
 
-| Part | Question it answers | In Lab 2.1 |
+| Part | Question it answers | In the case |
 | --- | --- | --- |
-| `PARTITION BY` | which rows are compared with each other | the routes of one hub |
+| `PARTITION BY` | which rows are compared with each other: each group is a partition | the routes of one hub |
 | `ORDER BY` | in which order the function walks them | slowest first: `hours DESC` |
 | frame | which rows around the current one count | Session 2 |
 
-Without PARTITION BY the whole table is one partition; without ORDER BY a ranking has nothing to rank by.
+Without `PARTITION BY` the whole table is one partition; without `ORDER BY` a ranking has nothing to rank by.
 
 #### [day2#route-hours] City C3 North's routes take from 33 to 43 hours on average
 
-*Measured in Lab 2.1*
+*The routes of one hub*
 
 | Item | Value |
 | --- | --- |
@@ -700,7 +729,7 @@ Average hours from creation to the delivered attempt, rounded to one decimal as 
 
 #### [day2#filter-on-window] Filter on a window in an outer query, or with QUALIFY
 
-*Top-N*
+*Keeping the first few of each hub*
 
 ```sql
 -- file: standard SQL
@@ -723,7 +752,7 @@ FROM route_hours
 QUALIFY rnk <= 3;
 ```
 
-A window is computed after WHERE, so WHERE cannot see it. QUALIFY is to windows what HAVING is to groups.
+The first N rows of each partition make a top-N list. A window is computed after WHERE, so WHERE cannot see it; QUALIFY is to windows what HAVING is to groups.
 
 #### [day2#tie-rule] Write the tie rule down: keep both, or break the tie on purpose
 
@@ -769,6 +798,8 @@ Rank the routes of each hub by average delivery hours, take the three slowest wi
 - Build a calendar spine so every day has a row
 - Choose a ROWS or RANGE frame for a moving average
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#lag-and-lead] LAG reads the previous row of the partition; LEAD reads the next
 
 *Looking back and ahead*
@@ -787,15 +818,15 @@ FROM weekly;
 - NULL is the honest change for the first week; 0 would be a claim
 - lag(x, 4) reads four rows back: the same week a month ago
 
-#### [day2#tabuk-weeks] City C6's deliveries fell 27% in the week of 5 October, then rose 43%
+#### [day2#tabuk-weeks] City C6, three weeks of deliveries
 
-*Measured in Lab 2.2*
+*A change from one week to the next*
 
 - **96** week of 28 September
 - **70** week of 5 October
 - **100** week of 12 October
 
-A closed day pushes its deliveries into the next week. A week-on-week chart shows a fall and a rebound that are one event.
+Down 27%, then up 43%: a closed day pushed its deliveries into the next week. A week-on-week chart shows a fall and a rebound that are one event.
 
 #### [day2#missing-day-no-row] A day with no deliveries has no row, so it cannot be seen or averaged
 
@@ -826,11 +857,13 @@ SELECT g.dest_hub, g.day, coalesce(d.delivered, 0) AS delivered
 FROM grid g LEFT JOIN daily d USING (dest_hub, day);
 ```
 
-8 hubs times 90 days is 720 rows. The cross join is the one many-to-many join you want: every hub with every day.
+8 hubs times 90 days is 720 rows. A cross join pairs every row of one table with every row of the other: here every hub with every day, the one many-to-many join you want.
 
 #### [day2#rows-frame] ROWS BETWEEN 6 PRECEDING counts rows, not days
 
 *Frames*
+
+A 7-day moving average averages each day with the six before it.
 
 | City C6, 13 October | 7-day average | Days it covers |
 | --- | --- | --- |
@@ -839,9 +872,9 @@ FROM grid g LEFT JOIN daily d USING (dest_hub, day);
 
 > **Two fixes.** Average over the spine with a ROWS frame, or use `RANGE BETWEEN INTERVAL 6 DAY PRECEDING AND CURRENT ROW` and divide the sum by seven.
 
-#### [day2#running-total] A running total is a SUM from the first row; by default, tied rows share one value
+#### [day2#running-total] A running total sums from the first row to the current one
 
-*Running totals*
+*Totals to date*
 
 ```sql
 -- file: sql
@@ -858,7 +891,7 @@ AS to_date
 | 2 Oct | 20 | 100 | 100 |
 | 3 Oct | 40 | 140 | 140 |
 
-> **Rule.** Write the frame (`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`) and order by something unique.
+> **Rule.** By default, tied rows share one value. Write the frame (`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`) and order by something unique.
 
 #### [day2#checkpoint-2] What does this moving average cover?
 
@@ -895,6 +928,8 @@ Count deliveries per hub and day, find the day City C6 has no row, compute a sev
 - Take the first and last event of each sequence
 - Measure the gap between consecutive events with LEAD
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#events-in-order] Number events by when they happened, inside each shipment
 
 *Sequences*
@@ -913,7 +948,7 @@ FROM delivery_attempts a;
 
 #### [day2#counter-disagrees] For 93 shipments the attempt counter disagrees with the clock
 
-*Measured in Lab 2.3*
+*A counter against the clock*
 
 | attempt_no | seq | outcome |
 | --- | --- | --- |
@@ -926,7 +961,7 @@ A counter written by an application is a claim. A timestamp is closer to the eve
 
 #### [day2#failed-first-by-hub] City C1 fails a quarter of its first attempts; City C5 North under 12 percent
 
-*Measured in Lab 2.3*
+*First attempts that failed*
 
 | Item | Value |
 | --- | --- |
@@ -949,9 +984,9 @@ A counter written by an application is a claim. A timestamp is closer to the eve
 | the time of the next attempt | `lead(attempted_at) OVER (PARTITION BY shipment_id ORDER BY attempted_at, attempt_id)` |
 | the outcome of the first | `first_value(outcome) OVER (...)` |
 
-#### [day2#retry-wait] A courier tries again about 26 hours after a failed first knock
+#### [day2#retry-wait] The wait between a failed first knock and the second
 
-*Measured in Lab 2.3*
+*The next event in a sequence*
 
 - **2,849** failed first attempts
 - **2,816** had a second attempt
@@ -994,6 +1029,8 @@ Number each shipment's delivery attempts by time, find the shipments whose attem
 - Classify a faulty query by the kind of fault
 - Record each fault and its fix in a log
 
+Course map: Day 2 of 4, session 4 of 4
+
 #### [day2#runs-is-not-right] A query that runs is not a query that is right
 
 *Testing queries*
@@ -1002,9 +1039,9 @@ Number each shipment's delivery attempts by time, find the shipments whose attem
 - **A tiny case.** Five rows you made yourself, where you know the answer before you run it.
 - **An invariant.** Something that must hold: the left join adds exactly the untried shipments; the total equals the shipments' sum.
 
-#### [day2#assistant-queries] Ten queries from a chat assistant: all ran, six were wrong
+#### [day2#assistant-queries] Ten queries from a chat assistant, tested
 
-*The case for Lab 2.4*
+*Queries an assistant wrote*
 
 **Colleague:** Fee revenue per hub from shipments delivered in September?
 
@@ -1012,11 +1049,13 @@ Number each shipment's delivery attempts by time, find the shipments whose attem
 
 **6 of 10** failed against the hand-checked answers
 
-- **Plausible, every one.** No error, believable numbers, tidy SQL.
+- **Plausible, every one.** All ten ran: no error, believable numbers, tidy SQL.
 
 #### [day2#compare-results] Compare as sets: same columns, same rows in any order, numbers to two decimals
 
 *Comparing two results*
+
+> **Recap.** A Python function (`def`) takes inputs and returns a value; here, whether two results match and, if not, why.
 
 ```python
 # file: Lab 2.4 · same
@@ -1032,9 +1071,9 @@ def same(got, exp):
 
 Row order is not part of a result unless the query says ORDER BY; rounding noise is not a fault.
 
-#### [day2#fault-classes] Six faults, six classes you met in two days
+#### [day2#fault-classes] Six faults, six classes from these two days
 
-*Measured in Lab 2.4*
+*Six kinds of fault*
 
 | Query | Class | Got | Hand-checked |
 | --- | --- | --- | --- |
@@ -1113,7 +1152,7 @@ uv run python _tools/check_twenty.py
 
 *Tomorrow · Day 3*
 
-From tidy tables to raw exports: monthly files with day-first dates, lost leading zeros, duplicates and gaps. You load them with explicit types, clean them with a log, reshape a hand-kept sheet, and write one step in SQL and in pandas. An assistant may tutor from tomorrow.
+From clean database tables to raw exports: monthly files with day-first dates, lost leading zeros, duplicates and gaps. You load them with explicit types, clean them with a log, reshape a hand-kept sheet, and write one step in SQL and in pandas. An assistant may tutor from tomorrow.
 
 ## Day 3: Wrangle with dataframes
 
@@ -1155,9 +1194,13 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - Parse day-first dates and formatted numbers
 - Record each type decision with its reason
 
-#### [day3#raw-export] The dispatch export is text, and every column is a guess until you say otherwise
+Course map: Day 3 of 4, session 1 of 4
 
-*What arrives*
+#### [day3#raw-export] The dispatch export, as it arrives
+
+*Raw exports*
+
+> **Recap.** A CSV (comma-separated values) file holds a table as lines of text: one record per line, fields split by commas.
 
 ```plaintext
 # file: data/raw/exports/shipments_2026-08.csv
@@ -1168,30 +1211,38 @@ MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,"1,548
 ```
 
 - Three monthly files, 17,615 data rows, for 16,987 shipments
-- A CSV file has no types: only fields, separators and quotes
+- pandas loads it as a dataframe: a table in memory, with one type per column
+- A CSV file has no types: only fields, separators and quotes. Every column is a guess until you say otherwise
 
-#### [day3#defaults-guess] The defaults lost every phone number's leading zero
+#### [day3#defaults-guess] Read with no options, four columns came out wrong
 
-*Measured in Lab 3.1*
+*What the defaults guessed*
 
 | Column | Default type | What went wrong |
 | --- | --- | --- |
 | Customer Phone | whole number | 0598234327 became 598234327 |
-| Created | text | a date left as text; parsed without a format, month first |
+| Created | text | a date left as text |
 | Weight (kg) | text | a few `n/a` turned the column into text; `-1` looks like a weight |
 | Fee (SAR) | text | large fees carry a thousands separator: "1,548.07" |
 
 Nothing failed. Every problem is silent.
 
-#### [day3#day-first] A date read without a format is read month first: 3 August becomes 8 March
+#### [day3#day-first] What does pandas make of 03/08/2026, the third of August?
 
 *Dates*
 
 ```python
 # file: python
 pd.to_datetime("03/08/2026")
-# Timestamp('2026-03-08 00:00:00')
+```
 
+```python
+# file: result
+# Timestamp('2026-03-08 00:00:00'): 8 March
+```
+
+```python
+# file: python, with a format
 pd.to_datetime("03/08/2026", format="%d/%m/%Y")
 # Timestamp('2026-08-03 00:00:00')
 ```
@@ -1247,7 +1298,7 @@ The capitalised types are pandas' nullable ones. An integer column with one gap 
 
 *Checkpoint*
 
-**Question:** The export's Customer Phone column holds ten digits, always starting with 05. You will match it against the CRM on Day 4. Which type do you load it as?
+**Question:** The export's Customer Phone column holds ten digits, always starting with 05. You will match it against the customer relationship management system (CRM) on Day 4. Which type do you load it as?
 
 - A. A 64-bit integer, to save memory
 - B. A float, to allow missing values
@@ -1278,6 +1329,8 @@ Load the three monthly dispatch exports with explicit types, see what the defaul
 - Keep the latest row per key with a stated rule
 - Write a cleaning log that accounts for every dropped or changed row
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#two-kinds-of-duplicate] Exact duplicates are one record twice; key duplicates are two records about one thing
 
 *Duplicates*
@@ -1287,7 +1340,7 @@ Load the three monthly dispatch exports with explicit types, see what the defaul
 
 17,615 rows in, 16,987 shipments out: every one of the 628 dropped rows is one of these two kinds.
 
-#### [day3#keep-latest] Normalise the key columns, then keep the latest row per key
+#### [day3#keep-latest] One spelling per status, then the latest row per shipment
 
 *The rule for key duplicates*
 
@@ -1300,13 +1353,13 @@ latest = (df.sort_values(["shipment_id", "updated_at"])
             .drop_duplicates("shipment_id", keep="last"))
 ```
 
-- "Delivered ", "DELIVERED" and "delivered" are one status after normalising
+- "Delivered ", "DELIVERED" and "delivered" must count as one status: bringing them to one spelling is normalising
 - The grain after this step: **one row per shipment**, its latest state
 - Check it: 16,987 rows, the same as the operations database
 
 #### [day3#tie-keeps-wrong] "Keep the last" got 14 statuses wrong where two rows tie on update time
 
-*Measured in Lab 3.2*
+*When two updates tie*
 
 | updated_at | status |
 | --- | --- |
@@ -1375,9 +1428,11 @@ Resolve duplicate shipments (overlapping exports and status history), choose a t
 - Pivot long data into one row per entity and period
 - Join with validated cardinality and an indicator
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#tidy-data] One variable per column, one observation per row, one kind of unit per table
 
-*Tidy data*
+*The shape of a table*
 
 | Hub | 2026-08 volume | 2026-08 on-time % | ... |
 | --- | --- | --- | --- |
@@ -1387,6 +1442,7 @@ Resolve duplicate shipments (overlapping exports and status history), choose a t
 - The lead's sheet has **nine value columns**: three months times three indicators
 - Each column name holds two variables: the **month** and the **indicator**
 - Easy to read by eye; hard to join, filter or chart
+- A table that keeps the three rules is tidy data; this sheet breaks the first
 
 #### [day3#melt-then-split] Melt the value columns into rows, then split the column name
 
@@ -1443,19 +1499,20 @@ assert (j["_merge"] == "both").all()
 assert len(j) == len(sheet) == len(system)
 ```
 
+- To see rows lost on either side, keep every row of both, matched or not: `how="outer"`, an outer join
 - `validate` raises if a key repeats on a side that should be unique: fan-out caught
 - `indicator` marks rows found on one side only: lost rows caught
 - The row-count assertion states the grain you expect
 
-#### [day3#dammam-september] 23 of 24 volumes agree; City C2's September is 100 too many
+#### [day3#dammam-september] Hub volumes from the sheet and from the system, month by month
 
-*Measured in Lab 3.3*
+*The sheet against the system*
 
 - **755** the sheet, City C2, September
 - **655** the system
 - **23 / 24** hub-months that agree exactly
 
-A hand-typed number. The checked join found it because every other row matched exactly.
+City C2's September is 100 too many: a hand-typed number. The checked join found it because every other row matched exactly.
 
 #### [day3#checkpoint-3] What should this join do?
 
@@ -1492,6 +1549,8 @@ Melt the hand-kept wide hub-indicator sheet to long form, map its hub names to i
 - Compare two results row by row with an outer join
 - Explain eager and lazy evaluation
 
+Course map: Day 3 of 4, session 4 of 4
+
 #### [day3#one-step-two-engines] The same step in SQL and in pandas: two descriptions of one rule
 
 *Two engines*
@@ -1515,7 +1574,7 @@ Both keep the latest row per shipment. Then both count delivered shipments per h
 
 #### [day3#engines-disagree] SQL counted 16,230 delivered, pandas 15,960
 
-*Measured in Lab 3.4*
+*Two counts of one thing*
 
 | hub_id | month | SQL | pandas | cause |
 | --- | --- | --- | --- | --- |
@@ -1552,12 +1611,12 @@ The pandas version sorts by the same rank. After the two decisions, the engines 
 
 #### [day3#eager-and-lazy] An eager engine runs each line; a lazy one plans the whole step first
 
-*Eager and lazy*
+*When the work happens*
 
-- **Eager: pandas.** Every method call runs at once and returns a full frame. Easy to inspect, step by step.
+- **Eager: pandas.** Every method call runs at once and returns a full dataframe. Easy to inspect, step by step.
 - **Lazy: Polars scan, DuckDB.** The steps build a plan. At `collect()` the optimiser reads only the needed columns and filters early.
 
-In Lab 3.4 the lazy plan reads 6 of the file's 13 columns. On this laptop, one run each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.
+Here the lazy plan reads 6 of the file's 13 columns. On this laptop, one run each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.
 
 #### [day3#checkpoint-4] Why do the two counts differ?
 
@@ -1597,7 +1656,7 @@ Write one cleaning step (normalise status, keep the latest row, count delivered 
 
 *Tomorrow · Day 4*
 
-The boundary of the system: three file formats measured, Arabic names that must match across billing and the CRM, Hijri dates and UTC times, and checks that stop a bad daily batch. The capstone brief comes at the end of the day.
+The boundary of the system: three file formats measured, Arabic names that must match across billing and the CRM, Hijri dates, times from three clocks, and checks that stop a bad daily batch. The capstone brief comes at the end of the day.
 
 ## Day 4: Formats, text and validation
 
@@ -1639,6 +1698,8 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - Measure size, read time and types kept
 - Recommend a format for a given use
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#three-uses] One table, three destinations: a partner, an archive, a feed
 
 *The integration engineer's question*
@@ -1647,23 +1708,25 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **The monthly archive.** Read many times, by analysts, for months. Size and speed matter; types must survive.
 - **An event feed.** Records arrive one at a time and are appended. Each must be complete on its own.
 
-The table is the 16,987 clean shipments from Lab 3.2. Lab 4.1 writes it three ways and measures.
+The table is Day 3's 16,987 clean shipments. Today's lab writes it three ways and measures.
 
 #### [day4#three-formats] Text by rows, records by lines, or typed columns
 
 *What each format stores*
 
+> **Recap.** JSON Lines is a text file with one JSON (JavaScript Object Notation) record per line, as event logs are written.
+
 | Format | Layout | Types stored | Defined by |
 | --- | --- | --- | --- |
 | CSV | rows of text fields | none | RFC 4180 |
 | JSON Lines | one JSON object per line | string, number, true/false, null | jsonlines.org |
-| Parquet | columns, in row groups, compressed | every column's type, in the file | Apache Parquet |
+| Parquet | columnar: each column's values stored together; compressed | every column's type, in the file | Apache Parquet |
 
 JSON has no date type: a timestamp travels as text, and the reader must guess or be told.
 
-#### [day4#format-measures] Parquet is a third the size of CSV and keeps all five types
+#### [day4#format-measures] The same table in three formats, measured
 
-*Measured in Lab 4.1*
+*Size, speed and types*
 
 | Format | Size | Read, best of 7 | Types kept |
 | --- | --- | --- | --- |
@@ -1671,11 +1734,13 @@ JSON has no date type: a timestamp travels as text, and the reader must guess or
 | JSON Lines | 4,995.1 KB | 101.8 ms | 4 of 5 |
 | Parquet | 600.6 KB | 12.3 ms | 5 of 5 |
 
-CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. CSV reads fastest here because this table is small and its reader is mature.
+Parquet is a third the size of CSV and keeps all five types. CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. CSV reads fastest here because this table is small and its reader is mature.
 
-#### [day4#codecs] Most of Parquet's saving is the column layout; the codec adds the rest
+#### [day4#codecs] One Parquet file, written four ways
 
-*The stretch: compression codecs*
+*Compression*
+
+The method a file is compressed with is its codec.
 
 | Item | Value |
 | --- | --- |
@@ -1684,7 +1749,7 @@ CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone
 | gzip | 478.6 KB |
 | zstd | 474.7 KB |
 
-Even uncompressed, Parquet is less than half the CSV's 2,017.6 KB.
+Most of the saving is the column layout: even uncompressed, Parquet is less than half the CSV's 2,017.6 KB.
 
 #### [day4#columns-read] A query that needs two columns reads two: 7% of the Parquet file
 
@@ -1704,7 +1769,7 @@ Most analysis questions touch a few columns. A columnar file lets the reader ski
 
 | Use | Format | Because |
 | --- | --- | --- |
-| a partner whose tools are unknown | CSV + a data dictionary | every tool reads it; the dictionary carries the types |
+| a partner whose tools are unknown | CSV + a data dictionary | every tool reads it; the dictionary lists each column's type and meaning |
 | the monthly archive and analysis | Parquet | smallest, fast, and the types travel in the file |
 | an event feed or API log | JSON Lines | each line is a complete record; appendable |
 
@@ -1746,11 +1811,15 @@ Write the clean shipment table as CSV, JSON Lines and Parquet, measure size on d
 - Normalise Arabic letters, marks, elongation and digits into keys kept beside the written values
 - Join on the keys in SQL, accept exactly one candidate per account and check the matches
 
-#### [day4#recall-decoding] The files are already decoded: the problem today starts after that
+Course map: Day 4 of 4, session 2 of 4
 
-*Recall from FN-101*
+#### [day4#recall-decoding] The files are already read correctly: the problem today starts after that
 
-| File | As it arrives | Read with (FN-101) |
+*Text that is already correct*
+
+> **Recap.** A file stores text as bytes; its encoding, such as UTF-8 or Windows-1256, says how. Decoding reads them back; the wrong encoding garbles the text.
+
+| File | As it arrives | Read with |
 | --- | --- | --- |
 | CRM customers | UTF-8 | `encoding="utf-8"` |
 | legacy billing export | Windows-1256 | `encoding="cp1256"` |
@@ -1758,17 +1827,17 @@ Write the clean shipment table as CSV, JSON Lines and Parquet, measure size on d
 
 Lab 4.2's first cell does all three. The names are now correct Arabic text, and most still do not match.
 
-#### [day4#exact-text] Exact text links 630 of 1,800 billing accounts: 35.0%
+#### [day4#exact-text] How many billing accounts does exact text link to the CRM?
 
-*Measured in Lab 4.2*
+*Names as they were written*
 
 - **1,800** billing accounts, legacy and partner
-- **630** equal to a CRM name and phone, character for character
+- **630** equal to a CRM name and phone, character for character: 35.0%
 - **1,170** fail, though the truth file puts every account's customer in the CRM
 
 SQL's `=` and a pandas merge compare text character by character. One different character makes a different name.
 
-#### [day4#code-points] Two names that look alike differ in one code point
+#### [day4#code-points] Two names that look alike differ in one character
 
 *Look at the characters*
 
@@ -1776,6 +1845,8 @@ SQL's `=` and a pandas merge compare text character by character. One different 
 | --- | --- | --- |
 | billing, account B700006 | افلان فلان الفلاني | `U+0627` ARABIC LETTER ALEF |
 | CRM, the same customer | إفلان فلان الفلاني | `U+0625` ALEF WITH HAMZA BELOW |
+
+Unicode, the standard for the characters of every script, gives each character a number: its code point, written U+ and at least four hexadecimal digits.
 
 ```python
 # file: python
@@ -1797,9 +1868,9 @@ SQL's `=` and a pandas merge compare text character by character. One different 
 | a split compound | عبد الفلان · عبدالفلان | join عبد to the next word |
 | digits | ٠٥٥١٢٣٤٥٦٧ · 0551234567 | Arabic-Indic to Western; +966 to 0 |
 
-#### [day4#match-rates] Seven rules took the match rate from 35.0% to 98.9%, with no wrong match
+#### [day4#match-rates] Each rule raises the match rate, and none makes a wrong match
 
-*Measured in Lab 4.2*
+*One rule at a time*
 
 | Item | Value |
 | --- | --- |
@@ -1812,16 +1883,7 @@ SQL's `=` and a pandas merge compare text character by character. One different 
 
 1,800 billing accounts; every match checked against the truth file.
 
-#### [day4#name-not-a-key] A name alone is not a key: 4,000 customers share 65 name keys
-
-*Day 1's keys, again*
-
-- **897,532** rows from a join on the name key alone, for 1,800 accounts
-- **1,780** accounts with exactly one candidate on name and phone
-
-> **What goes wrong.** Matching on the name only: each account fans out to hundreds of customers, as on Day 1.
-
-#### [day4#key-not-value] Normalise into a matching key; keep the name as it was written
+#### [day4#key-not-value] The rules make a matching key, a normalised copy; the name stays as written
 
 *Where the rules go*
 
@@ -1835,6 +1897,15 @@ pairs = billing.merge(crm, on=["name_key", "phone_key"])
 ```
 
 > **What goes wrong.** Writing the key over the name: a letter is lost for good, and the customer's letter arrives addressed as فلانه.
+
+#### [day4#name-not-a-key] A name alone is not a key: 4,000 customers share 65 name keys
+
+*Day 1's keys, again*
+
+- **897,532** rows from a join on the name key alone, for 1,800 accounts
+- **1,780** accounts with exactly one candidate on name and phone
+
+> **What goes wrong.** Matching on the name only: each account fans out to hundreds of customers, as on Day 1.
 
 #### [day4#keys-in-sql] Store the keys as columns; then SQL joins them like any other key
 
@@ -1888,6 +1959,8 @@ Count the billing accounts that match the CRM on exact text, find the character 
 - Convert UTC timestamps to Saudi time with a time zone database
 - Find the records whose day changes with the conversion
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#umm-al-qura] The Umm al-Qura calendar is a table, not a formula
 
 *Another calendar*
@@ -1912,12 +1985,12 @@ Hijri(1448, 3, 1).month_length()
 | System | Writes | Means |
 | --- | --- | --- |
 | billing | 1448/02/18 | a Hijri date, no time |
-| tracking app | 2026-08-02T16:56:11Z | UTC: the Z says so |
+| tracking app | 2026-08-02T16:56:11Z | UTC (Coordinated Universal Time), the world's reference clock: the Z says so |
 | warehouse | 2026-08-02 19:56:11 | Saudi time, but nothing in the text says so |
 
-A time without an offset is only correct inside the system that wrote it.
+A time's distance from UTC, such as plus three hours, is its offset. A time written without one is only correct inside the system that wrote it.
 
-#### [day4#tz-database] Parse as UTC, convert with the zone name, then take the day
+#### [day4#tz-database] Parse as UTC, convert to Saudi time, then take the day
 
 *The method*
 
@@ -1929,18 +2002,18 @@ saudi = utc.dt.tz_convert("Asia/Riyadh")
 delivered_day = saudi.dt.date
 ```
 
-- Saudi time is UTC+03:00 all year, but write the zone (`Asia/Riyadh`), not "+3": the zone carries its rules
-- Store and send ISO 8601 with the offset: 2026-08-02T19:56:11+03:00
+- A time zone is a named region and its offset rules. Saudi time is UTC+03:00 all year, but write the zone (`Asia/Riyadh`), not "+3": the zone carries its rules
+- Store and send ISO 8601, the international form for dates and times, with the offset: 2026-08-02T19:56:11+03:00
 
-#### [day4#day-changed] 58 deliveries land on the previous day in UTC; 13 change on-time status
+#### [day4#day-changed] Delivery days in UTC and in Saudi time
 
-*Measured in Lab 4.3*
+*Which day a delivery counts on*
 
 - **58** of 2,558 promised shipments change day
 - **13** of them change on-time status
 - **0.5 pt** on-time rate overstated by the UTC day: 89.3% against 88.8%
 
-A delivery in the three hours after midnight, Saudi time, is the evening before in UTC: the UTC report looks better than the truth.
+58 deliveries land on the previous day in UTC, and 13 change on-time status. A delivery in the three hours after midnight, Saudi time, is the evening before in UTC: the UTC report looks better than the truth.
 
 #### [day4#checkpoint-3] Which day was it delivered?
 
@@ -1977,6 +2050,8 @@ Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the imp
 - Run it lazily and report every failing rule
 - Decide between rejecting a load and quarantining rows
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#daily-batch] A daily file arrives; once loaded, a bad row is in every report
 
 *Every morning*
@@ -1987,11 +2062,11 @@ Convert the billing file's Umm al-Qura dates to Gregorian and quarantine the imp
 
 Each defect is plausible in a real export. None of them makes a CSV reader fail.
 
-#### [day4#five-kinds] A schema declares five kinds of rule, each named by its failure
+#### [day4#five-kinds] A good batch passes five kinds of rule, each named by its failure
 
 *What a good batch is*
 
-| Kind | Rule in Lab 4.4 |
+| Kind | Rule for the daily file |
 | --- | --- |
 | structure | exactly the twelve columns |
 | type | weight, fee, dates and times parse |
@@ -2028,9 +2103,9 @@ pa.DataFrameSchema({
 
 > **Takeaway.** Each defect gets one reason: "0.54kg" is "not a number", not also "above 70".
 
-#### [day4#lazy-report] One lazy run reports all eight failing rules on 2 November
+#### [day4#lazy-report] One run reports all eight failing rules on 2 November
 
-*Measured in Lab 4.4*
+*Every failure in one report*
 
 | Rule | Rows | Rule | Rows |
 | --- | --- | --- | --- |
@@ -2041,12 +2116,12 @@ pa.DataFrameSchema({
 
 Without `lazy=True` the run stops at the first rule, and the producer fixes one problem a day.
 
-#### [day4#reject-or-quarantine] Reject the file when the file is wrong; quarantine rows when rows are
+#### [day4#reject-or-quarantine] Reject the file when the file is wrong; hold back rows when only rows are
 
 *The decision*
 
 - **Reject the batch.** A structure rule fails, or more than 10% of rows fail. Load nothing; tell the producer why. **3 November: no fee_sar column.**
-- **Quarantine rows.** Load the good rows; send the failing ones back with their reasons. **2 November: 18 of 184 rows held, 166 loaded.**
+- **Quarantine rows.** Load the good rows; hold the failing ones apart with their reasons, for the producer: a quarantine. **2 November: 18 of 184 rows held, 166 loaded.**
 
 > **What goes wrong.** Choosing the line after seeing the batch. 18 of 184 is 9.8%, just under 10%: write the rule first, so the same file always gets the same verdict.
 
@@ -2081,15 +2156,16 @@ Declare a schema with type, range, key and reference rules, run it on a good and
 
 - **Choose a format by its reader.** Parquet for analysis, CSV with a dictionary for partners, JSON Lines for feeds; measure before you claim.
 - **Keys, calendars, clocks.** Match on normalised keys with one candidate; convert Hijri with the official tables and UTC with the zone.
-- **Stop a bad batch at the door.** Declared rules, run lazily, and a reject-or-quarantine decision written before the batch arrives.
+- **Stop a bad batch at the door.** Declared rules, every failure in one report, and a reject-or-quarantine decision written before the batch arrives.
 
 #### [day4#next] The November operations brief, and its live rerun
 
 *Capstone · the brief*
 
 - `uv run python courier_data.py --capstone` writes a new extract: other customers, other volumes, other defects
-- Ten questions for the head of network operations, a pipeline the integration engineer can rerun, a data dictionary with NDMO classification levels, a cleaning log, the validation report
-- Customer ids pseudonymised in every published table
+- Scripts that rebuild every table from the raw files: a pipeline the integration engineer can rerun
+- Ten questions for the head of network operations, a data dictionary with NDMO classification levels, a cleaning log, the validation report
+- Customer ids pseudonymised, replaced by codes only the team can link back, in every published table
 - Ten minutes of live rerun on a batch the assessor brings, then five minutes of questions
 
 ## Capstone: Capstone: the operations brief and its live rerun

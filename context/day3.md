@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -51,9 +51,13 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - Parse day-first dates and formatted numbers
 - Record each type decision with its reason
 
-#### [day3#raw-export] The dispatch export is text, and every column is a guess until you say otherwise
+Course map: Day 3 of 4, session 1 of 4
 
-*What arrives*
+#### [day3#raw-export] The dispatch export, as it arrives
+
+*Raw exports*
+
+> **Recap.** A CSV (comma-separated values) file holds a table as lines of text: one record per line, fields split by commas.
 
 ```plaintext
 # file: data/raw/exports/shipments_2026-08.csv
@@ -64,30 +68,38 @@ MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,"1,548
 ```
 
 - Three monthly files, 17,615 data rows, for 16,987 shipments
-- A CSV file has no types: only fields, separators and quotes
+- pandas loads it as a dataframe: a table in memory, with one type per column
+- A CSV file has no types: only fields, separators and quotes. Every column is a guess until you say otherwise
 
-#### [day3#defaults-guess] The defaults lost every phone number's leading zero
+#### [day3#defaults-guess] Read with no options, four columns came out wrong
 
-*Measured in Lab 3.1*
+*What the defaults guessed*
 
 | Column | Default type | What went wrong |
 | --- | --- | --- |
 | Customer Phone | whole number | 0598234327 became 598234327 |
-| Created | text | a date left as text; parsed without a format, month first |
+| Created | text | a date left as text |
 | Weight (kg) | text | a few `n/a` turned the column into text; `-1` looks like a weight |
 | Fee (SAR) | text | large fees carry a thousands separator: "1,548.07" |
 
 Nothing failed. Every problem is silent.
 
-#### [day3#day-first] A date read without a format is read month first: 3 August becomes 8 March
+#### [day3#day-first] What does pandas make of 03/08/2026, the third of August?
 
 *Dates*
 
 ```python
 # file: python
 pd.to_datetime("03/08/2026")
-# Timestamp('2026-03-08 00:00:00')
+```
 
+```python
+# file: result
+# Timestamp('2026-03-08 00:00:00'): 8 March
+```
+
+```python
+# file: python, with a format
 pd.to_datetime("03/08/2026", format="%d/%m/%Y")
 # Timestamp('2026-08-03 00:00:00')
 ```
@@ -143,7 +155,7 @@ The capitalised types are pandas' nullable ones. An integer column with one gap 
 
 *Checkpoint*
 
-**Question:** The export's Customer Phone column holds ten digits, always starting with 05. You will match it against the CRM on Day 4. Which type do you load it as?
+**Question:** The export's Customer Phone column holds ten digits, always starting with 05. You will match it against the customer relationship management system (CRM) on Day 4. Which type do you load it as?
 
 - A. A 64-bit integer, to save memory
 - B. A float, to allow missing values
@@ -174,6 +186,8 @@ Load the three monthly dispatch exports with explicit types, see what the defaul
 - Keep the latest row per key with a stated rule
 - Write a cleaning log that accounts for every dropped or changed row
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#two-kinds-of-duplicate] Exact duplicates are one record twice; key duplicates are two records about one thing
 
 *Duplicates*
@@ -183,7 +197,7 @@ Load the three monthly dispatch exports with explicit types, see what the defaul
 
 17,615 rows in, 16,987 shipments out: every one of the 628 dropped rows is one of these two kinds.
 
-#### [day3#keep-latest] Normalise the key columns, then keep the latest row per key
+#### [day3#keep-latest] One spelling per status, then the latest row per shipment
 
 *The rule for key duplicates*
 
@@ -196,13 +210,13 @@ latest = (df.sort_values(["shipment_id", "updated_at"])
             .drop_duplicates("shipment_id", keep="last"))
 ```
 
-- "Delivered ", "DELIVERED" and "delivered" are one status after normalising
+- "Delivered ", "DELIVERED" and "delivered" must count as one status: bringing them to one spelling is normalising
 - The grain after this step: **one row per shipment**, its latest state
 - Check it: 16,987 rows, the same as the operations database
 
 #### [day3#tie-keeps-wrong] "Keep the last" got 14 statuses wrong where two rows tie on update time
 
-*Measured in Lab 3.2*
+*When two updates tie*
 
 | updated_at | status |
 | --- | --- |
@@ -271,9 +285,11 @@ Resolve duplicate shipments (overlapping exports and status history), choose a t
 - Pivot long data into one row per entity and period
 - Join with validated cardinality and an indicator
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#tidy-data] One variable per column, one observation per row, one kind of unit per table
 
-*Tidy data*
+*The shape of a table*
 
 | Hub | 2026-08 volume | 2026-08 on-time % | ... |
 | --- | --- | --- | --- |
@@ -283,6 +299,7 @@ Resolve duplicate shipments (overlapping exports and status history), choose a t
 - The lead's sheet has **nine value columns**: three months times three indicators
 - Each column name holds two variables: the **month** and the **indicator**
 - Easy to read by eye; hard to join, filter or chart
+- A table that keeps the three rules is tidy data; this sheet breaks the first
 
 #### [day3#melt-then-split] Melt the value columns into rows, then split the column name
 
@@ -339,19 +356,20 @@ assert (j["_merge"] == "both").all()
 assert len(j) == len(sheet) == len(system)
 ```
 
+- To see rows lost on either side, keep every row of both, matched or not: `how="outer"`, an outer join
 - `validate` raises if a key repeats on a side that should be unique: fan-out caught
 - `indicator` marks rows found on one side only: lost rows caught
 - The row-count assertion states the grain you expect
 
-#### [day3#dammam-september] 23 of 24 volumes agree; City C2's September is 100 too many
+#### [day3#dammam-september] Hub volumes from the sheet and from the system, month by month
 
-*Measured in Lab 3.3*
+*The sheet against the system*
 
 - **755** the sheet, City C2, September
 - **655** the system
 - **23 / 24** hub-months that agree exactly
 
-A hand-typed number. The checked join found it because every other row matched exactly.
+City C2's September is 100 too many: a hand-typed number. The checked join found it because every other row matched exactly.
 
 #### [day3#checkpoint-3] What should this join do?
 
@@ -388,6 +406,8 @@ Melt the hand-kept wide hub-indicator sheet to long form, map its hub names to i
 - Compare two results row by row with an outer join
 - Explain eager and lazy evaluation
 
+Course map: Day 3 of 4, session 4 of 4
+
 #### [day3#one-step-two-engines] The same step in SQL and in pandas: two descriptions of one rule
 
 *Two engines*
@@ -411,7 +431,7 @@ Both keep the latest row per shipment. Then both count delivered shipments per h
 
 #### [day3#engines-disagree] SQL counted 16,230 delivered, pandas 15,960
 
-*Measured in Lab 3.4*
+*Two counts of one thing*
 
 | hub_id | month | SQL | pandas | cause |
 | --- | --- | --- | --- | --- |
@@ -448,12 +468,12 @@ The pandas version sorts by the same rank. After the two decisions, the engines 
 
 #### [day3#eager-and-lazy] An eager engine runs each line; a lazy one plans the whole step first
 
-*Eager and lazy*
+*When the work happens*
 
-- **Eager: pandas.** Every method call runs at once and returns a full frame. Easy to inspect, step by step.
+- **Eager: pandas.** Every method call runs at once and returns a full dataframe. Easy to inspect, step by step.
 - **Lazy: Polars scan, DuckDB.** The steps build a plan. At `collect()` the optimiser reads only the needed columns and filters early.
 
-In Lab 3.4 the lazy plan reads 6 of the file's 13 columns. On this laptop, one run each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.
+Here the lazy plan reads 6 of the file's 13 columns. On this laptop, one run each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.
 
 #### [day3#checkpoint-4] Why do the two counts differ?
 
@@ -493,4 +513,4 @@ Write one cleaning step (normalise status, keep the latest row, count delivered 
 
 *Tomorrow · Day 4*
 
-The boundary of the system: three file formats measured, Arabic names that must match across billing and the CRM, Hijri dates and UTC times, and checks that stop a bad daily batch. The capstone brief comes at the end of the day.
+The boundary of the system: three file formats measured, Arabic names that must match across billing and the CRM, Hijri dates, times from three clocks, and checks that stop a bad daily batch. The capstone brief comes at the end of the day.
