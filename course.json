@@ -18,9 +18,9 @@
     "three-valued logic", "inner join", "left join", "semi join", "anti join", "fan-out",
     "common table expression", "window function", "partition", "frame", "top-N", "calendar spine",
     "cross join", "moving average", "running total", "invariant", "CSV", "dataframe", "nullable type",
-    "exact duplicate", "key duplicate", "normalise", "tidy data", "eager", "lazy", "JSON Lines", "columnar",
-    "codec", "data dictionary", "encoding", "code point", "matching key", "UTC", "offset", "time zone",
-    "schema", "quarantine", "pipeline"
+    "exact duplicate", "key duplicate", "normalise", "tidy data", "outer join", "eager", "lazy", "JSON Lines",
+    "columnar", "codec", "data dictionary", "encoding", "code point", "matching key", "UTC", "offset",
+    "time zone", "schema", "quarantine", "pipeline"
   ],
   "badge": {
     "name": "Foundations"

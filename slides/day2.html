@@ -155,13 +155,13 @@ FROM weekly;</code></pre>
 
 <section class="slide" id="tabuk-weeks" data-lo="LO2">
   <div class="kicker">A change from one week to the next</div>
-  <h2>City C6's deliveries fell 27% in the week of 5 October, then rose 43%</h2>
+  <h2>City C6, three weeks of deliveries</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">96</div><div class="lbl">week of 28 September</div></div>
     <div class="stat frag"><div class="big">70</div><div class="lbl">week of 5 October</div></div>
     <div class="stat frag"><div class="big">100</div><div class="lbl">week of 12 October</div></div>
   </div>
-  <p class="small mt frag">A closed day pushes its deliveries into the next week. A week-on-week chart shows a fall and a rebound that are one event.</p>
+  <p class="small mt frag">Down 27%, then up 43%: a closed day pushed its deliveries into the next week. A week-on-week chart shows a fall and a rebound that are one event.</p>
   <aside class="notes"><p>One press per week, then the reason. From Lab 2.2 step 4: delivered attempts at H08 per Monday-to-Sunday week. The closure is the planted sandstorm day, 7 October. Ask: would you report "City C6 down 27 percent"? Only with the reason beside it.</p></aside>
 </section>
 
@@ -194,7 +194,7 @@ FROM weekly;</code></pre>
 grid AS (SELECT h.hub_id AS dest_hub, days.day FROM hubs h CROSS JOIN days)
 SELECT g.dest_hub, g.day, coalesce(d.delivered, 0) AS delivered
 FROM grid g LEFT JOIN daily d USING (dest_hub, day);</code></pre>
-  <p class="small mt-s frag">8 hubs times 90 days is 720 rows. A <dfn>cross join</dfn> pairs every hub with every day: the one many-to-many join you want.</p>
+  <p class="small mt-s frag">8 hubs times 90 days is 720 rows. A <dfn>cross join</dfn> pairs every row of one table with every row of the other: here every hub with every day, the one many-to-many join you want.</p>
   <aside class="notes"><p>Read the three steps of the query: the days, every hub with every day, then the counts joined on. Press: the row count and the name of the middle step, cross join. Here coalesce to 0 is right: no delivered attempt on a day means zero deliveries, a fact, not a guess. Compare with Day 1, where a missing weight is not zero kilograms.</p></aside>
 </section>
 
@@ -312,8 +312,8 @@ FROM delivery_attempts a;</code></pre>
 </section>
 
 <section class="slide" id="retry-wait" data-lo="LO2">
-  <div class="kicker">The wait before a second knock</div>
-  <h2>A courier tries again about 26 hours after a failed first knock</h2>
+  <div class="kicker">The next event in a sequence</div>
+  <h2>The wait between a failed first knock and the second</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">2,849</div><div class="lbl">failed first attempts</div></div>
     <div class="stat frag"><div class="big">2,816</div><div class="lbl">had a second attempt</div></div>
@@ -359,7 +359,7 @@ FROM delivery_attempts a;</code></pre>
 
 <section class="slide" id="assistant-queries" data-lo="LO2">
   <div class="kicker">Queries an assistant wrote</div>
-  <h2>Ten queries from a chat assistant: all ran, six were wrong</h2>
+  <h2>Ten queries from a chat assistant, tested</h2>
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Colleague</span>Fee revenue per hub from shipments delivered in September?</div>
@@ -367,7 +367,7 @@ FROM delivery_attempts a;</code></pre>
     </div>
     <div class="stack">
       <div class="stat frag"><div class="big">6 of 10</div><div class="lbl">failed against the hand-checked answers</div></div>
-      <div class="card c-coral flat frag"><h4>Plausible, every one</h4><p class="small mb0">No error, believable numbers, tidy SQL.</p></div>
+      <div class="card c-coral flat frag"><h4>Plausible, every one</h4><p class="small mb0">All ten ran: no error, believable numbers, tidy SQL.</p></div>
     </div>
   </div>
   <aside class="notes"><p>Read the exchange; press for the score, then for why nobody noticed. This is the case of Lab 2.4. The ten queries are supplied files in data/assistant_queries/; no model is called in the lab. The faults are typical of generated SQL and of rushed human SQL alike. The chat lines are written for the slide. The point is the AI policy of the capstone: every assistant-written query is tested against a known answer.</p></aside>
@@ -376,7 +376,8 @@ FROM delivery_attempts a;</code></pre>
 <section class="slide" id="compare-results" data-lo="LO2">
   <div class="kicker">Comparing two results</div>
   <h2>Compare as sets: same columns, same rows in any order, numbers to two decimals</h2>
-  <pre class="code s" data-file="Lab 2.4 · same"><code class="language-python">def same(got, exp):
+  <div class="callout recap"><b>Recap.</b> A Python function (<code>def</code>) takes inputs and returns a value; here, whether two results match and, if not, why.</div>
+  <pre class="code s mt-s" data-file="Lab 2.4 · same"><code class="language-python">def same(got, exp):
     if list(got.columns) != list(exp.columns):
         return False, "columns differ"
     if len(got) != len(exp):
@@ -385,7 +386,7 @@ FROM delivery_attempts a;</code></pre>
     diff = (g != e).any(axis=1)
     return (not diff.any(), "" if not diff.any() else f"row {diff.idxmax()} differs")</code></pre>
   <p class="small mt-s">Row order is not part of a result unless the query says ORDER BY; rounding noise is not a fault.</p>
-  <aside class="notes"><p>The normalise helper is supplied in the lab: it sorts rows and rounds numbers. The reason string matters: "row 0: 39450.24 instead of 33411.96" is what goes into the fault log.</p></aside>
+  <aside class="notes"><p>The recap line is all the room needs about Python functions; read the function line by line. The normalise helper is supplied in the lab: it sorts rows and rounds numbers. The reason string matters: "row 0: 39450.24 instead of 33411.96" is what goes into the fault log.</p></aside>
 </section>
 
 <section class="slide" id="fault-classes" data-lo="LO2">

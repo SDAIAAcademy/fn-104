@@ -7,7 +7,7 @@
 #
 # Day 4 · Session 2 (Arabic names as matching keys) · 25 min. Billing wants to link each of its accounts to one CRM
 # customer by name and mobile number. The files are already read correctly: the first cell reads the legacy export
-# in its code page and undoes the partner file's double decoding. The text is right, and still it
+# with its encoding named and undoes the partner file's double decoding. The text is right, and still it
 # does not match. You find out why from the characters, build normalised keys beside the written values, measure the
 # match rate rule by rule, and join on the keys in SQL, accepting an account only when exactly one customer fits.
 #

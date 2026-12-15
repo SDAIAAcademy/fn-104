@@ -11,7 +11,7 @@
       <div class="opt" data-why="Treats a small gap as rounding, when every row is a whole record">Accept it: three rows in seventeen thousand is noise</div>
       <div class="opt" data-why="Believes duplicates are the only way rows change, so re-running the same rule will fix it">Run the duplicate rule a second time</div>
       <div class="opt" data-ok>Find the three rows the log does not account for</div>
-      <div class="opt" data-why="Fixes the record instead of the pipeline">Change the log to 16,987 rows out</div>
+      <div class="opt" data-why="Fixes the record instead of finding the cause">Change the log to 16,987 rows out</div>
     </div>
     <div class="callout tip why"><b>Why.</b> In must equal out plus dropped, per rule: 17,615 − 382 − 246 = 16,987. Three rows came from somewhere no rule names, perhaps a join that fanned out; the log has to say which.</div>
   </div>
@@ -43,7 +43,7 @@
     <tr><th>Format</th><th>Layout</th><th>Types stored</th><th>Defined by</th></tr>
     <tr><td>CSV</td><td>rows of text fields</td><td>none</td><td>RFC 4180</td></tr>
     <tr class="frag"><td>JSON Lines</td><td>one JSON object per line</td><td>string, number, true/false, null</td><td>jsonlines.org</td></tr>
-    <tr class="hl frag"><td>Parquet</td><td><dfn>columnar</dfn>: each column's values stored together, compressed</td><td>every column's type, in the file</td><td>Apache Parquet</td></tr>
+    <tr class="hl frag"><td>Parquet</td><td><dfn>columnar</dfn>: each column's values stored together; compressed</td><td>every column's type, in the file</td><td>Apache Parquet</td></tr>
   </table>
   <p class="small mt-s frag">JSON has no date type: a timestamp travels as text, and the reader must guess or be told.</p>
   <aside class="notes"><p>The recap line is all the room needs about JSON Lines; depth is in FN-101. CSV is on screen; one press per format, then the JSON point. Parquet is the new one: columnar means the file keeps each column's values together, in blocks called row groups, so a reader can take one column without the others. Sources: RFC 4180 defines only fields, separators and quoting; JSON Lines is JSON with one value per line; the Parquet documentation describes the column chunks and the schema in the file footer. The JSON point explains a result in Lab 4.1: created_at comes back as a timestamp only because pandas guesses from the ISO text.</p></aside>
@@ -127,7 +127,7 @@
 
 <section class="slide" id="recall-decoding" data-lo="LO4">
   <div class="kicker">Text that is already correct</div>
-  <h2>The files are already decoded: the problem today starts after that</h2>
+  <h2>The files are already read correctly: the problem today starts after that</h2>
   <div class="callout recap"><b>Recap.</b> A file stores text as bytes; its <dfn>encoding</dfn>, such as UTF-8 or Windows-1256, says how. Decoding reads them back; the wrong encoding garbles the text.</div>
   <table class="t small mt-s">
     <tr><th>File</th><th>As it arrives</th><th>Read with</th></tr>
@@ -136,7 +136,7 @@
     <tr><td>partner billing file</td><td>UTF-8, decoded twice</td><td><code>s.encode("cp1256").decode("utf-8")</code></td></tr>
   </table>
   <p class="small mt-s frag">Lab 4.2's first cell does all three. The names are now correct Arabic text, and most still do not match.</p>
-  <aside class="notes"><p>This is a recap, not a lesson: the recap line and the table are all the room needs today. Bytes, code pages and undoing a double decode have their depth in FN-101's session on text, bytes and encodings, for anyone who wants it after the session. Today's question is different: two correct texts that mean the same name, and a computer that says they are different. Spend under a minute here.</p></aside>
+  <aside class="notes"><p>This is a recap, not a lesson: the recap line and the table are all the room needs today. Press: the lab's first cell does all three, and the problem that is left. Bytes, code pages and undoing a double decode have their depth in FN-101's session on text, bytes and encodings, for anyone who wants it after the session. Today's question is different: two correct texts that mean the same name, and a computer that says they are different. Spend under a minute here.</p></aside>
 </section>
 
 <section class="slide" id="exact-text" data-lo="LO4">
@@ -159,7 +159,7 @@
     <tr><td>billing, account B700006</td><td class="ar">افلان فلان الفلاني</td><td class="frag" data-frag="cp"><code>U+0627</code> ARABIC LETTER ALEF</td></tr>
     <tr class="hl"><td>CRM, the same customer</td><td class="ar">إفلان فلان الفلاني</td><td class="frag" data-frag="cp"><code>U+0625</code> ALEF WITH HAMZA BELOW</td></tr>
   </table>
-  <p class="small mt-s frag" data-frag="cp">Unicode, the standard for the characters of every script, gives each character a number: its <dfn>code point</dfn>, written U+ and four hexadecimal digits.</p>
+  <p class="small mt-s frag" data-frag="cp">Unicode, the standard for the characters of every script, gives each character a number: its <dfn>code point</dfn>, written U+ and at least four hexadecimal digits.</p>
   <pre class="code s mt-s frag" data-frag="m" data-file="python"><code class="language-python">[f"U+{ord(ch):04X}" for ch in name]</code></pre>
   <div class="callout tip mt-s frag" data-frag="m"><b>Method.</b> Print the code points of a near miss. The first difference names the rule you need.</div>
   <aside class="notes"><p>Ask the room to spot the difference before the first press. Press: the first characters and their numbers. Press: the method. A code point is the number Unicode gives a character. Other near misses in the lab: a second space (U+0020 twice), an elongation mark (U+0640, tatweel), a shadda (U+0651), ta marbuta U+0629 against ha U+0647. Lab 4.2 step 2 writes first_difference, which returns the position and both code points with their Unicode names. Source: the Unicode Arabic code chart and the unicodedata documentation.</p></aside>
@@ -230,7 +230,7 @@ HAVING count(*) = 1;      -- 1,780 accounts</code></pre>
     <li class="frag">Normalise once, when the data is loaded, not inside every query</li>
     <li class="frag">Use the same function on both sides, or the keys never compare</li>
   </ul>
-  <aside class="notes"><p>The lab registers the two dataframes with DuckDB and runs this query; it agrees with the pandas count of step 4. HAVING count(*) = 1 is the Day 1 grouping rule applied to a match: an account with two candidates is not linked, it goes to a person. A function applied in one query and forgotten in another is the usual cause of two reports that disagree on the same customers.</p></aside>
+  <aside class="notes"><p>Read the query: the keys join like any other columns. Press: normalise once. Press: the same function on both sides. The lab registers the two dataframes with DuckDB and runs this query; it agrees with the pandas count of step 4. HAVING count(*) = 1 is the Day 1 grouping rule applied to a match: an account with two candidates is not linked, it goes to a person. A function applied in one query and forgotten in another is the usual cause of two reports that disagree on the same customers.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO4">
@@ -289,7 +289,7 @@ Hijri(1448, 3, 1).month_length()
 
 <section class="slide" id="tz-database" data-lo="LO3">
   <div class="kicker">The method</div>
-  <h2>Parse as UTC, convert with the zone name, then take the day</h2>
+  <h2>Parse as UTC, convert to Saudi time, then take the day</h2>
   <pre class="code s" data-file="Lab 4.3 · to_saudi"><code class="language-python">utc = pd.to_datetime(scans.event_time_utc,
                      format="%Y-%m-%dT%H:%M:%SZ", utc=True)
 saudi = utc.dt.tz_convert("Asia/Riyadh")
@@ -303,13 +303,13 @@ delivered_day = saudi.dt.date</code></pre>
 
 <section class="slide" id="day-changed" data-lo="LO3">
   <div class="kicker">Which day a delivery counts on</div>
-  <h2>58 deliveries land on the previous day in UTC; 13 change on-time status</h2>
+  <h2>Delivery days in UTC and in Saudi time</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">58</div><div class="lbl">of 2,558 promised shipments change day</div></div>
     <div class="stat frag"><div class="big">13</div><div class="lbl">of them change on-time status</div></div>
     <div class="stat frag"><div class="big">0.5 pt</div><div class="lbl">on-time rate overstated by the UTC day: 89.3% against 88.8%</div></div>
   </div>
-  <p class="small mt frag">A delivery in the three hours after midnight, Saudi time, is the evening before in UTC: the UTC report looks better than the truth.</p>
+  <p class="small mt frag">58 deliveries land on the previous day in UTC, and 13 change on-time status. A delivery in the three hours after midnight, Saudi time, is the evening before in UTC: the UTC report looks better than the truth.</p>
   <aside class="notes"><p>One press per number, then the reason. Numbers from Lab 4.3: 3,000 delivered shipments, 2,558 with a promised date (economy has none). The 13 were delivered the day after the promise, after midnight, and the UTC day calls them on time. Half a point of on-time rate is what a hub manager's bonus can hang on; capstone questions 8 and 10 use the day in Saudi time.</p></aside>
 </section>
 
@@ -452,7 +452,8 @@ delivered_day = saudi.dt.date</code></pre>
   <h2>The November operations brief, and its live rerun</h2>
   <ul class="bullets small">
     <li><code>uv run python courier_data.py --capstone</code> writes a new extract: other customers, other volumes, other defects</li>
-    <li class="frag">Ten questions for the head of network operations, a <dfn>pipeline</dfn> (the scripts that rebuild every table from the raw files) the integration engineer can rerun, a data dictionary with NDMO classification levels, a cleaning log, the validation report</li>
+    <li class="frag">Scripts that rebuild every table from the raw files: a <dfn>pipeline</dfn> the integration engineer can rerun</li>
+    <li class="frag">Ten questions for the head of network operations, a data dictionary with NDMO classification levels, a cleaning log, the validation report</li>
     <li class="frag">Customer ids pseudonymised, replaced by codes only the team can link back, in every published table</li>
     <li class="frag">Ten minutes of live rerun on a batch the assessor brings, then five minutes of questions</li>
   </ul>

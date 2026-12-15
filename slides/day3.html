@@ -24,8 +24,8 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="raw-export" data-lo="LO3">
-  <div class="kicker">What arrives</div>
-  <h2>The dispatch export is text, and every column is a guess until you say otherwise</h2>
+  <div class="kicker">Raw exports</div>
+  <h2>The dispatch export, as it arrives</h2>
   <div class="callout recap"><b>Recap.</b> A <dfn>CSV</dfn> (comma-separated values) file holds a table as lines of text: one record per line, fields split by commas.</div>
   <pre class="code s mt-s" data-file="data/raw/exports/shipments_2026-08.csv"><code class="language-plaintext">Shipment No,Created,Customer ID,Customer Phone,Hub,Route,Service,Weight (kg),Fee (SAR),COD (SAR),Status,Updated At
 MX2608010001,01/08/2026 12:56,K01392,0598234327,H01,H01-R3,standard,n/a,19.05,,delivered,2026-08-02 20:52:31
@@ -34,7 +34,7 @@ MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,"1,548
   <ul class="bullets small mt-s">
     <li>Three monthly files, 17,615 data rows, for 16,987 shipments</li>
     <li class="frag">pandas loads it as a <dfn>dataframe</dfn>: a table in memory, with one type per column</li>
-    <li class="frag">A CSV file has no types: only fields, separators and quotes</li>
+    <li class="frag">A CSV file has no types: only fields, separators and quotes. Every column is a guess until you say otherwise</li>
   </ul>
   <aside class="notes"><p>The recap line is all the room needs about CSV. Read the four lines aloud. Press: pandas turns the file into a dataframe, the table in memory the whole day works on (the pre-work read one). Before the last press ask what the library will make of each column. Press: the file carries no types, so pandas guesses. The fact that CSV carries no types is from RFC 4180, which defines only the record format. The row counts are from Lab 3.1. The 628 extra rows are Session 2's problem.</p></aside>
 </section>
@@ -45,7 +45,7 @@ MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,"1,548
   <table class="t small">
     <tr><th>Column</th><th>Default type</th><th>What went wrong</th></tr>
     <tr class="hl"><td>Customer Phone</td><td>whole number</td><td>0598234327 became 598234327</td></tr>
-    <tr class="frag"><td>Created</td><td>text</td><td>a date left as text; parsed without a format, month first</td></tr>
+    <tr class="frag"><td>Created</td><td>text</td><td>a date left as text</td></tr>
     <tr class="frag"><td>Weight (kg)</td><td>text</td><td>a few <code>n/a</code> turned the column into text; <code>-1</code> looks like a weight</td></tr>
     <tr class="frag"><td>Fee (SAR)</td><td>text</td><td>large fees carry a thousands separator: "1,548.07"</td></tr>
   </table>
@@ -302,22 +302,23 @@ long[["month", "indicator"]] = long["column"].str.split(" ", n=1, expand=True)</
 assert (j["_merge"] == "both").all()
 assert len(j) == len(sheet) == len(system)</code></pre>
   <ul class="bullets small mt-s">
+    <li class="frag">To see rows lost on either side, keep every row of both, matched or not: <code>how="outer"</code>, an <dfn>outer join</dfn></li>
     <li class="frag"><code>validate</code> raises if a key repeats on a side that should be unique: fan-out caught</li>
     <li class="frag"><code>indicator</code> marks rows found on one side only: lost rows caught</li>
     <li class="frag">The row-count assertion states the grain you expect</li>
   </ul>
-  <aside class="notes"><p>One press per check in the code. Source: pandas API reference for merge (validate takes one_to_one, one_to_many, many_to_one, many_to_many). These are Day 1's join predictions written as code.</p></aside>
+  <aside class="notes"><p>Ask what an inner join would hide here. Press: the outer join, which keeps unmatched rows of both sides. Then one press per check in the code. Source: pandas API reference for merge (validate takes one_to_one, one_to_many, many_to_one, many_to_many). These are Day 1's join predictions written as code.</p></aside>
 </section>
 
 <section class="slide" id="dammam-september" data-lo="LO3">
   <div class="kicker">The sheet against the system</div>
-  <h2>23 of 24 volumes agree; City C2's September is 100 too many</h2>
+  <h2>Hub volumes from the sheet and from the system, month by month</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">755</div><div class="lbl">the sheet, City C2, September</div></div>
     <div class="stat frag"><div class="big">655</div><div class="lbl">the system</div></div>
     <div class="stat frag"><div class="big">23 / 24</div><div class="lbl">hub-months that agree exactly</div></div>
   </div>
-  <p class="small mt frag">A hand-typed number. The checked join found it because every other row matched exactly.</p>
+  <p class="small mt frag">City C2's September is 100 too many: a hand-typed number. The checked join found it because every other row matched exactly.</p>
   <aside class="notes"><p>One press per number, then how it was found. From Lab 3.3 step 4. System volume: shipments not cancelled, per destination hub and month of creation, from the clean table of Lab 3.2. The error is planted. Ask what the hub performance lead should do: correct the sheet, and keep the system as the source.</p></aside>
 </section>
 
@@ -403,7 +404,7 @@ QUALIFY row_number() OVER (
   <div class="kicker">When the work happens</div>
   <h2>An <dfn>eager</dfn> engine runs each line; a <dfn>lazy</dfn> one plans the whole step first</h2>
   <div class="cols cols-2">
-    <div class="card c-cyan"><h4>Eager: pandas</h4><p class="small mb0">Every method call runs at once and returns a full frame. Easy to inspect, step by step.</p></div>
+    <div class="card c-cyan"><h4>Eager: pandas</h4><p class="small mb0">Every method call runs at once and returns a full dataframe. Easy to inspect, step by step.</p></div>
     <div class="card c-purple frag"><h4>Lazy: Polars scan, DuckDB</h4><p class="small mb0">The steps build a plan. At <code>collect()</code> the optimiser reads only the needed columns and filters early.</p></div>
   </div>
   <p class="small mt frag">Here the lazy plan reads 6 of the file's 13 columns. On this laptop, one run each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.</p>
