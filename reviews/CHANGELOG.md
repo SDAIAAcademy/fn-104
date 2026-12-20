@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.6.0 (2026-12-20)
+
+Source: the Director's decision of 20 Dec 2026: the public text promises only what the course has. No outcome, lab, data, checkpoint key or practice question changed.
+
+- The supervised check without AI is removed from the README, the rubric slide and the notes of Day 1 and the capstone: the course holds no items for it. It had no time slot in the decks, so no day changes.
+- Its 30% is shared among the other parts in proportion: the capstone repository counts 70% (was 50%) and the live rerun 30% (was 20%). The points inside the repository rubric stay.
+- Passing needs 70% overall. The condition of 60% on the check went with the check.
+- AI stays off for predictions and for the first attempt at each query lab.
+
 ## 2027.5.1 (2026-12-20)
 
 Source: facts check of 20 Dec 2026, its last point. One stretch solution's query changed; no data, exercise text, checkpoint key or bank item changed.

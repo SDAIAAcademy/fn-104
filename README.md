@@ -76,13 +76,12 @@ An analysis-ready dataset and a ten-question operations brief for a new syntheti
 
 ## How the course is assessed
 
-- A supervised check without AI: predict-the-result and write-the-query items in a locked console (30%).
-- The capstone repository (50%), scored on the rubric above.
-- The live rerun on the assessor's batch, with the failing checks explained (20%).
+- The capstone repository (70%), scored on the rubric above.
+- The live rerun on the assessor's batch, with the failing checks explained (30%).
 
-Passing needs 70% overall and at least 60% on the supervised check. The live rerun uses data the participant has not seen, and the commit history and the cleaning log are read. Certificate: completion with assessed work.
+Passing needs 70% overall. The live rerun uses data the participant has not seen, and the commit history and the cleaning log are read. Certificate: completion with assessed work.
 
-**AI policy.** AI off for predictions, for the first attempt at each query lab and for the supervised check. An assistant may tutor in the dataframe and format labs. In the capstone it may write queries, and every assistant-written query must be tested against a known answer.
+**AI policy.** AI off for predictions and for the first attempt at each query lab. An assistant may tutor in the dataframe and format labs. In the capstone it may write queries, and every assistant-written query must be tested against a known answer.
 
 **The twenty questions.** `labs/twenty_questions.sql` holds twenty questions of the operations team from Days 1 and 2. A participant's query file is scored with `labs/_tools/check_twenty.py`; sixteen matching results are the evidence for LO2, and the assessor can rerun the file on data the participant has not seen.
 
