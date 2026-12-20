@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.3.0"
+version: "2027.5.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -87,7 +87,7 @@ JSON has no date type: a timestamp travels as text, and the reader must guess or
 | JSON Lines | 4,995.1 KB | 101.8 ms | 4 of 5 |
 | Parquet | 600.6 KB | 12.3 ms | 5 of 5 |
 
-Parquet is a third the size of CSV and keeps all five types. CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. CSV reads fastest here because this table is small and its reader is mature.
+Parquet is a third the size of CSV and keeps all five types. CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. In this run CSV read fastest: the table is small. On another machine Parquet may win.
 
 #### [day4#codecs] One Parquet file, written four ways
 

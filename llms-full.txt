@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.3.0"
+version: "2027.5.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -427,9 +427,9 @@ DuckDB also writes the last two as `SEMI JOIN` and `ANTI JOIN`; other engines us
 
 - **204,121** The lead's total, joined to attempts
 - **168,136** the shipments alone
-- **21%** inflation, worst at City C5 South
+- **21%** inflation; most riyals at City C5 South
 
-The join added 35,985 riyals: every shipment with a second or third attempt paid its fee again. A join that repeats rows like this is a fan-out: more failures, more inflation.
+The join added 35,985 riyals: every shipment with a second or third attempt paid its fee again. A join that repeats rows like this is a fan-out.
 
 #### [day1#aggregate-before-join] Keep one row per shipment: drop the join, use EXISTS, or aggregate first
 
@@ -1135,7 +1135,8 @@ Test ten queries said to be written by a chat assistant against hand-checked ans
 # file: terminal, from labs/
 uv run python _tools/check_twenty.py
 # Q01  ✅
-# Q02  ❌  1 rows instead of 8
+# ...
+# Q05  ❌  1 rows instead of 8
 # ...
 # 17 of 20 match the reference results
 ```
@@ -1205,9 +1206,9 @@ Course map: Day 3 of 4, session 1 of 4
 ```plaintext
 # file: data/raw/exports/shipments_2026-08.csv
 Shipment No,Created,Customer ID,Customer Phone,Hub,Route,Service,Weight (kg),Fee (SAR),COD (SAR),Status,Updated At
-MX2608010001,01/08/2026 12:56,K01392,0598234327,H01,H01-R3,standard,n/a,19.05,,delivered,2026-08-02 20:52:31
-MX2608010002,01/08/2026 14:22,K03115,0583621593,H04,H04-R1,economy,4.46,18.69,748.02,Delivered ,2026-08-02 22:00:22
-MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,"1,548.07",,Delivered,2026-08-03 11:06:54
+MX2608010001,01/08/2026 12:56,K01392,0598234327,H01,H01-R3,standard,0.70,19.05,,Delivered ,2026-08-02 20:52:31
+MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,"1,548.07",,DELIVERED,2026-08-03 11:06:54
+MX2608020103,02/08/2026 08:32,K02824,0587391193,H06,H06-R1,standard,n/a,31.98,,delivered,2026-08-03 17:46:15
 ```
 
 - Three monthly files, 17,615 data rows, for 16,987 shipments
@@ -1222,7 +1223,7 @@ MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,"1,548
 | --- | --- | --- |
 | Customer Phone | whole number | 0598234327 became 598234327 |
 | Created | text | a date left as text |
-| Weight (kg) | text | a few `n/a` turned the column into text; `-1` looks like a weight |
+| Weight (kg) | decimal number | `n/a` and empty became missing, with no message; `-1` stayed as a weight |
 | Fee (SAR) | text | large fees carry a thousands separator: "1,548.07" |
 
 Nothing failed. Every problem is silent.
@@ -1248,7 +1249,7 @@ pd.to_datetime("03/08/2026", format="%d/%m/%Y")
 ```
 
 - Days 1 to 12 parse either way, so the error passes most checks
-- Day 13 and later fail month-first, or move to another month
+- Day 13 and later cannot be a month: a column read month first stops there with an error
 - **Always give a format.** A format never guesses
 
 #### [day3#text-first] Read everything as text, then convert each column on purpose
@@ -1336,7 +1337,7 @@ Course map: Day 3 of 4, session 2 of 4
 *Duplicates*
 
 - **Exact: 382 rows.** Each monthly export also holds the first day of the next month. The same row is in two files. Drop the copy.
-- **By key: 246 rows.** The same shipment with an earlier status and an earlier update time. Not a copy: history. Keep one row by a rule.
+- **By key: 246 rows.** The same shipment with another status, and an update time that is earlier or the same. Not a copy: history. Keep one row by a rule.
 
 17,615 rows in, 16,987 shipments out: every one of the 628 dropped rows is one of these two kinds.
 
@@ -1616,7 +1617,7 @@ The pandas version sorts by the same rank. After the two decisions, the engines 
 - **Eager: pandas.** Every method call runs at once and returns a full dataframe. Easy to inspect, step by step.
 - **Lazy: Polars scan, DuckDB.** The steps build a plan. At `collect()` the optimiser reads only the needed columns and filters early.
 
-Here the lazy plan reads 6 of the file's 13 columns. On this laptop, one run each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.
+Here the lazy plan reads 6 of the file's 13 columns. On this laptop, average of five runs each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.
 
 #### [day3#checkpoint-4] Why do the two counts differ?
 
@@ -1734,7 +1735,7 @@ JSON has no date type: a timestamp travels as text, and the reader must guess or
 | JSON Lines | 4,995.1 KB | 101.8 ms | 4 of 5 |
 | Parquet | 600.6 KB | 12.3 ms | 5 of 5 |
 
-Parquet is a third the size of CSV and keeps all five types. CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. CSV reads fastest here because this table is small and its reader is mature.
+Parquet is a third the size of CSV and keeps all five types. CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. In this run CSV read fastest: the table is small. On another machine Parquet may win.
 
 #### [day4#codecs] One Parquet file, written four ways
 

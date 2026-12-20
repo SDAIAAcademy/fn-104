@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-15T22:33:39Z",
-    "version": "2027.3.0",
-    "commit": "c702d08"
+    "at": "2026-12-20T11:59:34Z",
+    "version": "2027.5.1",
+    "commit": "01fda1c"
   },
   "lang": "en",
   "dir": "ltr",
@@ -303,7 +303,7 @@
       "n": 33,
       "session": 3,
       "title": "September's revenue, with and without the join to attempts",
-      "text": "A revenue total after a join September's revenue, with and without the join to attempts 204,121 The lead's total, joined to attempts 168,136 the shipments alone 21% inflation, worst at City C5 South The join added 35,985 riyals: every shipment with a second or third attempt paid its fee again. A join that repeats rows like this is a fan-out: more failures, more inflation.",
+      "text": "A revenue total after a join September's revenue, with and without the join to attempts 204,121 The lead's total, joined to attempts 168,136 the shipments alone 21% inflation; most riyals at City C5 South The join added 35,985 riyals: every shipment with a second or third attempt paid its fee again. A join that repeats rows like this is a fan-out.",
       "href": "../slides/day1.html#lead-revenue"
     },
     {
@@ -771,7 +771,7 @@
       "n": 38,
       "session": 4,
       "title": "Twenty questions from operations, one query file, sixteen to match",
-      "text": "Your evidence for two days of SQL Twenty questions from operations, one query file, sixteen to match labs/twenty_questions.sql lists the twenty questions; each names the lab that taught its idea One query per question, standing alone, with no date typed in by hand The checker compares each result with a reference: sixteen of twenty is the evidence for this outcome The assessor reruns your file on a database you have not seen uv run python _tools/check_twenty.py # Q01 ✅ # Q02 ❌ 1 rows instead of 8 # ... # 17 of 20 match the reference results",
+      "text": "Your evidence for two days of SQL Twenty questions from operations, one query file, sixteen to match labs/twenty_questions.sql lists the twenty questions; each names the lab that taught its idea One query per question, standing alone, with no date typed in by hand The checker compares each result with a reference: sixteen of twenty is the evidence for this outcome The assessor reruns your file on a database you have not seen uv run python _tools/check_twenty.py # Q01 ✅ # ... # Q05 ❌ 1 rows instead of 8 # ... # 17 of 20 match the reference results",
       "href": "../slides/day2.html#twenty-questions"
     },
     {
@@ -834,7 +834,7 @@
       "n": 5,
       "session": 1,
       "title": "The dispatch export, as it arrives",
-      "text": "Raw exports The dispatch export, as it arrives Recap. A CSV (comma-separated values) file holds a table as lines of text: one record per line, fields split by commas. Shipment No,Created,Customer ID,Customer Phone,Hub,Route,Service,Weight (kg),Fee (SAR),COD (SAR),Status,Updated At MX2608010001,01/08/2026 12:56,K01392,0598234327,H01,H01-R3,standard,n/a,19.05,,delivered,2026-08-02 20:52:31 MX2608010002,01/08/2026 14:22,K03115,0583621593,H04,H04-R1,economy,4.46,18.69,748.02,Delivered ,2026-08-02 22:00:22 MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,\"1,548.07\",,Delivered,2026-08-03 11:06:54 Three monthly files, 17,615 data rows, for 16,987 shipments pandas loads it as a dataframe: a table in memory, with one type per column A CSV file has no types: only fields, separators and quotes. Every column is a guess until you say otherwise",
+      "text": "Raw exports The dispatch export, as it arrives Recap. A CSV (comma-separated values) file holds a table as lines of text: one record per line, fields split by commas. Shipment No,Created,Customer ID,Customer Phone,Hub,Route,Service,Weight (kg),Fee (SAR),COD (SAR),Status,Updated At MX2608010001,01/08/2026 12:56,K01392,0598234327,H01,H01-R3,standard,0.70,19.05,,Delivered ,2026-08-02 20:52:31 MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,\"1,548.07\",,DELIVERED,2026-08-03 11:06:54 MX2608020103,02/08/2026 08:32,K02824,0587391193,H06,H06-R1,standard,n/a,31.98,,delivered,2026-08-03 17:46:15 Three monthly files, 17,615 data rows, for 16,987 shipments pandas loads it as a dataframe: a table in memory, with one type per column A CSV file has no types: only fields, separators and quotes. Every column is a guess until you say otherwise",
       "href": "../slides/day3.html#raw-export"
     },
     {
@@ -843,7 +843,7 @@
       "n": 6,
       "session": 1,
       "title": "Read with no options, four columns came out wrong",
-      "text": "What the defaults guessed Read with no options, four columns came out wrong Column Default type What went wrong Customer Phone whole number 0598234327 became 598234327 Created text a date left as text Weight (kg) text a few n/a turned the column into text; -1 looks like a weight Fee (SAR) text large fees carry a thousands separator: \"1,548.07\" Nothing failed. Every problem is silent.",
+      "text": "What the defaults guessed Read with no options, four columns came out wrong Column Default type What went wrong Customer Phone whole number 0598234327 became 598234327 Created text a date left as text Weight (kg) decimal number n/a and empty became missing, with no message; -1 stayed as a weight Fee (SAR) text large fees carry a thousands separator: \"1,548.07\" Nothing failed. Every problem is silent.",
       "href": "../slides/day3.html#defaults-guess"
     },
     {
@@ -852,7 +852,7 @@
       "n": 7,
       "session": 1,
       "title": "What does pandas make of 03/08/2026, the third of August?",
-      "text": "Dates What does pandas make of 03/08/2026, the third of August? pd.to_datetime(\"03/08/2026\") # Timestamp('2026-03-08 00:00:00'): 8 March pd.to_datetime(\"03/08/2026\", format=\"%d/%m/%Y\") # Timestamp('2026-08-03 00:00:00') Days 1 to 12 parse either way, so the error passes most checks Day 13 and later fail month-first, or move to another month Always give a format. A format never guesses",
+      "text": "Dates What does pandas make of 03/08/2026, the third of August? pd.to_datetime(\"03/08/2026\") # Timestamp('2026-03-08 00:00:00'): 8 March pd.to_datetime(\"03/08/2026\", format=\"%d/%m/%Y\") # Timestamp('2026-08-03 00:00:00') Days 1 to 12 parse either way, so the error passes most checks Day 13 and later cannot be a month: a column read month first stops there with an error Always give a format. A format never guesses",
       "href": "../slides/day3.html#day-first"
     },
     {
@@ -915,7 +915,7 @@
       "n": 14,
       "session": 2,
       "title": "Exact duplicates are one record twice; key duplicates are two records about one thing",
-      "text": "Duplicates Exact duplicates are one record twice; key duplicates are two records about one thing Exact: 382 rows Each monthly export also holds the first day of the next month. The same row is in two files. Drop the copy. By key: 246 rows The same shipment with an earlier status and an earlier update time. Not a copy: history. Keep one row by a rule. 17,615 rows in, 16,987 shipments out: every one of the 628 dropped rows is one of these two kinds.",
+      "text": "Duplicates Exact duplicates are one record twice; key duplicates are two records about one thing Exact: 382 rows Each monthly export also holds the first day of the next month. The same row is in two files. Drop the copy. By key: 246 rows The same shipment with another status, and an update time that is earlier or the same. Not a copy: history. Keep one row by a rule. 17,615 rows in, 16,987 shipments out: every one of the 628 dropped rows is one of these two kinds.",
       "href": "../slides/day3.html#two-kinds-of-duplicate"
     },
     {
@@ -1104,7 +1104,7 @@
       "n": 35,
       "session": 4,
       "title": "An eager engine runs each line; a lazy one plans the whole step first",
-      "text": "When the work happens An eager engine runs each line; a lazy one plans the whole step first Eager: pandas Every method call runs at once and returns a full dataframe. Easy to inspect, step by step. Lazy: Polars scan, DuckDB The steps build a plan. At collect() the optimiser reads only the needed columns and filters early. Here the lazy plan reads 6 of the file's 13 columns. On this laptop, one run each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.",
+      "text": "When the work happens An eager engine runs each line; a lazy one plans the whole step first Eager: pandas Every method call runs at once and returns a full dataframe. Easy to inspect, step by step. Lazy: Polars scan, DuckDB The steps build a plan. At collect() the optimiser reads only the needed columns and filters early. Here the lazy plan reads 6 of the file's 13 columns. On this laptop, average of five runs each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.",
       "href": "../slides/day3.html#eager-and-lazy"
     },
     {
@@ -1203,7 +1203,7 @@
       "n": 7,
       "session": 1,
       "title": "The same table in three formats, measured",
-      "text": "Size, speed and types The same table in three formats, measured Format Size Read, best of 7 Types kept CSV 2,017.6 KB 7.6 ms 3 of 5 JSON Lines 4,995.1 KB 101.8 ms 4 of 5 Parquet 600.6 KB 12.3 ms 5 of 5 Parquet is a third the size of CSV and keeps all five types. CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. CSV reads fastest here because this table is small and its reader is mature.",
+      "text": "Size, speed and types The same table in three formats, measured Format Size Read, best of 7 Types kept CSV 2,017.6 KB 7.6 ms 3 of 5 JSON Lines 4,995.1 KB 101.8 ms 4 of 5 Parquet 600.6 KB 12.3 ms 5 of 5 Parquet is a third the size of CSV and keeps all five types. CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. In this run CSV read fastest: the table is small. On another machine Parquet may win.",
       "href": "../slides/day4.html#format-measures"
     },
     {

@@ -6,7 +6,7 @@
     "code": "FN-104",
     "title": "SQL and Data Wrangling",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.5.1"
   },
   "questions": [
     {
@@ -1119,7 +1119,7 @@
     {
       "id": "fn104-d3-exact-vs-key",
       "type": "single",
-      "prompt": "After loading three monthly exports, 382 rows are identical to another row except for the file name, and 246 rows share a shipment id with another row but carry an older status and update time. How do you treat the two groups?",
+      "prompt": "After loading three monthly exports, 382 rows are identical to another row except for the file name, and 246 rows share a shipment id with another row but carry another status, with an update time that is older or the same. How do you treat the two groups?",
       "options": [
         "Drop all 628 with one drop_duplicates() call on the combined table, using every column",
         "Keep all 628, since both kinds of duplicate are part of each shipment's history",
@@ -1129,7 +1129,7 @@
       "correct": [
         3
       ],
-      "explanation": "The 382 are the same record exported twice; the 246 are older states of a shipment, removed by a rule that keeps one row per shipment.",
+      "explanation": "The 382 are the same record exported twice; the 246 are other states of a shipment, removed by a rule that keeps one row per shipment.",
       "misconceptions": [
         "Believes drop_duplicates without a subset finds key duplicates or ignores the file name column.",
         "Keeps the grain at several rows per shipment, so every count is inflated.",

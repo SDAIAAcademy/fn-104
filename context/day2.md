@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.3.0"
+version: "2027.5.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -515,7 +515,8 @@ Test ten queries said to be written by a chat assistant against hand-checked ans
 # file: terminal, from labs/
 uv run python _tools/check_twenty.py
 # Q01  ✅
-# Q02  ❌  1 rows instead of 8
+# ...
+# Q05  ❌  1 rows instead of 8
 # ...
 # 17 of 20 match the reference results
 ```

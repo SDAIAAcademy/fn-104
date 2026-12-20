@@ -8,7 +8,7 @@ Everything is synthetic: customer names are placeholders (فلان, علان), c
 numbers and addresses are drawn with a fixed seed, so every run writes the same bytes. Only the standard library is used, plus hijridate for the
 Umm al-Qura dates of the legacy billing file.
 
-The planted problems, and the lab that finds each, are listed in solutions/answer_key.md.
+The planted problems are listed in data/reference/planted.json.
 """
 
 from __future__ import annotations

@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.3.0"
+version: "2027.5.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -411,9 +411,9 @@ DuckDB also writes the last two as `SEMI JOIN` and `ANTI JOIN`; other engines us
 
 - **204,121** The lead's total, joined to attempts
 - **168,136** the shipments alone
-- **21%** inflation, worst at City C5 South
+- **21%** inflation; most riyals at City C5 South
 
-The join added 35,985 riyals: every shipment with a second or third attempt paid its fee again. A join that repeats rows like this is a fan-out: more failures, more inflation.
+The join added 35,985 riyals: every shipment with a second or third attempt paid its fee again. A join that repeats rows like this is a fan-out.
 
 #### [day1#aggregate-before-join] Keep one row per shipment: drop the join, use EXISTS, or aggregate first
 
