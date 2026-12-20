@@ -2,9 +2,10 @@
 
 ## 2027.4.0 (2026-12-20)
 
-Source: check of every question in the speaker notes (20 Dec 2026): a question is asked only where nothing on screen gives its answer. What the course teaches is unchanged: no slide text, lab, data, checkpoint key or bank item changed.
+Source: check of every question in the speaker notes (20 Dec 2026): a question is asked only where nothing on screen gives its answer. What the course teaches is unchanged: no slide text, data, checkpoint key or bank item changed, and one reason in a lab solution is corrected.
 
 - Day 4, `format-measures`: the notes now ask why CSV beat Parquet on speed before the last press, whose text gives the answer; they asked after it.
+- Lab 4.1, solution: the reason for Parquet is "smallest, fast to read a few columns", not "smallest, fastest"; in the measurement on `format-measures` CSV reads the whole table faster (7.6 ms against 12.3 ms).
 
 ## 2027.3.0 (2026-12-16)
 

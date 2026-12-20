@@ -183,7 +183,7 @@ def recommend() -> dict:
     return {
         "send to a partner whose tools are unknown": ("csv, with a data dictionary that states every type",
                                                       "every tool reads it; the types travel in the dictionary"),
-        "monthly archive and analysis": ("parquet", "smallest, fastest, and the types are stored in the file"),
+        "monthly archive and analysis": ("parquet", "smallest, fast to read a few columns, and the types are stored in the file"),
         "an event feed or an API log, one record at a time": ("jsonl", "each line is a complete record you can append"),
     }
     # END SOLUTION
