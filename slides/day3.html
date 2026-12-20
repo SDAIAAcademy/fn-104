@@ -28,15 +28,15 @@
   <h2>The dispatch export, as it arrives</h2>
   <div class="callout recap"><b>Recap.</b> A <dfn>CSV</dfn> (comma-separated values) file holds a table as lines of text: one record per line, fields split by commas.</div>
   <pre class="code s mt-s" data-file="data/raw/exports/shipments_2026-08.csv"><code class="language-plaintext">Shipment No,Created,Customer ID,Customer Phone,Hub,Route,Service,Weight (kg),Fee (SAR),COD (SAR),Status,Updated At
-MX2608010001,01/08/2026 12:56,K01392,0598234327,H01,H01-R3,standard,n/a,19.05,,delivered,2026-08-02 20:52:31
-MX2608010002,01/08/2026 14:22,K03115,0583621593,H04,H04-R1,economy,4.46,18.69,748.02,Delivered ,2026-08-02 22:00:22
-MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,"1,548.07",,Delivered,2026-08-03 11:06:54</code></pre>
+MX2608010001,01/08/2026 12:56,K01392,0598234327,H01,H01-R3,standard,0.70,19.05,,Delivered ,2026-08-02 20:52:31
+MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,"1,548.07",,DELIVERED,2026-08-03 11:06:54
+MX2608020103,02/08/2026 08:32,K02824,0587391193,H06,H06-R1,standard,n/a,31.98,,delivered,2026-08-03 17:46:15</code></pre>
   <ul class="bullets small mt-s">
     <li>Three monthly files, 17,615 data rows, for 16,987 shipments</li>
     <li class="frag">pandas loads it as a <dfn>dataframe</dfn>: a table in memory, with one type per column</li>
     <li class="frag">A CSV file has no types: only fields, separators and quotes. Every column is a guess until you say otherwise</li>
   </ul>
-  <aside class="notes"><p>The recap line is all the room needs about CSV. Read the four lines aloud. Press: pandas turns the file into a dataframe, the table in memory the whole day works on (the pre-work read one). Before the last press ask what the library will make of each column. Press: the file carries no types, so pandas guesses. The fact that CSV carries no types is from RFC 4180, which defines only the record format. The row counts are from Lab 3.1. The 628 extra rows are Session 2's problem.</p></aside>
+  <aside class="notes"><p>The recap line is all the room needs about CSV. Read the four lines aloud: the header and three rows picked from the file. Press: pandas turns the file into a dataframe, the table in memory the whole day works on (the pre-work read one). Before the last press ask what the library will make of each column. Press: the file carries no types, so pandas guesses. The fact that CSV carries no types is from RFC 4180, which defines only the record format. The row counts are from Lab 3.1. The 628 extra rows are Session 2's problem.</p></aside>
 </section>
 
 <section class="slide" id="defaults-guess" data-lo="LO3">
@@ -46,11 +46,11 @@ MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,"1,548
     <tr><th>Column</th><th>Default type</th><th>What went wrong</th></tr>
     <tr class="hl"><td>Customer Phone</td><td>whole number</td><td>0598234327 became 598234327</td></tr>
     <tr class="frag"><td>Created</td><td>text</td><td>a date left as text</td></tr>
-    <tr class="frag"><td>Weight (kg)</td><td>text</td><td>a few <code>n/a</code> turned the column into text; <code>-1</code> looks like a weight</td></tr>
+    <tr class="frag"><td>Weight (kg)</td><td>decimal number</td><td><code>n/a</code> and empty became missing, with no message; <code>-1</code> stayed as a weight</td></tr>
     <tr class="frag"><td>Fee (SAR)</td><td>text</td><td>large fees carry a thousands separator: "1,548.07"</td></tr>
   </table>
   <p class="small mt-s frag">Nothing failed. Every problem is silent.</p>
-  <aside class="notes"><p>From Lab 3.1 step 1, pandas read_csv with no options. The phone is on screen; one press per column, then the takeaway. Before the last press ask which of the four would reach a report unnoticed: the phone (it looks like a number), and the dates if someone parses them without a format.</p></aside>
+  <aside class="notes"><p>From Lab 3.1 step 1, pandas read_csv with no options. The phone is on screen; one press per column, then the takeaway. Before the last press ask which of the four would reach a report unnoticed: the phone (it looks like a number) and the weight (-1 goes into every average). pandas reads n/a as missing by default. Source: pandas user guide, IO tools, NA values.</p></aside>
 </section>
 
 <section class="slide" id="day-first" data-lo="LO3">
@@ -65,11 +65,11 @@ MX2608010111,01/08/2026 13:51,K01436,0545842594,H06,H06-R3,standard,67.10,"1,548
     </div>
     <ul class="bullets small">
       <li class="frag" data-frag="days">Days 1 to 12 parse either way, so the error passes most checks</li>
-      <li class="frag" data-frag="days">Day 13 and later fail month-first, or move to another month</li>
+      <li class="frag" data-frag="days">Day 13 and later cannot be a month: a column read month first stops there with an error</li>
       <li class="frag"><b>Always give a format.</b> A format never guesses</li>
     </ul>
   </div>
-  <aside class="notes"><p>It is the 🔍 question of Lab 3.1: ask the room for the result first, then press (run it live if you can): read month first, 8 March. Press: the same text with a format. Press: why the error survives checks. Last press: the rule. The export writes day first, as most Saudi systems do; ISO 8601 (YYYY-MM-DD, as in Updated At) is the only form that is never ambiguous.</p></aside>
+  <aside class="notes"><p>It is the 🔍 question of Lab 3.1: ask the room for the result first, then press (run it live if you can): read month first, 8 March. Press: the same text with a format. Press: why the error survives checks. A single value such as 13/08/2026 is read day first, with only a warning. Last press: the rule. The export writes day first, as most Saudi systems do; ISO 8601 (YYYY-MM-DD, as in Updated At) is the only form that is never ambiguous.</p></aside>
 </section>
 
 <section class="slide" id="text-first" data-lo="LO3">
@@ -143,10 +143,10 @@ typed = pd.DataFrame({
   <h2><dfn data-term="exact duplicate">Exact duplicates</dfn> are one record twice; <dfn data-term="key duplicate">key duplicates</dfn> are two records about one thing</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Exact: 382 rows</h4><p class="small mb0">Each monthly export also holds the first day of the next month. The same row is in two files. Drop the copy.</p></div>
-    <div class="card c-coral frag"><h4>By key: 246 rows</h4><p class="small mb0">The same shipment with an earlier status and an earlier update time. Not a copy: history. Keep one row by a rule.</p></div>
+    <div class="card c-coral frag"><h4>By key: 246 rows</h4><p class="small mb0">The same shipment with another status, and an update time that is earlier or the same. Not a copy: history. Keep one row by a rule.</p></div>
   </div>
   <p class="small mt frag">17,615 rows in, 16,987 shipments out: every one of the 628 dropped rows is one of these two kinds.</p>
-  <aside class="notes"><p>One press for the key duplicates, one for the total. Numbers from Lab 3.2. drop_duplicates() with no subset removes only exact copies, and here the copies differ in source_file, so even that needs a subset: every column except source_file.</p></aside>
+  <aside class="notes"><p>One press for the key duplicates, one for the total. Numbers from Lab 3.2. Of the 246, 232 are older than the row kept and 14 have the same update time. drop_duplicates() with no subset removes only exact copies, and here the copies differ in source_file, so even that needs a subset: every column except source_file.</p></aside>
 </section>
 
 <section class="slide" id="keep-latest" data-lo="LO3">
@@ -407,8 +407,8 @@ QUALIFY row_number() OVER (
     <div class="card c-cyan"><h4>Eager: pandas</h4><p class="small mb0">Every method call runs at once and returns a full dataframe. Easy to inspect, step by step.</p></div>
     <div class="card c-purple frag"><h4>Lazy: Polars scan, DuckDB</h4><p class="small mb0">The steps build a plan. At <code>collect()</code> the optimiser reads only the needed columns and filters early.</p></div>
   </div>
-  <p class="small mt frag">Here the lazy plan reads 6 of the file's 13 columns. On this laptop, one run each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.</p>
-  <aside class="notes"><p>pandas first; press for the lazy engines; press for what the plan saved (Lab 3.4). The plan is printed by plan.explain() in step 5: "PROJECT 6/13 COLUMNS" is projection pushdown. Timings are from the stretch on a laptop CPU, a few runs each; they vary by machine and are not a benchmark. At 17,615 rows any engine is fast enough; the point is the plan. Source: Polars user guide, the lazy API.</p></aside>
+  <p class="small mt frag">Here the lazy plan reads 6 of the file's 13 columns. On this laptop, average of five runs each: DuckDB 44 ms, pandas 86 ms, Polars lazy 13 ms.</p>
+  <aside class="notes"><p>pandas first; press for the lazy engines; press for what the plan saved (Lab 3.4). The plan is printed by plan.explain() in step 5: "PROJECT 6/13 COLUMNS" is projection pushdown. Timings are from the stretch on a laptop CPU, the average of five runs each; they vary by machine and are not a benchmark. At 17,615 rows any engine is fast enough; the point is the plan. Source: Polars user guide, the lazy API.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO3 LO2">

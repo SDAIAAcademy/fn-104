@@ -64,7 +64,7 @@ def what_went_wrong() -> dict:
     return {
         "Customer Phone": "read as a whole number: the leading 0 of every mobile number is gone",
         "Created": "left as text; read as a date without a format it would be taken month first",
-        "Weight (kg)": "text, because 'n/a' appears in a few rows; '-1' is a sentinel, not a weight",
+        "Weight (kg)": "read as a number: 'n/a' and empty silently became missing, and '-1' stayed as if it were a weight",
         "Fee (SAR)": "text, because large fees are written with a thousands separator ('1,548.07')",
         "Updated At": "left as text",
     }

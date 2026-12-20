@@ -140,7 +140,8 @@ print(both.to_string(index=False))
 M.check(abs(float(fixed.revenue.sum()) - float(alone)) < 0.01, f"the fixed total equals the shipments alone: {alone:,.2f}")
 
 # %% [markdown]
-# 🔍 Which hub is inflated most, and why that one? (Lab 1.4 measures failed first attempts per hub.)
+# 🔍 Which hub is inflated most in riyals, and which as a share of its own total? Why those? (Failure rates do not
+# explain it: compare the fees of the shipments tried more than once.)
 
 # %% [markdown]
 # ## 4 · Shipments that no courier tried: an anti join (6')

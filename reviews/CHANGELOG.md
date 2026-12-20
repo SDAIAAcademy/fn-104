@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+Source: facts check of 20 Dec 2026: every figure compared with the labs' full runs and the data files. No data, lab computation, checkpoint key or bank key changed.
+
+- Day 1: `lead-revenue` names City C5 South as the hub with the most riyals of inflation and no longer ties inflation to failure rates; its notes add that City C2 has the largest share (28%). Notes corrected: the HAVING example is Lab 1.4 q5 (`where-vs-having`), the untried in-transit shipments are from the last three days of October (`anti-join-untried`), and option D of `checkpoint-4` is an error in DuckDB.
+- Day 2: the sample checker output on `twenty-questions` shows a question that has eight rows (Q05).
+- Day 3: `raw-export` shows true rows of the August file. `defaults-guess`: by default pandas reads the weight as a decimal number, with n/a and empty made missing and -1 kept as a weight; it does not read it as text. `day-first`: a day above 12 stops a column read month first with an error, and does not move to another month. `two-kinds-of-duplicate`: of the 246 key duplicates, 232 are older and 14 have the same update time. `eager-and-lazy`: the timings are averages of five runs.
+- Day 4 and capstone, notes: why the phone rule adds the most matches (`match-rates`); eight reruns take two hours before changeovers (`agenda`).
+- Labs: the hint after step 3 of Lab 1.3 asks about riyals and share, and points to the fees. Lab 2.2, checkpoint 1: six rows after the gap, not seven. Lab 3.1, solution: the reason for the weight column. `courier_data.py` names the file that lists the planted problems.
+- Bank: the stem and explanation of `fn104-d3-exact-vs-key` say that the update time is older or the same.
+
 ## 2027.4.0 (2026-12-20)
 
 Source: check of every question in the speaker notes (20 Dec 2026): a question is asked only where nothing on screen gives its answer. What the course teaches is unchanged: no slide text, data, checkpoint key or bank item changed, and one reason in a lab solution is corrected.

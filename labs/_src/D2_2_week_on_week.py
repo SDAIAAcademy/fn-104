@@ -204,7 +204,7 @@ except NotImplementedError:
 # ## Checkpoint
 #
 # 1. A seven-row moving average runs over a table with one missing day. How many days does it cover?
-#    <details><summary>Answer</summary>Eight, for the seven rows after the gap: the frame counts rows, and the missing
+#    <details><summary>Answer</summary>Eight, for the six rows after the gap: the frame counts rows, and the missing
 #    day has no row.</details>
 # 2. Why does `avg(...)` over a RANGE frame still differ from the spine's average?
 #    <details><summary>Answer</summary>`avg` divides by the rows it finds (six around the gap), not by seven days; sum

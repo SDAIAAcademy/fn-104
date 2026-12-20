@@ -401,10 +401,10 @@ WHERE NOT EXISTS (SELECT 1 FROM blocked b
   <div class="cols cols-3">
     <div class="stat"><div class="big">204,121</div><div class="lbl">The lead's total, joined to attempts</div></div>
     <div class="stat frag"><div class="big">168,136</div><div class="lbl">the shipments alone</div></div>
-    <div class="stat frag"><div class="big">21%</div><div class="lbl">inflation, worst at City C5 South</div></div>
+    <div class="stat frag"><div class="big">21%</div><div class="lbl">inflation; most riyals at City C5 South</div></div>
   </div>
-  <p class="small mt frag">The join added 35,985 riyals: every shipment with a second or third attempt paid its fee again. A join that repeats rows like this is a <dfn>fan-out</dfn>: more failures, more inflation.</p>
-  <aside class="notes"><p>Press: the shipments alone. Press: the inflation. Last press: why, and its name, fan-out, used for the rest of the course. Numbers from Lab 1.3: 204,121.38 against 168,136.04 in riyals, delivered shipments created in September. H02 is inflated by 8,654 riyals. The query never errors; the total looks plausible; only a reconciliation with the shipments table catches it.</p></aside>
+  <p class="small mt frag">The join added 35,985 riyals: every shipment with a second or third attempt paid its fee again. A join that repeats rows like this is a <dfn>fan-out</dfn>.</p>
+  <aside class="notes"><p>Press: the shipments alone. Press: the inflation. Last press: why, and its name, fan-out, used for the rest of the course. Numbers from Lab 1.3: 204,121.38 against 168,136.04 in riyals, delivered shipments created in September. City C5 South (H02) has the largest amount, 8,654 riyals or 26% of its own total; City C2 (H05) has the largest share, 28%. Failure rates do not explain the order: in both hubs the shipments tried again paid higher fees than average. The query never errors; the total looks plausible; only a reconciliation with the shipments table catches it.</p></aside>
 </section>
 
 <section class="slide" id="aggregate-before-join" data-lo="LO2">
@@ -443,7 +443,7 @@ GROUP BY ALL;</code></pre>
     </table>
   </div>
   <p class="small mt frag">Check: 468 is exactly what the left join added. Two ways to the same number is a test.</p>
-  <aside class="notes"><p>Read the query; before the press ask which statuses the untried shipments will have. Press: the two statuses. Press: the check against the left join. From Lab 1.3. The in-transit ones were created in the last two days of October and not yet tried at the export. 41 more in-transit shipments do have a failed attempt; they appear in Day 2's sequences.</p></aside>
+  <aside class="notes"><p>Read the query; before the press ask which statuses the untried shipments will have. Press: the two statuses. Press: the check against the left join. From Lab 1.3. The in-transit ones were created in the last three days of October, nearly all in the last two, and not yet tried at the export. 41 more in-transit shipments do have a failed attempt; they appear in Day 2's sequences.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO1">
@@ -517,7 +517,7 @@ GROUP BY dest_hub;</code></pre>
     <div class="step c-navy frag" data-frag="s"><b>5 · SELECT</b>the columns</div>
   </div>
   <div class="callout tip mt frag"><b>Example.</b> "Failed attempts only" is a WHERE; "hubs where over 25% of failures are address not found" is a HAVING.</div>
-  <aside class="notes"><p>One press per step, then the example, which is Lab 1.4 q4. This is the logical order, not the order you write. It explains why an alias from SELECT is not visible in WHERE in most engines (DuckDB is more lenient). Three hubs pass the HAVING in the lab: City C5 North, City C3 North and City C1.</p></aside>
+  <aside class="notes"><p>One press per step, then the example, which is Lab 1.4 q5. This is the logical order, not the order you write. It explains why an alias from SELECT is not visible in WHERE in most engines (DuckDB is more lenient). Three hubs pass the HAVING in the lab: City C5 North, City C3 North and City C1.</p></aside>
 </section>
 
 <section class="slide" id="ctes-in-steps" data-lo="LO2">
@@ -571,7 +571,7 @@ GROUP BY s.dest_hub;</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> "Failed" is a property of a row, so it filters rows in WHERE; "more than 600" is a property of a group, so it filters groups in HAVING.</div>
   </div>
-  <aside class="notes"><p>Answer: C. Option A is an error in every engine; option D is an error too (outcome is not grouped). Option B runs and returns the wrong hubs, which is the dangerous one.</p></aside>
+  <aside class="notes"><p>Answer: C. Option A is an error in every engine; option D is an error in DuckDB (outcome is not grouped). Option B runs and returns the wrong hubs, which is the dangerous one.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
