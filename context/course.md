@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.5.1"
+version: "2027.6.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -56,7 +56,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 - **Prove it.** Every answer is checked: against a count, a second query, or a known result.
 - **Log it.** Every dropped or changed row goes into a cleaning log that someone else can audit.
 
-> **AI policy.** AI off for predictions, first attempts at query labs and the supervised check. A tutor on Days 3 and 4. In the capstone an assistant may write queries, each tested against a known answer.
+> **AI policy.** AI off for predictions and first attempts at query labs. A tutor on Days 3 and 4. In the capstone an assistant may write queries, each tested against a known answer.
 
 #### [day1#courier-case] A parcel courier company: eight hubs, six cities, every parcel to a door
 
@@ -2234,7 +2234,7 @@ uv run python pipeline.py --raw <assessor's folder>
 | Arabic text and date handling | 15% |
 | Documentation | 15% |
 
-> **The repository is 50% of your result, the live rerun 20%,** the supervised check 30%. The pass mark is 70%.
+> **The repository is 70% of your result, the live rerun 30%.** The pass mark is 70% overall.
 
 #### [capstone#format] Ten minutes of live rerun, then five minutes of questions
 

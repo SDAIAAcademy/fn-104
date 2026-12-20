@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T11:59:34Z",
-    "version": "2027.5.1",
-    "commit": "01fda1c"
+    "at": "2026-12-20T13:23:20Z",
+    "version": "2027.6.0",
+    "commit": "5911a89"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 179,
-    "words": 12397,
+    "words": 12391,
     "notes": 158,
     "notes_ratio": 0.88,
     "activities": 19,
@@ -53,7 +53,7 @@
       "label": "Day 1",
       "title": "Query with care",
       "slides": 47,
-      "words": 3221,
+      "words": 3218,
       "notes": 42,
       "notes_ratio": 0.89,
       "activities": 4,
@@ -881,7 +881,7 @@
       "label": "Capstone",
       "title": "Capstone: the operations brief and its live rerun",
       "slides": 12,
-      "words": 553,
+      "words": 550,
       "notes": 11,
       "notes_ratio": 0.92,
       "activities": 0,
