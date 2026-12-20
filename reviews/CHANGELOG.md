@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.5.1 (2026-12-20)
+
+Source: facts check of 20 Dec 2026, its last point. One stretch solution's query changed; no data, exercise text, checkpoint key or bank item changed.
+
+- Lab 2.2, stretch solution: `range_avg()` computes the seven-day RANGE frame over all of City C6's days, then filters 6 to 14 October outside it. The dates were filtered before the window, so the averages for 6 and 8 to 11 October were too low (1.43 to 9.0). They are now 13.0, 9.71, 11.0, 10.29 and 10.0, equal to the averages on the spine.
+
 ## 2027.5.0 (2026-12-20)
 
 Source: facts check of 20 Dec 2026: every figure compared with the labs' full runs and the data files. No data, lab computation, checkpoint key or bank key changed.

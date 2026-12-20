@@ -188,9 +188,12 @@ M.check(abs(float(h08.loc["2026-10-05", "change_pct"]) - REF["h08_change_week_oc
 def range_avg() -> str:
     # BEGIN SOLUTION
     return """
-    SELECT dest_hub, day, round(sum(delivered) OVER (PARTITION BY dest_hub ORDER BY day
-                 RANGE BETWEEN INTERVAL 6 DAY PRECEDING AND CURRENT ROW) / 7.0, 2) AS avg7_range
-    FROM daily WHERE dest_hub = 'H08' AND day BETWEEN DATE '2026-10-06' AND DATE '2026-10-14'
+    WITH averaged AS (
+        SELECT dest_hub, day, round(sum(delivered) OVER (PARTITION BY dest_hub ORDER BY day
+                     RANGE BETWEEN INTERVAL 6 DAY PRECEDING AND CURRENT ROW) / 7.0, 2) AS avg7_range
+        FROM daily WHERE dest_hub = 'H08')
+    SELECT dest_hub, day, avg7_range
+    FROM averaged WHERE day BETWEEN DATE '2026-10-06' AND DATE '2026-10-14'
     ORDER BY day"""
     # END SOLUTION
 
