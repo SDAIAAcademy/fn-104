@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+Source: check of every question in the speaker notes (20 Dec 2026): a question is asked only where nothing on screen gives its answer. What the course teaches is unchanged: no slide text, lab, data, checkpoint key or bank item changed.
+
+- Day 4, `format-measures`: the notes now ask why CSV beat Parquet on speed before the last press, whose text gives the answer; they asked after it.
+
 ## 2027.3.0 (2026-12-16)
 
 Source: the editorial pass of 15 Dec 2026 across the learning paths: each course stands alone, names each term where the room first needs it, and reveals ideas in speaking order. What the course teaches is unchanged.

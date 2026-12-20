@@ -59,7 +59,7 @@
     <tr class="hl frag"><td>Parquet</td><td>600.6 KB</td><td>12.3 ms</td><td>5 of 5</td></tr>
   </table>
   <p class="small mt-s frag">Parquet is a third the size of CSV and keeps all five types. CSV lost the phone's leading 0 and the timestamp type. JSON Lines lost the phone. CSV reads fastest here because this table is small and its reader is mature.</p>
-  <aside class="notes"><p>Go back to the room's votes. CSV is on screen; one press per format, then what was lost. Numbers from one run of the Lab 4.1 solution on a laptop CPU; read times vary by machine, sizes do not. The five columns checked: phone, created_at, fee_sar, cod_sar, weight_missing. Ask why CSV beat Parquet on speed: at 17,000 rows the fixed cost of opening a Parquet file dominates; on millions of rows, or when reading two columns of thirty, Parquet wins.</p></aside>
+  <aside class="notes"><p>Go back to the room's votes. CSV is on screen; one press per format. Before the last press, ask why CSV beat Parquet on speed: at 17,000 rows the fixed cost of opening a Parquet file dominates; on millions of rows, or when reading two columns of thirty, Parquet wins. Last press: what was lost, and the short answer on speed. Numbers from one run of the Lab 4.1 solution on a laptop CPU; read times vary by machine, sizes do not. The five columns checked: phone, created_at, fee_sar, cod_sar, weight_missing.</p></aside>
 </section>
 
 <section class="slide" id="codecs" data-lo="LO6">
