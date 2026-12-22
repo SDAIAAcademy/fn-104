@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.7.1 (2026-12-22)
+
+No outcome, slide, lab, data, checkpoint key or practice question changed.
+
+- Corrected: the README still showed the wording of outcome LO4 from before version 2027.2.0. It now has the wording of the course page: matching keys kept beside the written values. Encoding repair belongs to FN-101.
+
 ## 2027.7.0 (2026-12-22)
 
 Source: the Director's answers of 22 Dec 2026. No outcome, lab, data, checkpoint key or practice question changed.
