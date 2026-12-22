@@ -79,7 +79,7 @@ An analysis-ready dataset and a ten-question operations brief for a new syntheti
 - The capstone repository (70%), scored on the rubric above.
 - The live rerun on the assessor's batch, with the failing checks explained (30%).
 
-Passing needs 70% overall. The live rerun uses data the participant has not seen, and the commit history and the cleaning log are read. Certificate: completion with assessed work.
+Passing needs 70% overall, with at least 60% on the capstone repository. The live rerun uses data the participant has not seen, and the commit history and the cleaning log are read. Certificate: completion with assessed work.
 
 **AI policy.** AI off for predictions and for the first attempt at each query lab. An assistant may tutor in the dataframe and format labs. In the capstone it may write queries, and every assistant-written query must be tested against a known answer.
 
