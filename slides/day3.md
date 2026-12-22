@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.6.0"
+version: "2027.7.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -361,7 +361,7 @@ assert len(j) == len(sheet) == len(system)
 - `indicator` marks rows found on one side only: lost rows caught
 - The row-count assertion states the grain you expect
 
-#### [day3#dammam-september] Hub volumes from the sheet and from the system, month by month
+#### [day3#city-c2-september] Hub volumes from the sheet and from the system, month by month
 
 *The sheet against the system*
 

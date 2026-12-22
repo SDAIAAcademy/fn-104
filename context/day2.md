@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.6.0"
+version: "2027.7.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -198,7 +198,7 @@ FROM weekly;
 - NULL is the honest change for the first week; 0 would be a claim
 - lag(x, 4) reads four rows back: the same week a month ago
 
-#### [day2#tabuk-weeks] City C6, three weeks of deliveries
+#### [day2#city-c6-weeks] City C6, three weeks of deliveries
 
 *A change from one week to the next*
 

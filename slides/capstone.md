@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.6.0"
+version: "2027.7.1"
 deck: "capstone"
 day: 5
 language: "en"
@@ -76,7 +76,7 @@ uv run python pipeline.py --raw <assessor's folder>
 | Arabic text and date handling | 15% |
 | Documentation | 15% |
 
-> **The repository is 70% of your result, the live rerun 30%.** The pass mark is 70% overall.
+> **The repository is 70% of your result, the live rerun 30%.** To pass: 70% overall, with at least 60% on this rubric.
 
 #### [capstone#format] Ten minutes of live rerun, then five minutes of questions
 

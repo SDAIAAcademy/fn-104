@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:23:20Z",
-    "version": "2027.6.0",
-    "commit": "5911a89"
+    "at": "2026-12-22T13:30:01Z",
+    "version": "2027.7.1",
+    "commit": "7069850"
   },
   "lang": "en",
   "dir": "ltr",
@@ -560,12 +560,12 @@
     },
     {
       "deck": "day2",
-      "id": "tabuk-weeks",
+      "id": "city-c6-weeks",
       "n": 15,
       "session": 2,
       "title": "City C6, three weeks of deliveries",
       "text": "A change from one week to the next City C6, three weeks of deliveries 96 week of 28 September 70 week of 5 October 100 week of 12 October Down 27%, then up 43%: a closed day pushed its deliveries into the next week. A week-on-week chart shows a fall and a rebound that are one event.",
-      "href": "../slides/day2.html#tabuk-weeks"
+      "href": "../slides/day2.html#city-c6-weeks"
     },
     {
       "deck": "day2",
@@ -1028,12 +1028,12 @@
     },
     {
       "deck": "day3",
-      "id": "dammam-september",
+      "id": "city-c2-september",
       "n": 27,
       "session": 3,
       "title": "Hub volumes from the sheet and from the system, month by month",
       "text": "The sheet against the system Hub volumes from the sheet and from the system, month by month 755 the sheet, City C2, September 655 the system 23 / 24 hub-months that agree exactly City C2's September is 100 too many: a hand-typed number. The checked join found it because every other row matched exactly.",
-      "href": "../slides/day3.html#dammam-september"
+      "href": "../slides/day3.html#city-c2-september"
     },
     {
       "deck": "day3",
@@ -1554,7 +1554,7 @@
       "n": 5,
       "session": 0,
       "title": "The rubric",
-      "text": "How the repository is scored The rubric Answers against hidden references 30% Pipeline reruns from raw files 20% Validation rules 20% Arabic text and date handling 15% Documentation 15% The repository is 70% of your result, the live rerun 30%. The pass mark is 70% overall.",
+      "text": "How the repository is scored The rubric Answers against hidden references 30% Pipeline reruns from raw files 20% Validation rules 20% Arabic text and date handling 15% Documentation 15% The repository is 70% of your result, the live rerun 30%. To pass: 70% overall, with at least 60% on this rubric.",
       "href": "../slides/capstone.html#rubric"
     },
     {

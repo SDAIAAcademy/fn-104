@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.6.0"
+version: "2027.7.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -818,7 +818,7 @@ FROM weekly;
 - NULL is the honest change for the first week; 0 would be a claim
 - lag(x, 4) reads four rows back: the same week a month ago
 
-#### [day2#tabuk-weeks] City C6, three weeks of deliveries
+#### [day2#city-c6-weeks] City C6, three weeks of deliveries
 
 *A change from one week to the next*
 
@@ -1505,7 +1505,7 @@ assert len(j) == len(sheet) == len(system)
 - `indicator` marks rows found on one side only: lost rows caught
 - The row-count assertion states the grain you expect
 
-#### [day3#dammam-september] Hub volumes from the sheet and from the system, month by month
+#### [day3#city-c2-september] Hub volumes from the sheet and from the system, month by month
 
 *The sheet against the system*
 
@@ -2234,7 +2234,7 @@ uv run python pipeline.py --raw <assessor's folder>
 | Arabic text and date handling | 15% |
 | Documentation | 15% |
 
-> **The repository is 70% of your result, the live rerun 30%.** The pass mark is 70% overall.
+> **The repository is 70% of your result, the live rerun 30%.** To pass: 70% overall, with at least 60% on this rubric.
 
 #### [capstone#format] Ten minutes of live rerun, then five minutes of questions
 
