@@ -8,11 +8,11 @@ No outcome, slide, lab, data, checkpoint key or practice question changed.
 
 ## 2027.7.0 (2026-12-22)
 
-Source: the Director's answers of 22 Dec 2026. No outcome, lab, data, checkpoint key or practice question changed.
+No outcome, lab, data, checkpoint key or practice question changed.
 
 - Passing needs 70% overall, with at least 60% on the capstone repository (it was 70% overall alone). The README and the rubric slide say so. The 60% is counted on the repository's own marks, not on the live rerun.
 - Two slides whose internal names held real cities have new names: `city-c6-weeks` (day 2) and `city-c2-september` (day 3). Their content is the same. Nothing in the course linked to the old names; a saved address of one of these two slides no longer opens it.
-- Trainer notes (the capstone's first slide and `twenty-questions`): the reference script and the reference queries are held by the programme office. The notes used to send the trainer to a private folder.
+- Trainer notes (the capstone's first slide and `twenty-questions`): the reference script and the reference queries are held by the programme office.
 
 ## 2027.6.0 (2026-12-20)
 
