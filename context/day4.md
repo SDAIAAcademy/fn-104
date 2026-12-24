@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.7.2"
+version: "2027.7.3"
 deck: "day4"
 day: 4
 language: "en"

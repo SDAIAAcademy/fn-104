@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-24T03:02:58Z",
-    "version": "2027.7.2",
-    "commit": "0a0adec"
+    "at": "2026-12-24T07:39:56Z",
+    "version": "2027.7.3",
+    "commit": "84ef4c2"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 179,
-    "words": 12396,
+    "words": 12399,
     "notes": 158,
     "notes_ratio": 0.88,
     "activities": 19,
@@ -881,7 +881,7 @@
       "label": "Capstone",
       "title": "Capstone: the operations brief and its live rerun",
       "slides": 12,
-      "words": 555,
+      "words": 558,
       "notes": 11,
       "notes_ratio": 0.92,
       "activities": 0,

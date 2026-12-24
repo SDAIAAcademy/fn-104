@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.7.2"
+version: "2027.7.3"
 deck: "capstone"
 day: 5
 language: "en"
@@ -127,7 +127,7 @@ Clone your repository into a new folder, run it once, and check the numbers agai
 
 *After the course*
 
-- **Follow-up task.** Generate December (`--seed 31 --month 2026-12`), rerun your pipeline, and explain every check that fails.
+- **Follow-up task.** Within two weeks, generate December (`--seed 31 --month 2026-12`), rerun your pipeline, and explain every check that fails.
 - **Keep the repository.** It is the evidence of your Foundations badge.
 - **Next Academy course:** AE-306 Modern Data Engineering takes these skills to pipelines, data contracts, table formats and governance.
 

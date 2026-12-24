@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-24T03:02:58Z",
-    "version": "2027.7.2",
-    "commit": "0a0adec"
+    "at": "2026-12-24T07:39:56Z",
+    "version": "2027.7.3",
+    "commit": "84ef4c2"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1608,7 +1608,7 @@
       "n": 11,
       "session": 0,
       "title": "The follow-up task, and where to go next",
-      "text": "After the course The follow-up task, and where to go next Follow-up task. Generate December (--seed 31 --month 2026-12), rerun your pipeline, and explain every check that fails. Keep the repository. It is the evidence of your Foundations badge. Next Academy course: AE-306 Modern Data Engineering takes these skills to pipelines, data contracts, table formats and governance.",
+      "text": "After the course The follow-up task, and where to go next Follow-up task. Within two weeks, generate December (--seed 31 --month 2026-12), rerun your pipeline, and explain every check that fails. Keep the repository. It is the evidence of your Foundations badge. Next Academy course: AE-306 Modern Data Engineering takes these skills to pipelines, data contracts, table formats and governance.",
       "href": "../slides/capstone.html#what-next"
     },
     {

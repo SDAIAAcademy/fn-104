@@ -73,5 +73,5 @@ against a known answer, and the test is in the repository. Commit as you go: the
 
 ## After the course
 
-The follow-up task: generate a second month (`uv run python courier_data.py --capstone --seed 31 --month 2026-12
+The follow-up task, within two weeks: generate a second month (`uv run python courier_data.py --capstone --seed 31 --month 2026-12
 --out capstone/raw_dec`), rerun your pipeline on it, and explain every check that fails.
