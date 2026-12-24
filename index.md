@@ -1,7 +1,7 @@
 ---
 course: "SQL and Data Wrangling"
 code: "FN-104"
-version: "2027.7.1"
+version: "2027.7.2"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-104/index.html"
@@ -17,7 +17,7 @@ Answer operations questions from data with tested SQL and clean dataframes, and 
 
 Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, Arabic names normalised into matching keys, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.
 
-**Who it is for:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
+**Who it is for:** Practitioners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -209,4 +209,4 @@ An analysis-ready dataset and a ten-question operations brief for a new syntheti
 
 SDAIA Academy · Data & AI Foundations Track · SQL and Data Wrangling
 
-Course version 2027.7.1 · engine 1.1.2 · built 2026-12-22 · commit 7069850
+Course version 2027.7.2 · engine 1.1.2 · built 2026-12-24 · commit 0a0adec

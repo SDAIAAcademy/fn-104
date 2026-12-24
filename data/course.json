@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-22T13:30:01Z",
-    "version": "2027.7.1",
-    "commit": "7069850"
+    "at": "2026-12-24T03:02:58Z",
+    "version": "2027.7.2",
+    "commit": "0a0adec"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "fn-104",
     "code": "FN-104",
-    "version": "2027.7.1",
+    "version": "2027.7.2",
     "title": "SQL and Data Wrangling",
     "tagline": "Answer operations questions from data with tested SQL and clean dataframes, and show that every answer is right",
     "description": "Participants answer questions from data and show the answers are right. The case is a fictional courier company with synthetic shipments, hubs, couriers and delivery attempts. In an embedded analytical database they write joins, grouping and window functions, predicting each result first and catching fan-out and NULL errors. In a dataframe library they type, clean, reshape and join raw exports. At the boundary they handle delimited, JSON and columnar files, Arabic names normalised into matching keys, Hijri and Gregorian dates, time zones, and schema checks that stop a bad batch.",
@@ -26,7 +26,7 @@
       "name": "Foundations",
       "level": ""
     },
-    "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
+    "audience": "Practitioners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
     "prerequisites": [
       "FN-101 Python for Data and AI Work",
       "Writes Python functions that read files and loop over records",
