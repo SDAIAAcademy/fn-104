@@ -5,7 +5,7 @@
 No outcome, slide id, lab, data or question changed.
 
 - The follow-up task is due within two weeks. It had no deadline.
-- Trainer notes: the Academy sends you the reference script and the reference queries before the course.
+- Trainer notes: the Academy sends you the reference script and the reference queries before the course. The notes of the last content slide name its two presses.
 
 ## 2027.7.2 (2026-12-24)
 
