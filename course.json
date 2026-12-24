@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-104",
   "code": "FN-104",
-  "version": "2027.7.1",
+  "version": "2027.7.2",
   "lang": "en",
   "title": {
     "en": "SQL and Data Wrangling",
@@ -25,7 +25,7 @@
   "badge": {
     "name": "Foundations"
   },
-  "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
+  "audience": "Practitioners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
   "prerequisites": [
     "FN-101 Python for Data and AI Work",
     "Writes Python functions that read files and loop over records",
