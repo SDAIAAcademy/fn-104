@@ -85,7 +85,7 @@ Passing needs 70% overall, with at least 60% on the capstone repository. The liv
 
 **The twenty questions.** `labs/twenty_questions.sql` holds twenty questions of the operations team from Days 1 and 2. A participant's query file is scored with `labs/_tools/check_twenty.py`; sixteen matching results are the evidence for LO2, and the assessor can rerun the file on data the participant has not seen.
 
-**Pre-work and follow-up.** Before Day 1: the select-and-filter exercises of `labs/00_prework.ipynb`, ending in an entry quiz. After the course: rerun the capstone pipeline on a second month and explain every failing check.
+**Pre-work and follow-up.** Before Day 1: the select-and-filter exercises of `labs/00_prework.ipynb`, ending in an entry quiz. Within two weeks after the course: rerun the capstone pipeline on a second month and explain every failing check.
 
 ## Prerequisites
 

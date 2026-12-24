@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.7.3 (2026-12-24)
+
+No outcome, slide id, lab, data or question changed.
+
+- The follow-up task is due within two weeks. It had no deadline.
+- Trainer notes: the Academy sends you the reference script and the reference queries before the course.
+
 ## 2027.7.2 (2026-12-24)
 
 No slide, lab, data, outcome or question changed.
